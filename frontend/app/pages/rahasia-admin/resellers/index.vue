@@ -139,10 +139,12 @@ import { useAdminResellers } from '~/composables/useAdminResellers'
 import StatusPill from '~/components/ui/StatusPill.vue'
 import AppPagination from '~/components/ui/AppPagination.vue'
 import AppSkeleton from '~/components/ui/AppSkeleton.vue'
+import { useToast } from '~/composables/useToast'
 import { Package, Search, Check, X } from 'lucide-vue-next'
 
 definePageMeta({ layout: 'admin' })
 
+const toast = useToast()
 const { resellers, pendingResellers, total, isLoading, loadResellers, updateResellerStatus } = useAdminResellers()
 
 const search = ref('')
@@ -152,14 +154,24 @@ const limit = ref(10)
 onMounted(() => loadResellers({ page: page.value, limit: limit.value }))
 
 async function handleApprove(id: string) {
-  if (confirm('Apakah Anda yakin ingin menyetujui reseller ini?')) {
-    await updateResellerStatus(id, 'aktif')
+  if (confirm('Apakah Anda yakin ingin menyetujui pendaftaran mitra reseller ini?')) {
+    const success = await updateResellerStatus(id, 'aktif')
+    if (success) {
+      toast.success('Pendaftaran mitra reseller berhasil disetujui & diaktifkan.', 'Reseller Disetujui')
+    } else {
+      toast.error('Gagal memperbarui status reseller di database.', 'Error')
+    }
   }
 }
 
 async function handleReject(id: string) {
-  if (confirm('Apakah Anda yakin ingin menolak reseller ini?')) {
-    await updateResellerStatus(id, 'suspended')
+  if (confirm('Apakah Anda yakin ingin menolak / menangguhkan pengajuan reseller ini?')) {
+    const success = await updateResellerStatus(id, 'suspended')
+    if (success) {
+      toast.info('Pengajuan mitra reseller telah ditolak / ditangguhkan.', 'Status Diperbarui')
+    } else {
+      toast.error('Gagal memperbarui status reseller di database.', 'Error')
+    }
   }
 }
 

@@ -72,7 +72,7 @@
               </td>
               <td class="p-3.5 text-center">
                 <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" v-model="vch.isActive" class="sr-only peer" />
+                  <input type="checkbox" v-model="vch.isActive" @change="toggleVoucherActive(vch)" class="sr-only peer" />
                   <div class="w-8 h-4 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-primary"></div>
                 </label>
               </td>
@@ -171,7 +171,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, onMounted } from 'vue'
-import { fetchDiscounts, saveDiscount, deleteDiscount as apiDeleteDiscount } from '~/services/api'
+import { fetchDiscounts, saveDiscount, updateDiscount, deleteDiscount as apiDeleteDiscount } from '~/services/api'
 import { useToast } from '~/composables/useToast'
 import { formatRupiah } from '~/utils/pricing'
 import AppSkeleton from '~/components/ui/AppSkeleton.vue'
@@ -246,6 +246,15 @@ async function handleCreateVoucher() {
     toast.success(`Kode voucher "${saved.code}" berhasil disimpan!`, 'Voucher Dibuat')
   } else {
     toast.error('Gagal menyimpan voucher.', 'Error')
+  }
+}
+
+async function toggleVoucherActive(vch: VoucherData) {
+  try {
+    await updateDiscount(vch.id, vch)
+    toast.success(`Status voucher "${vch.code}" diubah ke ${vch.isActive ? 'AKTIF' : 'NONAKTIF'}.`, 'Status Diperbarui')
+  } catch (e) {
+    toast.error('Gagal memperbarui status voucher di server.', 'Error')
   }
 }
 

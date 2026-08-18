@@ -84,6 +84,7 @@ type Store interface {
 	CreateContactMessage(message *domain.ContactMessage) (*domain.ContactMessage, error)
 	GetResellers(search string, page, limit int) ([]domain.Reseller, int, error)
 	GetPendingResellers() ([]domain.Reseller, error)
+	UpdateResellerStatus(id string, status string) error
 	GetPromotions() ([]domain.DiscountEvent, error)
 	CreatePromotion(event *domain.DiscountEvent) error
 	UpdatePromotion(id string, event *domain.DiscountEvent) error

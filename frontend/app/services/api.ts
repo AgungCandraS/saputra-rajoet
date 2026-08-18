@@ -275,6 +275,14 @@ export async function saveDiscount(discount: Partial<VoucherData>): Promise<Vouc
   })
 }
 
+export async function updateDiscount(id: string, discount: Partial<VoucherData>): Promise<VoucherData> {
+  return await $fetch<VoucherData>(`${getBaseUrl()}/api/admin/discounts/${id}`, {
+    method: 'PUT',
+    body: discount,
+    headers: getAuthHeaders(),
+  })
+}
+
 export async function deleteDiscount(id: string): Promise<boolean> {
   try {
     await $fetch(`${getBaseUrl()}/api/admin/discounts/${id}`, {

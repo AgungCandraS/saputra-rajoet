@@ -1489,6 +1489,10 @@ func (s *PostgresStore) GetPendingResellers() ([]domain.Reseller, error) {
 	return list, err
 }
 
+func (s *PostgresStore) UpdateResellerStatus(id string, status string) error {
+	return s.db.Model(&domain.Reseller{}).Where("id = ?", id).Update("status", status).Error
+}
+
 func (s *PostgresStore) GetPromotions() ([]domain.DiscountEvent, error) {
 	var events []domain.DiscountEvent
 	err := s.db.Find(&events).Error

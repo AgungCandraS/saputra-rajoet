@@ -27,11 +27,41 @@
             <p class="font-body text-xs sm:text-sm text-on-surface-variant">{{ order.resellerName }} <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-surface-container border border-outline-variant">{{ order.resellerTier }}</span></p>
           </div>
         </div>
-        <div class="flex items-center gap-2 self-start mt-1">
+        <div class="flex items-center gap-2 self-start mt-1 flex-wrap">
+          <button
+            v-if="order.status === 'menunggu-dp'"
+            type="button"
+            class="h-9 px-3.5 bg-secondary text-on-secondary font-body text-xs font-bold rounded-md hover:bg-secondary/90 transition-colors flex items-center gap-1.5 cursor-pointer"
+            @click="handleStatusChange('diproduksi')"
+          >
+            <Check class="w-3.5 h-3.5" />
+            <span>Konfirmasi DP &amp; Mulai Produksi</span>
+          </button>
+
+          <button
+            v-else-if="order.status === 'diproduksi'"
+            type="button"
+            class="h-9 px-3.5 bg-primary text-on-primary font-body text-xs font-bold rounded-md hover:bg-primary-container transition-colors flex items-center gap-1.5 cursor-pointer"
+            @click="handleStatusChange('siap-kirim')"
+          >
+            <Check class="w-3.5 h-3.5" />
+            <span>Tandai Siap Kirim</span>
+          </button>
+
+          <button
+            v-else-if="order.status === 'siap-kirim'"
+            type="button"
+            class="h-9 px-3.5 bg-success text-white font-body text-xs font-bold rounded-md hover:bg-success/90 transition-colors flex items-center gap-1.5 cursor-pointer"
+            @click="handleStatusChange('selesai')"
+          >
+            <Check class="w-3.5 h-3.5" />
+            <span>Selesaikan Order Grosir</span>
+          </button>
+
           <NuxtLink
             v-if="order.courier"
             :to="`/rahasia-admin/cetak-resi/${order.id}?type=wholesale`"
-            class="h-9 px-4 bg-primary text-on-primary font-body text-xs font-bold rounded-md hover:bg-primary-container transition-colors flex items-center gap-2"
+            class="h-9 px-3.5 bg-surface-container border border-outline font-body text-xs font-bold rounded-md hover:bg-surface-container-high transition-colors flex items-center gap-2 cursor-pointer"
           >
             <Printer class="w-3.5 h-3.5" />
             <span>Cetak Resi</span>
@@ -227,23 +257,46 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAdminWholesaleOrders } from '~/composables/useAdminWholesaleOrders'
+import { useToast } from '~/composables/useToast'
 import type { WholesaleOrder, WholesaleOrderStatus } from '~/types'
 import { ArrowLeft, Printer, Check } from 'lucide-vue-next'
 
 definePageMeta({ layout: 'admin' })
 
 const route = useRoute()
-const { getWholesaleOrderById } = useAdminWholesaleOrders()
+const toast = useToast()
+const { getWholesaleOrderById, updateWholesaleStatus } = useAdminWholesaleOrders()
 
 const order = ref<WholesaleOrder | null>(null)
 const isLoading = ref(true)
 
-onMounted(async () => {
-  order.value = (await getWholesaleOrderById(route.params.id as string)) ?? null
-  isLoading.value = false
+async function loadOrder() {
+  isLoading.value = true
+  try {
+    order.value = (await getWholesaleOrderById(route.params.id as string)) ?? null
+  } finally {
+    isLoading.value = false
+  }
+}
+
+onMounted(() => {
+  loadOrder()
 })
 
-const totalDozen = computed(() => order.value?.items.reduce((s, i) => s + i.qtyDozen, 0) ?? 0)
+async function handleStatusChange(newStatus: WholesaleOrderStatus) {
+  if (!order.value) return
+  try {
+    await updateWholesaleStatus(order.value.id, newStatus)
+    order.value.status = newStatus
+    if (newStatus === 'diproduksi') order.value.dpPaid = true
+    if (newStatus === 'selesai') order.value.pelunasanPaid = true
+    toast.success(`Status pesanan grosir #${order.value.orderNumber} berhasil diubah ke ${wholesaleStatusLabel(newStatus)}.`, 'Status Diperbarui')
+  } catch (e) {
+    toast.error('Gagal memperbarui status pesanan grosir.', 'Error')
+  }
+}
+
+const totalDozen = computed(() => order.value?.items?.reduce((s, i) => s + i.qtyDozen, 0) ?? 0)
 const remainingBalance = computed(() => {
   if (!order.value) return 0
   const paid = (order.value.dpPaid ? order.value.dpAmount : 0) + (order.value.pelunasanPaid ? order.value.totalAmount - order.value.dpAmount : 0)
@@ -253,7 +306,7 @@ const remainingBalance = computed(() => {
 const estimatedFinish = computed(() => {
   if (!order.value?.productionStartDate) return '—'
   const d = new Date(order.value.productionStartDate)
-  d.setDate(d.getDate() + order.value.productionDays)
+  d.setDate(d.getDate() + (order.value.productionDays || 14))
   return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
 })
 

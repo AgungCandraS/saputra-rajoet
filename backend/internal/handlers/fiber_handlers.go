@@ -1181,6 +1181,58 @@ func (a *API) ListResellers(c *fiber.Ctx) error {
 	})
 }
 
+func (a *API) UpdateResellerStatus(c *fiber.Ctx) error {
+	id := c.Params("id")
+	var req struct {
+		Status string `json:"status"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "Invalid request body"})
+	}
+	if err := a.Store.UpdateResellerStatus(id, req.Status); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
+	}
+	return c.JSON(fiber.Map{"status": "success", "message": "Status reseller berhasil diperbarui."})
+}
+
+func (a *API) ListAdminWholesaleOrders(c *fiber.Ctx) error {
+	status := c.Query("status", "")
+	page := c.QueryInt("page", 1)
+	limit := c.QueryInt("limit", 10)
+
+	orders, total, err := a.Store.GetWholesaleOrders(status, page, limit)
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
+	}
+	return c.JSON(fiber.Map{
+		"data": orders,
+		"meta": fiber.Map{"total": total, "page": page, "limit": limit},
+	})
+}
+
+func (a *API) GetAdminWholesaleOrder(c *fiber.Ctx) error {
+	id := c.Params("id")
+	order, err := a.Store.GetWholesaleOrder(id)
+	if err != nil {
+		return c.Status(fiber.StatusNotFound).JSON(fiber.Map{"error": "Pesanan grosir tidak ditemukan"})
+	}
+	return c.JSON(order)
+}
+
+func (a *API) UpdateWholesaleOrderStatus(c *fiber.Ctx) error {
+	id := c.Params("id")
+	var req struct {
+		Status string `json:"status"`
+	}
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "Invalid request body"})
+	}
+	if err := a.Store.UpdateWholesaleOrderStatus(id, req.Status); err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
+	}
+	return c.JSON(fiber.Map{"status": "success", "message": "Status pesanan grosir berhasil diperbarui."})
+}
+
 // ─── Route Setup ─────────────────────────────────────────────────────────────
 
 func SetupRoutes(router fiber.Router, s store.Store) {
@@ -1252,11 +1304,18 @@ func SetupRoutes(router fiber.Router, s store.Store) {
 	router.Put("/admin/wholesale/tiers/:id", api.UpdateWholesaleTier)
 	router.Get("/admin/wholesale/eligible-products", api.GetWholesaleEligibleProducts)
 	router.Put("/admin/wholesale/eligible-products", api.UpdateWholesaleEligibleProducts)
+	router.Get("/admin/wholesale/orders", api.ListAdminWholesaleOrders)
+	router.Get("/admin/wholesale/orders/:id", api.GetAdminWholesaleOrder)
+	router.Put("/admin/wholesale/orders/:id/status", api.UpdateWholesaleOrderStatus)
+	router.Get("/admin/resellers/orders", api.ListAdminWholesaleOrders)
+	router.Get("/admin/resellers/orders/:id", api.GetAdminWholesaleOrder)
+	router.Put("/admin/resellers/orders/:id/status", api.UpdateWholesaleOrderStatus)
 	router.Get("/admin/gateway-status", api.GetGatewayStatus)
 	router.Put("/admin/settings", api.UpdateSettings)
 
 	// Resellers & Webhooks
 	router.Get("/admin/resellers", api.ListResellers)
+	router.Put("/admin/resellers/:id/status", api.UpdateResellerStatus)
 	router.Get("/webhooks/midtrans", api.MidtransWebhookHealth)
 	router.Post("/webhooks/midtrans", api.MidtransWebhook)
 	router.Get("/webhooks/biteship", api.BiteshipWebhookHealth)

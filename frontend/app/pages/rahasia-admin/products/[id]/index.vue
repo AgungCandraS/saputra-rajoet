@@ -1,4 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ middleware: 'admin' })
-await navigateTo('/rahasia-admin/products/new', { replace: true })
+definePageMeta({ layout: 'admin' })
+const route = useRoute()
+await navigateTo(`/rahasia-admin/products/${route.params.id}/edit`, { replace: true })
 </script>
