@@ -93,3 +93,5 @@ cd backend && go run cmd/server/main.go
 - Do NOT disable SSR.
 - Do NOT write plain JavaScript files (`.js`) — use TypeScript.
 - Do NOT use `@apply` in component `<style>` blocks.
+- Do NOT use hardcoded mockup/dummy data in the admin dashboard panel — always integrate with the real Go Fiber & PostgreSQL backend API.
+- Do NOT deviate from "The Gauge Grid" design system tokens (Wool White `#FBF9F4`, Deep Indigo `#1B2A41`, Burnt Henna `#8E3B2E`, Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono).

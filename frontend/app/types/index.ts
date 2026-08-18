@@ -441,6 +441,29 @@ export interface TopProductRanked {
   image?: string
 }
 
+export interface AdminStatsRecentOrder {
+  id: string
+  orderNumber: string
+  customerName: string
+  customerCity?: string
+  total: number
+  status: OrderStatus | string
+  createdAt: string
+}
+
+export interface AdminStatsData {
+  totalSales: number
+  newOrdersCount: number
+  processingOrdersCount: number
+  lowStockCount: number
+  activeOrdersCount: number
+  resellersCount: number
+  growthPct: number
+  recentOrders: AdminStatsRecentOrder[]
+  chartData: { label: string; sales: number }[]
+  topProducts: TopProductRanked[]
+}
+
 export interface AnalyticsOverview {
   totalPenjualan: number
   growthPct: number

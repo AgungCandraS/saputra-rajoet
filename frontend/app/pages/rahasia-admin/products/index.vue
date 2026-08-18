@@ -239,23 +239,23 @@ function toggleSelectAll(e: Event) {
   }
 }
 
-function confirmDelete(prod: any) {
+async function confirmDelete(prod: any) {
   if (confirm(`Yakin ingin menghapus produk "${prod.title}" dari katalog gudang?`)) {
-    productStore.deleteProduct(prod.id)
+    await productStore.deleteProduct(prod.id)
     toast.success(`Produk "${prod.title}" berhasil dihapus.`, 'Produk Dihapus')
   }
 }
 
-function handleBulkDelete() {
+async function handleBulkDelete() {
   if (confirm(`Yakin ingin menghapus ${selectedIds.value.length} produk terpilih?`)) {
-    productStore.bulkDelete(selectedIds.value)
+    await productStore.bulkDelete(selectedIds.value)
     toast.success(`${selectedIds.value.length} produk berhasil dihapus massal.`, 'Hapus Massal')
     selectedIds.value = []
   }
 }
 
-function handleBulkAddStock() {
-  productStore.bulkUpdateStock(selectedIds.value, 10)
+async function handleBulkAddStock() {
+  await productStore.bulkUpdateStock(selectedIds.value, 10)
   toast.success(`Stok +10 pcs ditambahkan ke ${selectedIds.value.length} produk.`, 'Update Stok')
 }
 

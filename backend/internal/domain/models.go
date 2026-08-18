@@ -471,6 +471,7 @@ type AdminStatsRecentOrder struct {
 	ID           string      `json:"id"`
 	OrderNumber  string      `json:"orderNumber"`
 	CustomerName string      `json:"customerName"`
+	CustomerCity string      `json:"customerCity"`
 	Total        int         `json:"total"`
 	Status       OrderStatus `json:"status"`
 	CreatedAt    time.Time   `json:"createdAt"`
@@ -482,12 +483,16 @@ type AdminStatsChartData struct {
 }
 
 type AdminStats struct {
-	TotalSales        int                     `json:"totalSales"`
-	ActiveOrdersCount int                     `json:"activeOrdersCount"`
-	ResellersCount    int                     `json:"resellersCount"`
-	GrowthPct         float64                 `json:"growthPct"`
-	RecentOrders      []AdminStatsRecentOrder `json:"recentOrders"`
-	ChartData         []AdminStatsChartData   `json:"chartData"`
+	TotalSales            int                     `json:"totalSales"`
+	NewOrdersCount        int                     `json:"newOrdersCount"`
+	ProcessingOrdersCount int                     `json:"processingOrdersCount"`
+	LowStockCount         int                     `json:"lowStockCount"`
+	ActiveOrdersCount     int                     `json:"activeOrdersCount"`
+	ResellersCount        int                     `json:"resellersCount"`
+	GrowthPct             float64                 `json:"growthPct"`
+	RecentOrders          []AdminStatsRecentOrder `json:"recentOrders"`
+	ChartData             []AdminStatsChartData   `json:"chartData"`
+	TopProducts           []TopProductRanked      `json:"topProducts"`
 }
 
 type TopProductRanked struct {
