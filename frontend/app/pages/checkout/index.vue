@@ -703,7 +703,7 @@ onMounted(() => {
 useHead({
   title: 'Checkout & Pembayaran | Saputra Rajut',
   meta: [
-    { name: 'description', content: 'Selesaikan pemesanan busana rajut Saputra Rajut secara aman dengan verifikasi pembayaran otomatis.' }
-  ]
+    { name: 'description', content: 'Selesaikan pemesanan busana rajut Saputra Rajut secara aman dengan verifikasi pembayaran otomatis.' },
+  ],
 })
 </script>
