@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: saputra-rajut-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: saputra_rajut
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d saputra_rajut"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: saputra-rajut-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      APP_ENV: development
+      DATABASE_URL: host=db user=postgres password=postgres dbname=saputra_rajut port=5432 sslmode=disable TimeZone=Asia/Jakarta
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      JWT_SECRET: saputra-rajut-dev-secret-change-me
+      DATA_DIR: /app/data
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

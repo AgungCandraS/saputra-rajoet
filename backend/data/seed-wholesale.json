@@ -1,0 +1,58 @@
+{
+  "tiers": [
+    {
+      "id": "tier-pemula",
+      "name": "Pemula",
+      "minQty": 12,
+      "discountPct": 20,
+      "pricePerPiece": "Mulai Rp 220.000",
+      "perks": [
+        "Minimum 12 pcs per model",
+        "Diskon 20% dari harga eceran",
+        "Pilihan 3 warna per model",
+        "Packaging standar Saputra Rajut",
+        "Pengiriman 5–7 hari kerja",
+        "Dukungan WhatsApp bisnis"
+      ],
+      "isPopular": false
+    },
+    {
+      "id": "tier-pertumbuhan",
+      "name": "Pertumbuhan",
+      "badge": "Paling Populer",
+      "minQty": 36,
+      "discountPct": 30,
+      "pricePerPiece": "Mulai Rp 185.000",
+      "perks": [
+        "Minimum 36 pcs per model",
+        "Diskon 30% dari harga eceran",
+        "Pilihan 6 warna per model",
+        "Custom label merek Anda",
+        "Packaging premium branded",
+        "Pengiriman 3–5 hari kerja",
+        "Account manager khusus",
+        "Akses preview koleksi baru"
+      ],
+      "isPopular": true
+    },
+    {
+      "id": "tier-pro",
+      "name": "Pro",
+      "minQty": 100,
+      "discountPct": 40,
+      "pricePerPiece": "Mulai Rp 155.000",
+      "perks": [
+        "Minimum 100 pcs (mix model)",
+        "Diskon 40% dari harga eceran",
+        "Pilihan warna tak terbatas",
+        "Custom desain & gauge",
+        "Packaging fully custom",
+        "Pengiriman 2–3 hari kerja",
+        "Dedicated production line",
+        "Co-branding opportunity",
+        "Net 30 payment terms"
+      ],
+      "isPopular": false
+    }
+  ]
+}

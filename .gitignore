@@ -1,0 +1,33 @@
+# Node & Nuxt dependencies / build outputs
+node_modules/
+**/node_modules/
+.output/
+.data/
+.nuxt/
+.nitro/
+.cache/
+dist/
+logs/
+*.log
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# OS / Editor Files
+.DS_Store
+Thumbs.db
+.fleet/
+.idea/
+.vscode/
+
+# Go build outputs and testing artifacts
+/backend/bin/
+/backend/*.exe
+/backend/*.test
+/backend/vendor/
+/backend/covreport
+/backend/tmp/
+*.exe
+tmp/

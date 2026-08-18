@@ -1,0 +1,92 @@
+{
+  "orders": [
+    {
+      "id": "ord-001",
+      "orderNumber": "SR-2024-00142",
+      "customerName": "Dewi Rahayu",
+      "email": "dewi.rahayu@email.com",
+      "whatsapp": "081234567890",
+      "status": "dikirim",
+      "courier": "JNE REG",
+      "resiNumber": "JNE0123456789012",
+      "estimatedArrival": "7 Agustus 2024",
+      "items": [
+        {
+          "productId": "prod-001",
+          "title": "Sweater Rajut Oversized \"Archipelago\"",
+          "size": "M",
+          "qty": 1,
+          "price": 485000
+        },
+        {
+          "productId": "prod-017",
+          "title": "Beanie Rajut \"Merbabu\"",
+          "size": "Free Size",
+          "qty": 2,
+          "price": 145000
+        }
+      ],
+      "statusHistory": [
+        {
+          "status": "diterima",
+          "note": "Pesanan Anda telah diterima dan sedang menunggu konfirmasi pembayaran.",
+          "occurredAt": "2024-08-03T09:00:00Z"
+        },
+        {
+          "status": "diproses",
+          "note": "Pembayaran dikonfirmasi. Tim perajin kami mulai mempersiapkan pesanan Anda dengan penuh kasih.",
+          "occurredAt": "2024-08-03T11:30:00Z"
+        },
+        {
+          "status": "dikirim",
+          "note": "Pesanan dikemas dengan aman dan diserahkan ke kurir JNE. Paket dalam perjalanan menuju Anda.",
+          "occurredAt": "2024-08-04T14:00:00Z"
+        }
+      ],
+      "createdAt": "2024-08-03T09:00:00Z"
+    },
+    {
+      "id": "ord-002",
+      "orderNumber": "SR-2024-00138",
+      "customerName": "Rizki Pratama",
+      "email": "rizki.pratama@email.com",
+      "whatsapp": "082134567890",
+      "status": "selesai",
+      "courier": "SiCepat HALU",
+      "resiNumber": "SCP0987654321098",
+      "estimatedArrival": "5 Agustus 2024",
+      "items": [
+        {
+          "productId": "prod-009",
+          "title": "Celana Rajut Wide-Leg \"Toraja\"",
+          "size": "L",
+          "qty": 1,
+          "price": 420000
+        }
+      ],
+      "statusHistory": [
+        {
+          "status": "diterima",
+          "note": "Pesanan diterima.",
+          "occurredAt": "2024-08-01T10:00:00Z"
+        },
+        {
+          "status": "diproses",
+          "note": "Sedang diproses.",
+          "occurredAt": "2024-08-01T14:00:00Z"
+        },
+        {
+          "status": "dikirim",
+          "note": "Dalam perjalanan.",
+          "occurredAt": "2024-08-02T09:00:00Z"
+        },
+        {
+          "status": "selesai",
+          "note": "Paket diterima oleh penerima. Terima kasih sudah berbelanja di Saputra Rajut!",
+          "occurredAt": "2024-08-05T13:00:00Z"
+        }
+      ],
+      "createdAt": "2024-08-01T10:00:00Z"
+    }
+  ]
+}

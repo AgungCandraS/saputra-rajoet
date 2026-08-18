@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saputra Rajut - Order Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#394760",
+                        "on-tertiary-container": "#8d9480",
+                        "on-tertiary-fixed": "#171d10",
+                        "error": "#ba1a1a",
+                        "primary": "#05152b",
+                        "on-tertiary-fixed-variant": "#424939",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdad4",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#ff9381",
+                        "on-surface-variant": "#44474d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#0c1c32",
+                        "on-background": "#1b1c19",
+                        "on-primary-container": "#8291ad",
+                        "surface-variant": "#e4e2dd",
+                        "outline": "#75777e",
+                        "inverse-on-surface": "#f2f1ec",
+                        "surface-bright": "#fbf9f4",
+                        "primary-fixed": "#d5e3ff",
+                        "background": "#fbf9f4",
+                        "surface": "#fbf9f4",
+                        "surface-tint": "#505f79",
+                        "inverse-primary": "#b8c7e5",
+                        "secondary": "#9a4436",
+                        "tertiary-container": "#262c1d",
+                        "tertiary-fixed-dim": "#c2c9b4",
+                        "outline-variant": "#c5c6ce",
+                        "on-surface": "#1b1c19",
+                        "surface-container-low": "#f5f3ee",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dbdad5",
+                        "surface-container-high": "#eae8e3",
+                        "tertiary": "#11170a",
+                        "tertiary-fixed": "#dee5cf",
+                        "surface-container-highest": "#e4e2dd",
+                        "on-secondary-container": "#772a1e",
+                        "inverse-surface": "#30312e",
+                        "surface-container": "#f0eee9",
+                        "secondary-fixed-dim": "#ffb4a7",
+                        "on-secondary-fixed": "#400200",
+                        "primary-fixed-dim": "#b8c7e5",
+                        "on-secondary-fixed-variant": "#7b2d21",
+                        "primary-container": "#1b2a41"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "xs": "4px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Bricolage Grotesque"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Bricolage Grotesque"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .stitch-divider {
+            border-bottom: 1px dotted var(--tw-colors-outline-variant);
+        }
+        .knit-texture {
+            background-image: radial-gradient(var(--tw-colors-outline-variant) 1px, transparent 1px);
+            background-size: 8px 8px;
+            opacity: 0.1;
+        }
+        /* Custom scrollbar for table */
+        .table-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        .table-container::-webkit-scrollbar-track {
+            background: var(--tw-colors-surface-container-low);
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--tw-colors-outline-variant);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-dotted border-outline-variant flex justify-between items-center px-gutter ml-64 z-40">
+<div class="flex-1 flex items-center gap-4">
+<!-- Search placeholder on left as per JSON -->
+<div class="relative w-64 hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-full font-body-md text-body-md focus:border-primary-container focus:ring-0 transition-colors" placeholder="Cari pesanan..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors hover:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors hover:scale-95 duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="Admin User Avatar" class="w-full h-full object-cover" data-alt="Close up portrait of an Indonesian artisanal admin, natural warm light, subtle earthy tones, clean aesthetic, focus on authentic texture and natural skin tones, professional yet approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLOQYRRE5Ww-xB3kHHOJP0hkMDvK9HkOrc1fuSolwQ9wkOUYs_QGpCqj097VqFiZSYQnLHa3NNcNgt5ahftiQ_fpTwF-CUB8rpOmzUSQR1uJ-zwzjc4PjUbi51VD5ZtoNBW93EJafoJgXKfqofeD3OcQHCLq04m8mjD_DsCIy8G4d6Dn21xcU76pI2tYvaFaBTv-yCRxj_SGnYZFArS3BCp_nyX3lvmdN87ZVTGlANeopNfC3tJ-3JkQ"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-surface-dim border-r border-outline-variant dark:border-outline flex flex-col py-lg z-50">
+<div class="px-gutter mb-xl flex flex-col gap-1">
+<div class="w-12 h-12 mb-4 rounded-lg bg-surface-container-low flex items-center justify-center border border-outline-variant">
+<img alt="Saputra Rajut Logo" class="w-8 h-8 object-contain" data-alt="Minimalist logo for an Indonesian knitwear brand, featuring clean geometric shapes inspired by traditional weaving patterns, executed in deep indigo and raw flax tones, tactile and organic feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXITSpdirUS_I2bSzv4O1185hyyrz1zXOxS0Qmk8G-7ZR_xP3__j-XHL4q9YD5tGSylzZApLRAvWtpKjUXEn1qq8t9xh0FkMQDg0bLKGApbZig6bNa2DaVjostrbk2KmKuEcBg7MfVQVKuWlWHLNvktWpg2YsSbhfoo-NMe4fepyXVPk2H7VzUYawwsI_087Op-jDB_bzfQedVxnjm1WdvsGxnE0Apy-HMgQg-eGBN0dWGAoR6450Y0g"/>
+</div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed tracking-tight">Saputra Rajut</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Artisanal Admin</p>
+</div>
+<div class="flex-1 overflow-y-auto px-4 flex flex-col gap-2">
+<!-- Navigation Items -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">dashboard</span>
+<span class="font-label-bold text-label-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">inventory_2</span>
+<span class="font-label-bold text-label-bold">Product Catalog</span>
+</a>
+<!-- Active State: Order Management -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-primary-fixed font-bold border-r-4 border-secondary bg-surface-container-low rounded-l-lg transition-transform duration-200 active:scale-95 group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">shopping_basket</span>
+<span class="font-label-bold text-label-bold">Order Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">groups</span>
+<span class="font-label-bold text-label-bold">Artisan Network</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">analytics</span>
+<span class="font-label-bold text-label-bold">Analytics</span>
+</a>
+</div>
+<div class="px-gutter mt-auto pt-8 flex flex-col gap-4 border-t border-dotted border-outline-variant">
+<button class="w-full h-12 flex items-center justify-center gap-2 bg-secondary text-on-secondary font-label-bold text-label-bold rounded-lg hover:scale-95 transition-transform duration-200 active:scale-90 shadow-sm">
+                + New Product
+            </button>
+<div class="flex gap-4 text-on-surface-variant mt-4">
+<a class="flex-1 flex justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-xl">settings</span></a>
+<a class="flex-1 flex justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-xl">help</span></a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 px-margin-desktop pb-32 min-h-screen relative">
+<!-- Knit Texture Background Overlay -->
+<div class="absolute inset-0 knit-texture pointer-events-none z-[-1]"></div>
+<div class="max-w-7xl mx-auto flex flex-col gap-md">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-primary mb-2">Manajemen Pesanan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Pantau dan kelola pesanan rajutan artisanal Anda. Pastikan setiap detail sempurna sebelum pengiriman.</p>
+</div>
+<button class="h-10 px-4 flex items-center gap-2 border-2 border-primary-container text-primary-container font-label-bold text-label-bold rounded-lg hover:bg-surface-container-high hover:scale-95 transition-transform duration-200 shrink-0">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export CSV
+                </button>
+</div>
+<!-- Summary Cards (Bento style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-[24px] flex flex-col justify-between hover:scale-[0.98] transition-transform duration-300 group">
+<div class="flex justify-between items-start mb-8">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">hourglass_empty</span>
+</div>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-sm text-label-sm rounded-md border border-outline-variant/50">Urgent</span>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-1">Menunggu Diproses</h3>
+<p class="font-display-lg text-display-lg text-primary">12</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-[24px] flex flex-col justify-between hover:scale-[0.98] transition-transform duration-300">
+<div class="flex justify-between items-start mb-8">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">today</span>
+</div>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-1">Pesanan Hari Ini</h3>
+<p class="font-display-lg text-display-lg text-primary">48</p>
+</div>
+</div>
+<!-- Card 3 (Emphasized) -->
+<div class="bg-primary-container text-on-primary border border-primary-container p-6 rounded-[24px] flex flex-col justify-between relative overflow-hidden hover:scale-[0.98] transition-transform duration-300">
+<!-- Subtle pattern overlay for emphasis -->
+<div class="absolute -right-4 -top-4 opacity-10 rotate-12">
+<span class="material-symbols-outlined text-[120px]">payments</span>
+</div>
+<div class="flex justify-between items-start mb-8 relative z-10">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-on-primary">trending_up</span>
+</div>
+</div>
+<div class="relative z-10">
+<h3 class="font-label-bold text-label-bold text-inverse-primary uppercase tracking-wider mb-1">Pendapatan (Minggu Ini)</h3>
+<p class="font-headline-md text-headline-md text-on-primary">Rp 42.500.000</p>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[24px] overflow-hidden flex flex-col">
+<!-- Tabs -->
+<div class="flex overflow-x-auto border-b border-dotted border-outline-variant stitch-divider bg-surface-container-low/50">
+<button class="px-6 py-4 font-label-bold text-label-bold text-primary border-b-2 border-secondary bg-surface-container-lowest whitespace-nowrap">Semua</button>
+<button class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">Dibayar</button>
+<button class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">Diproses</button>
+<button class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">Dikirim</button>
+<button class="px-6 py-4 font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-container-high transition-colors whitespace-nowrap">Selesai</button>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto table-container">
+<table class="w-full text-left border-collapse min-w-[900px]">
+<thead>
+<tr class="bg-surface-container-low/30 stitch-divider">
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Order ID</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Customer</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Date</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Total</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Payment</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Courier</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold">Status</th>
+<th class="px-6 py-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-bold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-dotted divide-outline-variant font-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4 font-label-bold text-label-bold text-primary">#SR-9942</td>
+<td class="px-6 py-4">Almira Wijaya</td>
+<td class="px-6 py-4 text-on-surface-variant">24 Oct 2023</td>
+<td class="px-6 py-4 font-label-bold text-label-bold">Rp 1.250.000</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2" title="BCA">
+<span class="material-symbols-outlined text-primary-container">account_balance</span>
+<span class="text-sm">BCA</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2" title="J&amp;T">
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+<span class="text-sm">J&amp;T</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f5f3ee] text-[#1b2a41] border border-[#c5c6ce]">
+                                        Menunggu
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4 font-label-bold text-label-bold text-primary">#SR-9941</td>
+<td class="px-6 py-4">Bima Santoso</td>
+<td class="px-6 py-4 text-on-surface-variant">24 Oct 2023</td>
+<td class="px-6 py-4 font-label-bold text-label-bold">Rp 850.000</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2" title="Midtrans">
+<span class="material-symbols-outlined text-primary-container">payments</span>
+<span class="text-sm">Midtrans</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2" title="Sicepat">
+<span class="material-symbols-outlined text-secondary">airport_shuttle</span>
+<span class="text-sm">Sicepat</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#dee5cf] text-[#171d10] border border-[#8d9480]">
+                                        Diproses
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4 font-label-bold text-label-bold text-primary">#SR-9940</td>
+<td class="px-6 py-4">Citra Lestari</td>
+<td class="px-6 py-4 text-on-surface-variant">23 Oct 2023</td>
+<td class="px-6 py-4 font-label-bold text-label-bold">Rp 2.100.000</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2" title="BCA">
+<span class="material-symbols-outlined text-primary-container">account_balance</span>
+<span class="text-sm">BCA</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2" title="J&amp;T">
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+<span class="text-sm">J&amp;T</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#d5e3ff] text-[#0c1c32] border border-[#8291ad]">
+                                        Dikirim
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4 font-label-bold text-label-bold text-primary">#SR-9939</td>
+<td class="px-6 py-4">Diana Purnama</td>
+<td class="px-6 py-4 text-on-surface-variant">22 Oct 2023</td>
+<td class="px-6 py-4 font-label-bold text-label-bold">Rp 450.000</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2" title="Midtrans">
+<span class="material-symbols-outlined text-primary-container">payments</span>
+<span class="text-sm">Midtrans</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2" title="Sicepat">
+<span class="material-symbols-outlined text-secondary">airport_shuttle</span>
+<span class="text-sm">Sicepat</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#fbf9f4] text-[#44474d] border border-[#c5c6ce]">
+                                        Selesai
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 border-t border-dotted border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<span class="text-sm text-on-surface-variant">Menampilkan 1-4 dari 48 pesanan</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded border border-outline-variant bg-surface-container-high flex items-center justify-center font-label-bold text-label-bold">1</button>
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-bold text-label-bold">2</button>
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-bold text-label-bold">3</button>
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

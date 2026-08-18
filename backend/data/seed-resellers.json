@@ -1,0 +1,88 @@
+{
+  "resellers": [
+    {
+      "id": "res-001",
+      "name": "Boutique Anya",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "joinedAt": "2023-01-15T00:00:00Z",
+      "tier": "Premium Partner",
+      "totalSales": 124500000,
+      "lastRestockAt": "2026-08-05T10:00:00Z",
+      "contactPerson": "Anya Geraldine",
+      "contactWhatsapp": "+62 812-3456-7890",
+      "avatar": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&q=80",
+      "status": "aktif"
+    },
+    {
+      "id": "res-002",
+      "name": "Galeri Benang",
+      "city": "Yogyakarta",
+      "province": "DIY",
+      "joinedAt": "2023-03-20T00:00:00Z",
+      "tier": "Sustainable Focus",
+      "totalSales": 45200000,
+      "lastRestockAt": "2026-07-17T10:00:00Z",
+      "contactPerson": "Sari Wulandari",
+      "contactWhatsapp": "+62 815-9988-7766",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&q=80",
+      "status": "aktif"
+    },
+    {
+      "id": "res-003",
+      "name": "Omah Rajut",
+      "city": "Surabaya",
+      "province": "Jawa Timur",
+      "joinedAt": "2022-11-01T00:00:00Z",
+      "tier": "Premium Partner",
+      "totalSales": 210800000,
+      "lastRestockAt": "2026-08-02T10:00:00Z",
+      "contactPerson": "Dewi Kusuma",
+      "contactWhatsapp": "+62 811-2233-4455",
+      "avatar": "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=80&q=80",
+      "status": "aktif"
+    },
+    {
+      "id": "res-004",
+      "name": "Knit & Rest",
+      "city": "Jakarta Selatan",
+      "province": "DKI Jakarta",
+      "joinedAt": "2023-03-10T00:00:00Z",
+      "tier": "Standard",
+      "totalSales": 45200000,
+      "lastRestockAt": "2026-07-17T10:00:00Z",
+      "contactPerson": "Ahmad Rizki",
+      "contactWhatsapp": "+62 899-1122-3344",
+      "avatar": "",
+      "status": "aktif"
+    },
+    {
+      "id": "res-005",
+      "name": "Toko Ceria",
+      "city": "Jakarta Selatan",
+      "province": "DKI Jakarta",
+      "joinedAt": "2023-03-25T00:00:00Z",
+      "tier": "Standard",
+      "totalSales": 22100000,
+      "lastRestockAt": "2026-07-10T10:00:00Z",
+      "contactPerson": "Budi Hartono",
+      "contactWhatsapp": "+62 877-5544-3322",
+      "avatar": "",
+      "status": "aktif"
+    },
+    {
+      "id": "res-006",
+      "name": "Seni Studio",
+      "city": "Bandung",
+      "province": "Jawa Barat",
+      "joinedAt": "2026-08-01T00:00:00Z",
+      "tier": "Standard",
+      "totalSales": 0,
+      "lastRestockAt": "2026-08-01T00:00:00Z",
+      "contactPerson": "Maria Ozawa",
+      "contactWhatsapp": "+62 813-8888-9999",
+      "avatar": "",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Print Shipping Label - Saputra Rajut</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#394760",
+                      "on-tertiary-container": "#8d9480",
+                      "on-tertiary-fixed": "#171d10",
+                      "error": "#ba1a1a",
+                      "primary": "#05152b",
+                      "on-tertiary-fixed-variant": "#424939",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#ffdad4",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#ff9381",
+                      "on-surface-variant": "#44474d",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#0c1c32",
+                      "on-background": "#1b1c19",
+                      "on-primary-container": "#8291ad",
+                      "surface-variant": "#e4e2dd",
+                      "outline": "#75777e",
+                      "inverse-on-surface": "#f2f1ec",
+                      "surface-bright": "#fbf9f4",
+                      "primary-fixed": "#d5e3ff",
+                      "background": "#fbf9f4",
+                      "surface": "#fbf9f4",
+                      "surface-tint": "#505f79",
+                      "inverse-primary": "#b8c7e5",
+                      "secondary": "#9a4436",
+                      "tertiary-container": "#262c1d",
+                      "tertiary-fixed-dim": "#c2c9b4",
+                      "outline-variant": "#c5c6ce",
+                      "on-surface": "#1b1c19",
+                      "surface-container-low": "#f5f3ee",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#dbdad5",
+                      "surface-container-high": "#eae8e3",
+                      "tertiary": "#11170a",
+                      "tertiary-fixed": "#dee5cf",
+                      "surface-container-highest": "#e4e2dd",
+                      "on-secondary-container": "#772a1e",
+                      "inverse-surface": "#30312e",
+                      "surface-container": "#f0eee9",
+                      "secondary-fixed-dim": "#ffb4a7",
+                      "on-secondary-fixed": "#400200",
+                      "primary-fixed-dim": "#b8c7e5",
+                      "on-secondary-fixed-variant": "#7b2d21",
+                      "primary-container": "#1b2a41"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "24px",
+                      "xs": "4px",
+                      "xl": "80px",
+                      "lg": "48px",
+                      "sm": "12px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "label-bold": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg-mobile": [
+                              "Bricolage Grotesque"
+                      ],
+                      "label-sm": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Bricolage Grotesque"
+                      ],
+                      "headline-md": [
+                              "Bricolage Grotesque"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-sm": [
+                              "Bricolage Grotesque"
+                      ]
+              },
+              "fontSize": {
+                      "label-bold": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      }
+            },
+          }
+        }
+      </script>
+<style>
+          @media print {
+              body {
+                  background-color: white !important;
+                  -webkit-print-color-adjust: exact;
+                  margin: 0;
+                  padding: 0;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  height: 100vh;
+              }
+              .print-hide {
+                  display: none !important;
+              }
+              .shipping-label {
+                  box-shadow: none !important;
+                  border: 1px solid #000 !important;
+                  width: 100mm;
+                  height: 150mm;
+                  margin: 0;
+              }
+          }
+          
+          /* Raw Flax border effect referencing knitting gauge */
+          .border-raw-flax {
+              border: 1px dotted #c5c6ce; /* Using outline-variant as Raw Flax proxy */
+          }
+          .border-b-raw-flax {
+              border-bottom: 1px dotted #c5c6ce;
+          }
+          .border-r-raw-flax {
+              border-right: 1px dotted #c5c6ce;
+          }
+      </style>
+</head>
+<body class="bg-surface-container-low min-h-screen flex flex-col items-center py-12 px-4 font-body-md text-on-surface">
+<!-- Print Action Bar -->
+<div class="print-hide w-full max-w-md mb-8 flex justify-between items-center bg-surface-container-highest p-4 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<span class="font-label-bold text-label-bold text-primary">Label Pengiriman</span>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-bold text-label-bold flex items-center gap-2 hover:bg-secondary-container hover:text-on-secondary-container transition-transform duration-200 active:scale-95 shadow-sm" onclick="window.print()">
+<span class="material-symbols-outlined">print</span>
+            Cetak Label
+        </button>
+</div>
+<!-- 10x15cm (100x150mm) Shipping Label Canvas -->
+<div class="shipping-label w-[100mm] h-[150mm] bg-surface-container-lowest border-2 border-outline-variant rounded-md shadow-md flex flex-col relative overflow-hidden shrink-0">
+<!-- Header: Logos & Service -->
+<div class="flex items-stretch border-b-raw-flax h-24 shrink-0">
+<!-- Pos Indonesia / Service Area -->
+<div class="w-1/2 p-4 flex flex-col justify-center border-r-raw-flax relative bg-surface-container-low">
+<!-- Decorative stitch pattern in background -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#05152b 1px, transparent 1px); background-size: 8px 8px;"></div>
+<div class="relative z-10 flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">POS INDONESIA</span>
+<span class="font-label-bold text-label-bold text-secondary tracking-widest uppercase">Kilat Khusus</span>
+</div>
+</div>
+<!-- Brand / Date Area -->
+<div class="w-1/2 p-4 flex flex-col items-end justify-between text-right bg-surface">
+<span class="font-display-lg-mobile text-[18px] leading-tight text-primary font-bold">Saputra<br/>Rajut</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">7 Agu 2026</span>
+</div>
+</div>
+<!-- Barcode Section -->
+<div class="border-b-raw-flax p-4 flex flex-col items-center justify-center shrink-0 bg-surface-container-lowest">
+<!-- Simulated Barcode Graphic -->
+<div aria-hidden="true" class="w-full h-16 flex gap-[2px] items-end justify-center mb-2 px-2">
+<div class="w-1 h-full bg-primary"></div>
+<div class="w-[2px] h-full bg-primary"></div>
+<div class="w-[3px] h-full bg-primary"></div>
+<div class="w-1 h-full bg-primary"></div>
+<div class="w-[2px] h-full bg-primary"></div>
+<div class="w-2 h-full bg-primary"></div>
+<div class="w-[1px] h-full bg-primary"></div>
+<div class="w-[3px] h-full bg-primary"></div>
+<div class="w-1 h-full bg-primary"></div>
+<div class="w-[2px] h-full bg-primary"></div>
+<div class="w-[4px] h-full bg-primary"></div>
+<div class="w-[2px] h-full bg-primary"></div>
+<div class="w-1 h-full bg-primary"></div>
+<div class="w-[1px] h-full bg-primary"></div>
+<div class="w-[3px] h-full bg-primary"></div>
+<div class="w-[2px] h-full bg-primary"></div>
+<div class="w-[1px] h-full bg-primary"></div>
+<div class="w-2 h-full bg-primary"></div>
+<div class="w-[2px] h-full bg-primary"></div>
+<div class="w-[3px] h-full bg-primary"></div>
+<div class="w-1 h-full bg-primary"></div>
+<div class="w-[2px] h-full bg-primary"></div>
+<div class="w-1 h-full bg-primary"></div>
+<div class="w-[3px] h-full bg-primary"></div>
+<div class="w-[2px] h-full bg-primary"></div>
+<div class="w-1 h-full bg-primary"></div>
+</div>
+<span class="font-headline-sm text-[20px] font-bold text-primary tracking-widest font-mono">POS-893-442-109</span>
+</div>
+<!-- Addresses Section -->
+<div class="flex-1 flex flex-col min-h-0 bg-surface">
+<!-- Receiver (Penerima) - Larger, High Priority -->
+<div class="flex-1 p-5 flex flex-col border-b-raw-flax relative">
+<div class="absolute top-4 right-4 bg-tertiary-container text-on-tertiary-container px-2 py-1 rounded-sm border border-tertiary-fixed-dim">
+<span class="font-label-bold text-[10px] tracking-wider uppercase">Penerima</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary font-bold mb-2">Budi Santoso</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1 leading-relaxed max-w-[85%]">
+                    Jalan Pembangunan No. 123, Rt 04 Rw 05, Kelurahan Sukamaju, Kecamatan Tarogong Kidul
+                </p>
+<div class="mt-4 flex items-end justify-between">
+<div class="font-display-lg-mobile text-[24px] font-bold text-primary leading-none">
+                        Garut
+                    </div>
+<div class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-label-bold text-[16px] font-bold border border-primary-fixed-dim">
+                        44151
+                    </div>
+</div>
+</div>
+<!-- Sender (Pengirim) - Smaller, Secondary -->
+<div class="h-28 shrink-0 p-4 bg-surface-container-low flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-[16px] text-outline">person_pin_circle</span>
+<span class="font-label-bold text-label-sm text-outline tracking-wider uppercase">Pengirim</span>
+</div>
+<h3 class="font-label-bold text-label-bold text-primary mb-1">Saputra Rajut</h3>
+<p class="font-body-md text-label-sm text-on-surface-variant leading-tight">
+                    Bandung, Jawa Barat<br/>
+                    0812-3456-7890
+                </p>
+</div>
+</div>
+<!-- Footer / Notes -->
+<div class="h-10 shrink-0 bg-surface-container-highest border-t-raw-flax flex items-center justify-between px-4">
+<span class="font-label-sm text-[10px] text-on-surface-variant">Simpan resi ini sebagai bukti pengiriman valid.</span>
+<span class="material-symbols-outlined text-[16px] text-outline">verified</span>
+</div>
+</div>
+</body></html>

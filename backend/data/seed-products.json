@@ -1,0 +1,783 @@
+{
+  "products": [
+    {
+      "id": "prod-001",
+      "title": "Sweater Rajut Oversized \"Archipelago\"",
+      "slug": "sweater-rajut-oversized-archipelago",
+      "price": 485000,
+      "originalPrice": 620000,
+      "images": [
+        "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80",
+        "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=800&q=80",
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Krem Gading",
+      "colorHex": "#F5E6C8",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "gauge": "7gg",
+      "materialTags": [
+        "100% Merino Wool",
+        "Ramah Lingkungan"
+      ],
+      "description": "Sweater oversized dengan anyaman polos tebal yang memeluk tubuh dengan lembut. Menggunakan benang merino grade A dari peternak lokal Jawa Barat, setiap helai dirajut dengan jarum gauge 7 untuk menciptakan tekstur yang terasa mewah namun tetap ringan.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isNew": true,
+      "stock": 12
+    },
+    {
+      "id": "prod-002",
+      "title": "Knitwear Cardigan \"Malioboro\"",
+      "slug": "knitwear-cardigan-malioboro",
+      "price": 395000,
+      "images": [
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80",
+        "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80",
+        "https://images.unsplash.com/photo-1542060748-10c28b62716f?w=800&q=80",
+        "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Indigo Gelap",
+      "colorHex": "#1B2A41",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "gauge": "12gg",
+      "materialTags": [
+        "Campuran Katun-Wol",
+        "Buatan Tangan"
+      ],
+      "description": "Kardigan rajut fine-gauge yang terinspirasi dari kerajinan batik Malioboro. Tekstur pointelle halus pada badan tengah menciptakan motif yang menyerupai aksara Jawa stilisasi. Cocok untuk layering semi-formal.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isBestSeller": true,
+      "stock": 8
+    },
+    {
+      "id": "prod-003",
+      "title": "Atasan Rajut Crop \"Nusantara\"",
+      "slug": "atasan-rajut-crop-nusantara",
+      "price": 275000,
+      "images": [
+        "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=800&q=80",
+        "https://images.unsplash.com/photo-1604644401890-0bd678c83788?w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80",
+        "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Terracotta Hangat",
+      "colorHex": "#B5651D",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "gauge": "14gg",
+      "materialTags": [
+        "Benang Kapas Organik"
+      ],
+      "description": "Atasan crop kasual dengan lengan ¾ dan detail rib di manset serta hem. Potongan yang bersih dan modern dengan kelembutan benang kapas organik yang terasa nyaman di kulit sepanjang hari.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 20
+    },
+    {
+      "id": "prod-004",
+      "title": "Sweater Turtleneck \"Bromo\"",
+      "slug": "sweater-turtleneck-bromo",
+      "price": 520000,
+      "images": [
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+        "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80",
+        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Abu Asap",
+      "colorHex": "#6B7280",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "gauge": "7gg",
+      "materialTags": [
+        "100% Wol Alpaka",
+        "Premium"
+      ],
+      "description": "Turtleneck medium-weight dengan polo-neck tinggi yang menjadi statement piece musim ini. Wol alpaka memberikan kehangatan ekstra tanpa rasa gatal, dengan tekstur cable knit subtle pada bahu.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isNew": true,
+      "isBestSeller": true,
+      "stock": 6
+    },
+    {
+      "id": "prod-005",
+      "title": "Kemeja Rajut \"Prambanan\"",
+      "slug": "kemeja-rajut-prambanan",
+      "price": 340000,
+      "images": [
+        "https://images.unsplash.com/photo-1542060748-10c28b62716f?w=800&q=80",
+        "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=800&q=80",
+        "https://images.unsplash.com/photo-1511401139252-f158d3209c17?w=800&q=80",
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Putih Bersih",
+      "colorHex": "#FAFAF8",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "gauge": "14gg",
+      "materialTags": [
+        "Campuran Linen-Katun",
+        "Tropis"
+      ],
+      "description": "Kemeja rajut dengan struktur flat-knit yang terasa ringan dan bernapas seperti linen, namun dengan fleksibilitas rajutan. Collar rib yang bersih memberikan kesan formal tanpa kehilangan kenyamanan kasual.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 15
+    },
+    {
+      "id": "prod-006",
+      "title": "Vest Rajut \"Batavia\"",
+      "slug": "vest-rajut-batavia",
+      "price": 255000,
+      "images": [
+        "https://images.unsplash.com/photo-1604644401890-0bd678c83788?w=800&q=80",
+        "https://images.unsplash.com/photo-1542060748-10c28b62716f?w=800&q=80",
+        "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Kopi Susu",
+      "colorHex": "#C4956A",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "gauge": "10gg",
+      "materialTags": [
+        "Benang Daur Ulang",
+        "Kriya Berkelanjutan"
+      ],
+      "description": "Vest rajut tanpa lengan dengan V-neck yang elegan. Menggunakan benang daur ulang dari sisa produksi — setiap vest adalah kontribusi nyata pada fashion berkelanjutan tanpa mengorbankan kualitas.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 18
+    },
+    {
+      "id": "prod-007",
+      "title": "Hoodie Rajut \"Kawah Ijen\"",
+      "slug": "hoodie-rajut-kawah-ijen",
+      "price": 580000,
+      "images": [
+        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+        "https://images.unsplash.com/photo-1511401139252-f158d3209c17?w=800&q=80",
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+        "https://images.unsplash.com/photo-1604644401890-0bd678c83788?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Biru Kawah",
+      "colorHex": "#2E6B8A",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "gauge": "7gg",
+      "materialTags": [
+        "100% Merino Wool",
+        "Hangat"
+      ],
+      "description": "Hoodie rajut tebal dengan kap besar dan kantong kanga depan. Warna biru terinspirasi dari fenomena api biru di Kawah Ijen — unik, berani, dan tak terlupakan. Cocok untuk gaya streetwear artisanal.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isNew": true,
+      "stock": 10
+    },
+    {
+      "id": "prod-008",
+      "title": "Blouse Rajut \"Wayang\"",
+      "slug": "blouse-rajut-wayang",
+      "price": 310000,
+      "images": [
+        "https://images.unsplash.com/photo-1511401139252-f158d3209c17?w=800&q=80",
+        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+        "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=800&q=80",
+        "https://images.unsplash.com/photo-1542060748-10c28b62716f?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Marun Tua",
+      "colorHex": "#6D2B35",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "gauge": "14gg",
+      "materialTags": [
+        "Sutra-Wol Blend",
+        "Edisi Terbatas"
+      ],
+      "description": "Blouse rajut dengan potongan feminine dan detail pointelle yang terinspirasi dari siluet wayang. Campuran sutra memberikan kilap lembut yang membuat tampilan kasual terasa lebih istimewa.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 4
+    },
+    {
+      "id": "prod-009",
+      "title": "Celana Rajut Wide-Leg \"Toraja\"",
+      "slug": "celana-rajut-wide-leg-toraja",
+      "price": 420000,
+      "images": [
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&q=80",
+        "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&q=80",
+        "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=800&q=80",
+        "https://images.unsplash.com/photo-1548883354-7622d03aca27?w=800&q=80"
+      ],
+      "category": "celana",
+      "categoryLabel": "Celana",
+      "color": "Hitam Hangat",
+      "colorHex": "#1A1A1A",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "gauge": "10gg",
+      "materialTags": [
+        "Benang Kapas Organik",
+        "Nyaman Dipakai"
+      ],
+      "description": "Celana wide-leg dengan elastis pinggang nyaman dan texture rib vertikal yang memanjankan siluet. Potongan longgar yang terasa luwes untuk beraktivitas sepanjang hari, dari WFH hingga dinner kasual.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isBestSeller": true,
+      "stock": 9
+    },
+    {
+      "id": "prod-010",
+      "title": "Celana Rajut Slim \"Borobudur\"",
+      "slug": "celana-rajut-slim-borobudur",
+      "price": 385000,
+      "images": [
+        "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&q=80",
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&q=80",
+        "https://images.unsplash.com/photo-1548883354-7622d03aca27?w=800&q=80",
+        "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=800&q=80"
+      ],
+      "category": "celana",
+      "categoryLabel": "Celana",
+      "color": "Navy Klasik",
+      "colorHex": "#1F3460",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "gauge": "12gg",
+      "materialTags": [
+        "Campuran Wol-Poliester",
+        "Anti-Kerut"
+      ],
+      "description": "Celana slim fit dengan konstruksi rajut yang mengurangi kerutan dibanding kain tenun biasa. Elastisitas alami benang memberikan kenyamanan sepanjang hari tanpa perlu stretchy fabric sintetis.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 14
+    },
+    {
+      "id": "prod-011",
+      "title": "Celana Rajut Jogger \"Merapi\"",
+      "slug": "celana-rajut-jogger-merapi",
+      "price": 295000,
+      "images": [
+        "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=800&q=80",
+        "https://images.unsplash.com/photo-1548883354-7622d03aca27?w=800&q=80",
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&q=80",
+        "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&q=80"
+      ],
+      "category": "celana",
+      "categoryLabel": "Celana",
+      "color": "Abu Gunung",
+      "colorHex": "#8B7D7B",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "gauge": "7gg",
+      "materialTags": [
+        "Katun Tebal",
+        "Kasual Sporty"
+      ],
+      "description": "Jogger rajut tebal dengan elastic ankle cuff dan drawstring pinggang. Cocok untuk santai di rumah namun tetap tampil stylish ketika keluar — konsep athleisure artisanal yang nyata.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 22
+    },
+    {
+      "id": "prod-012",
+      "title": "Celana Rajut Culottes \"Majapahit\"",
+      "slug": "celana-rajut-culottes-majapahit",
+      "price": 350000,
+      "images": [
+        "https://images.unsplash.com/photo-1548883354-7622d03aca27?w=800&q=80",
+        "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=800&q=80",
+        "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&q=80",
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&q=80"
+      ],
+      "category": "celana",
+      "categoryLabel": "Celana",
+      "color": "Cokelat Tanah",
+      "colorHex": "#8B5E3C",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "gauge": "10gg",
+      "materialTags": [
+        "Wol Kasmir Blend",
+        "Eksklusif"
+      ],
+      "description": "Culottes rajut panjang selutut dengan detail pleat depan yang membuat siluet tampak elegant. Wol kasmir blend memberikan drape yang indah dan tidak terlalu berat meski dipakai seharian.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isNew": true,
+      "stock": 7
+    },
+    {
+      "id": "prod-013",
+      "title": "Rok Rajut Mini \"Dieng\"",
+      "slug": "rok-rajut-mini-dieng",
+      "price": 265000,
+      "images": [
+        "https://images.unsplash.com/photo-1583496661160-fb5886a773c2?w=800&q=80",
+        "https://images.unsplash.com/photo-1551163943-3f7253a97007?w=800&q=80",
+        "https://images.unsplash.com/photo-1562572159-4eafd0eb05c0?w=800&q=80",
+        "https://images.unsplash.com/photo-1594938298603-c8148c4b4157?w=800&q=80"
+      ],
+      "category": "rok",
+      "categoryLabel": "Rok",
+      "color": "Hijau Daun",
+      "colorHex": "#4A7C59",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "gauge": "12gg",
+      "materialTags": [
+        "Benang Kapas Organik",
+        "Ramah Lingkungan"
+      ],
+      "description": "Rok mini dengan potongan A-line yang flirty dan detail cable knit di bagian depan. Warna hijau daun terinspirasi dari kabut pegunungan Dieng yang sejuk dan misterius.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 11
+    },
+    {
+      "id": "prod-014",
+      "title": "Rok Rajut Midi \"Sindoro\"",
+      "slug": "rok-rajut-midi-sindoro",
+      "price": 355000,
+      "images": [
+        "https://images.unsplash.com/photo-1551163943-3f7253a97007?w=800&q=80",
+        "https://images.unsplash.com/photo-1583496661160-fb5886a773c2?w=800&q=80",
+        "https://images.unsplash.com/photo-1594938298603-c8148c4b4157?w=800&q=80",
+        "https://images.unsplash.com/photo-1562572159-4eafd0eb05c0?w=800&q=80"
+      ],
+      "category": "rok",
+      "categoryLabel": "Rok",
+      "color": "Krem Alami",
+      "colorHex": "#E8D5B7",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "gauge": "10gg",
+      "materialTags": [
+        "Merino Halus",
+        "Buatan Tangan"
+      ],
+      "description": "Rok midi panjang selutut dengan tekstur garter stitch yang kaya. Potongan lurus yang sedikit flare di bagian bawah memberikan kesan feminin tanpa terlalu dramatis — sempurna untuk tampilan office casual.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isBestSeller": true,
+      "stock": 13
+    },
+    {
+      "id": "prod-015",
+      "title": "Rok Rajut Maxi \"Semeru\"",
+      "slug": "rok-rajut-maxi-semeru",
+      "price": 450000,
+      "images": [
+        "https://images.unsplash.com/photo-1562572159-4eafd0eb05c0?w=800&q=80",
+        "https://images.unsplash.com/photo-1594938298603-c8148c4b4157?w=800&q=80",
+        "https://images.unsplash.com/photo-1583496661160-fb5886a773c2?w=800&q=80",
+        "https://images.unsplash.com/photo-1551163943-3f7253a97007?w=800&q=80"
+      ],
+      "category": "rok",
+      "categoryLabel": "Rok",
+      "color": "Biru Langit",
+      "colorHex": "#87CEEB",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "gauge": "7gg",
+      "materialTags": [
+        "Wol Alpaka",
+        "Mewah"
+      ],
+      "description": "Rok maxi hingga pergelangan kaki dengan fall yang dramatis dan elegan. Wol alpaka fine memberikan berat yang tepat untuk drape yang indah, cocok untuk acara formal atau pemotretan.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isNew": true,
+      "stock": 5
+    },
+    {
+      "id": "prod-016",
+      "title": "Rok Rajut Wrap \"Tambora\"",
+      "slug": "rok-rajut-wrap-tambora",
+      "price": 315000,
+      "images": [
+        "https://images.unsplash.com/photo-1594938298603-c8148c4b4157?w=800&q=80",
+        "https://images.unsplash.com/photo-1562572159-4eafd0eb05c0?w=800&q=80",
+        "https://images.unsplash.com/photo-1551163943-3f7253a97007?w=800&q=80",
+        "https://images.unsplash.com/photo-1583496661160-fb5886a773c2?w=800&q=80"
+      ],
+      "category": "rok",
+      "categoryLabel": "Rok",
+      "color": "Merah Bata",
+      "colorHex": "#8B2500",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "gauge": "12gg",
+      "materialTags": [
+        "Campuran Bambu-Wol",
+        "Antibakteri"
+      ],
+      "description": "Rok wrap dengan tali pinggang yang bisa diatur, memberikan fitting sempurna di semua bentuk tubuh. Campuran serat bambu membuatnya antibakteri alami dan lebih adem saat dipakai di iklim tropis.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 16
+    },
+    {
+      "id": "prod-017",
+      "title": "Beanie Rajut \"Merbabu\"",
+      "slug": "beanie-rajut-merbabu",
+      "price": 145000,
+      "images": [
+        "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800&q=80",
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+        "https://images.unsplash.com/photo-1510771463146-e89e6e86560e?w=800&q=80",
+        "https://images.unsplash.com/photo-1556912173-3bb406ef7e8d?w=800&q=80"
+      ],
+      "category": "aksesoris",
+      "categoryLabel": "Aksesoris",
+      "color": "Charcoal",
+      "colorHex": "#36454F",
+      "sizes": [
+        "Free Size"
+      ],
+      "gauge": "7gg",
+      "materialTags": [
+        "100% Merino Wool",
+        "Hangat"
+      ],
+      "description": "Beanie klasik dengan rib knit 2x2 yang stretch dan nyaman. Lipatan double-brim menambah kehangatan di area telinga. Desain yang simpel namun berkualitas tinggi — teman setia di hari-hari sejuk.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isBestSeller": true,
+      "stock": 30
+    },
+    {
+      "id": "prod-018",
+      "title": "Scarf Rajut \"Rinjani\"",
+      "slug": "scarf-rajut-rinjani",
+      "price": 185000,
+      "images": [
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+        "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800&q=80",
+        "https://images.unsplash.com/photo-1556912173-3bb406ef7e8d?w=800&q=80",
+        "https://images.unsplash.com/photo-1510771463146-e89e6e86560e?w=800&q=80"
+      ],
+      "category": "aksesoris",
+      "categoryLabel": "Aksesoris",
+      "color": "Oranye Sunset",
+      "colorHex": "#FF7043",
+      "sizes": [
+        "Free Size"
+      ],
+      "gauge": "7gg",
+      "materialTags": [
+        "Wol Merino",
+        "Lembut"
+      ],
+      "description": "Scarf panjang dengan motif stripe tipis yang hampir tak terlihat — subtle tapi distinctif. Panjang 180cm memungkinkan berbagai cara pemakaian, dari double loop hingga drape casual.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isNew": true,
+      "stock": 25
+    },
+    {
+      "id": "prod-019",
+      "title": "Tas Rajut \"Wakatobi\"",
+      "slug": "tas-rajut-wakatobi",
+      "price": 225000,
+      "images": [
+        "https://images.unsplash.com/photo-1510771463146-e89e6e86560e?w=800&q=80",
+        "https://images.unsplash.com/photo-1556912173-3bb406ef7e8d?w=800&q=80",
+        "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800&q=80",
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80"
+      ],
+      "category": "aksesoris",
+      "categoryLabel": "Aksesoris",
+      "color": "Natural Ecru",
+      "colorHex": "#F5F0E8",
+      "sizes": [
+        "One Size"
+      ],
+      "gauge": "5gg",
+      "materialTags": [
+        "Katun Tebal",
+        "Handmade"
+      ],
+      "description": "Tas rajut bucket dengan pegangan kulit sintetis dan lining kain tenun. Rajutan chunky 5gg yang kuat namun tetap ringan. Cukup besar untuk daily essentials dan tampil unik di mana pun Anda pergi.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 18
+    },
+    {
+      "id": "prod-020",
+      "title": "Kaos Kaki Rajut \"Galunggung\"",
+      "slug": "kaos-kaki-rajut-galunggung",
+      "price": 75000,
+      "images": [
+        "https://images.unsplash.com/photo-1556912173-3bb406ef7e8d?w=800&q=80",
+        "https://images.unsplash.com/photo-1510771463146-e89e6e86560e?w=800&q=80",
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+        "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800&q=80"
+      ],
+      "category": "aksesoris",
+      "categoryLabel": "Aksesoris",
+      "color": "Krem & Cokelat",
+      "colorHex": "#D4A96A",
+      "sizes": [
+        "36-39",
+        "40-43"
+      ],
+      "gauge": "14gg",
+      "materialTags": [
+        "Wol Merino",
+        "Hangat di Kaki"
+      ],
+      "description": "Kaos kaki panjang selutut dengan panel ribbing dan motif fair isle di bagian kaki. Fine-gauge 14gg yang terasa tipis dan presisi sehingga tidak menggumpal di dalam sepatu.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 40
+    },
+    {
+      "id": "prod-021",
+      "title": "Sweater Rajut \"Tambak Beras\"",
+      "slug": "sweater-rajut-tambak-beras",
+      "price": 455000,
+      "originalPrice": 570000,
+      "images": [
+        "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=800&q=80",
+        "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+        "https://images.unsplash.com/photo-1511401139252-f158d3209c17?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Kuning Mustard",
+      "colorHex": "#C8922A",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "gauge": "10gg",
+      "materialTags": [
+        "Campuran Wol-Akrilik",
+        "Terjangkau"
+      ],
+      "description": "Sweater dengan pola fair isle tradisional yang terinspirasi dari motif batik. Kombinasi warna mustard hangat dengan aksen tenun yang menghidupkan memori keindahan arsitektur pedesaan Jawa.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 8
+    },
+    {
+      "id": "prod-022",
+      "title": "Cardigan Rajut \"Segara Anakan\"",
+      "slug": "cardigan-rajut-segara-anakan",
+      "price": 435000,
+      "images": [
+        "https://images.unsplash.com/photo-1542060748-10c28b62716f?w=800&q=80",
+        "https://images.unsplash.com/photo-1511401139252-f158d3209c17?w=800&q=80",
+        "https://images.unsplash.com/photo-1604644401890-0bd678c83788?w=800&q=80",
+        "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80"
+      ],
+      "category": "baju",
+      "categoryLabel": "Baju",
+      "color": "Sage Hijau",
+      "colorHex": "#7D8471",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "gauge": "12gg",
+      "materialTags": [
+        "Linen-Wol Blend",
+        "Tropis"
+      ],
+      "description": "Cardigan longgar dengan konstruksi open-front dan detail crochet di border. Campuran linen menghadirkan tekstur alami yang semakin indah seiring waktu — produk yang semakin dicintai semakin sering dipakai.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isNew": true,
+      "isBestSeller": true,
+      "stock": 9
+    },
+    {
+      "id": "prod-023",
+      "title": "Rok Rajut Plisse \"Kelimutu\"",
+      "slug": "rok-rajut-plisse-kelimutu",
+      "price": 375000,
+      "images": [
+        "https://images.unsplash.com/photo-1583496661160-fb5886a773c2?w=800&q=80",
+        "https://images.unsplash.com/photo-1562572159-4eafd0eb05c0?w=800&q=80",
+        "https://images.unsplash.com/photo-1551163943-3f7253a97007?w=800&q=80",
+        "https://images.unsplash.com/photo-1594938298603-c8148c4b4157?w=800&q=80"
+      ],
+      "category": "rok",
+      "categoryLabel": "Rok",
+      "color": "Teal Danau",
+      "colorHex": "#2A8A8A",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "gauge": "14gg",
+      "materialTags": [
+        "Wol Merino Halus",
+        "Edisi Khusus"
+      ],
+      "description": "Rok fine-gauge dengan efek plissé yang menciptakan gelombang vertikal lembut — terinspirasi dari permukaan tiga danau Kelimutu yang selalu berubah warna. Detail teknis yang membuktikan keahlian perajin kami.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "stock": 6
+    },
+    {
+      "id": "prod-024",
+      "title": "Celana Rajut Bermuda \"Pangandaran\"",
+      "slug": "celana-rajut-bermuda-pangandaran",
+      "price": 285000,
+      "images": [
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&q=80",
+        "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=800&q=80",
+        "https://images.unsplash.com/photo-1548883354-7622d03aca27?w=800&q=80",
+        "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&q=80"
+      ],
+      "category": "celana",
+      "categoryLabel": "Celana",
+      "color": "Putih Pasir",
+      "colorHex": "#F2EBD9",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "gauge": "10gg",
+      "materialTags": [
+        "Kapas Organik",
+        "Ringan"
+      ],
+      "description": "Celana bermuda rajut sepanjang lutut yang ringan dan bernapas. Sempurna untuk iklim tropis Indonesia — elastis pinggang lebar, side pocket, dan tekstur flat-knit yang bersih. Dari pantai ke kafe.",
+      "careDetails": "Cuci dengan tangan menggunakan air dingin dan deterjen lembut khusus wol. Jangan diperas — gulung perlahan dengan handuk bersih untuk menyerap air berlebih. Keringkan secara horizontal di permukaan datar agar bentuk tetap terjaga. Hindari sinar matahari langsung dan panas berlebih. Simpan dilipat, bukan digantung.",
+      "shippingReturns": "Pengiriman ke seluruh Indonesia dalam 2–5 hari kerja (reguler) atau 1–2 hari kerja (ekspres). Gratis ongkir untuk pembelian di atas Rp 500.000. Pengembalian diterima dalam 7 hari sejak barang diterima jika produk cacat produksi — sertakan foto dan nomor pesanan. Produk yang sudah dipakai tidak dapat dikembalikan.",
+      "isNew": true,
+      "stock": 19
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-01",
+      "label": "Semua",
+      "slug": "semua",
+      "count": 24
+    },
+    {
+      "id": "cat-02",
+      "label": "Baju",
+      "slug": "baju",
+      "count": 8
+    },
+    {
+      "id": "cat-03",
+      "label": "Celana",
+      "slug": "celana",
+      "count": 4
+    },
+    {
+      "id": "cat-04",
+      "label": "Rok",
+      "slug": "rok",
+      "count": 4
+    },
+    {
+      "id": "cat-05",
+      "label": "Aksesoris",
+      "slug": "aksesoris",
+      "count": 4
+    }
+  ]
+}

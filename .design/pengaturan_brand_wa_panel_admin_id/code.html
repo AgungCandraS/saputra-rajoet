@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pengaturan - Profil Brand &amp; WhatsApp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#394760",
+                      "on-tertiary-container": "#8d9480",
+                      "on-tertiary-fixed": "#171d10",
+                      "error": "#ba1a1a",
+                      "primary": "#05152b",
+                      "on-tertiary-fixed-variant": "#424939",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#ffdad4",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#ff9381",
+                      "on-surface-variant": "#44474d",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#0c1c32",
+                      "on-background": "#1b1c19",
+                      "on-primary-container": "#8291ad",
+                      "surface-variant": "#e4e2dd",
+                      "outline": "#75777e",
+                      "inverse-on-surface": "#f2f1ec",
+                      "surface-bright": "#fbf9f4",
+                      "primary-fixed": "#d5e3ff",
+                      "background": "#fbf9f4",
+                      "surface": "#fbf9f4",
+                      "surface-tint": "#505f79",
+                      "inverse-primary": "#b8c7e5",
+                      "secondary": "#9a4436",
+                      "tertiary-container": "#262c1d",
+                      "tertiary-fixed-dim": "#c2c9b4",
+                      "outline-variant": "#c5c6ce",
+                      "on-surface": "#1b1c19",
+                      "surface-container-low": "#f5f3ee",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#dbdad5",
+                      "surface-container-high": "#eae8e3",
+                      "tertiary": "#11170a",
+                      "tertiary-fixed": "#dee5cf",
+                      "surface-container-highest": "#e4e2dd",
+                      "on-secondary-container": "#772a1e",
+                      "inverse-surface": "#30312e",
+                      "surface-container": "#f0eee9",
+                      "secondary-fixed-dim": "#ffb4a7",
+                      "on-secondary-fixed": "#400200",
+                      "primary-fixed-dim": "#b8c7e5",
+                      "on-secondary-fixed-variant": "#7b2d21",
+                      "primary-container": "#1b2a41"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "24px",
+                      "xs": "4px",
+                      "xl": "80px",
+                      "lg": "48px",
+                      "sm": "12px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "label-bold": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg-mobile": [
+                              "Bricolage Grotesque"
+                      ],
+                      "label-sm": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Bricolage Grotesque"
+                      ],
+                      "headline-md": [
+                              "Bricolage Grotesque"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-sm": [
+                              "Bricolage Grotesque"
+                      ]
+              },
+              "fontSize": {
+                      "label-bold": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .stitch-divider {
+            border-bottom: 1px dotted theme('colors.outline-variant');
+        }
+        .stitch-divider-vertical {
+            border-right: 1px dotted theme('colors.outline-variant');
+        }
+        .btn-squeeze:hover {
+            transform: scale(0.98);
+        }
+        .bg-pattern {
+            background-image: radial-gradient(theme('colors.outline-variant') 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-surface flex flex-col py-lg border-r border-outline-variant z-20">
+<div class="px-4 mb-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Saputra Rajut</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Artisanal Admin</p>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-primary-container text-on-primary-container font-label-bold text-label-bold rounded-xl btn-squeeze transition-transform duration-200">
+<span class="material-symbols-outlined">add</span>
+                + New Product
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-bold text-label-bold">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span class="font-label-bold text-label-bold">Product Catalog</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 0;">shopping_basket</span>
+<span class="font-label-bold text-label-bold">Order Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 0;">groups</span>
+<span class="font-label-bold text-label-bold">Artisan Network</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-bold text-label-bold">Analytics</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto px-4 pt-4 stitch-divider top">
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-r-4 border-secondary bg-surface-container hover:bg-surface-container-high transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 0;">help</span>
+<span class="font-label-bold text-label-bold">Support</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="hidden md:flex fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface/80 backdrop-blur-md border-b border-dotted border-outline-variant justify-between items-center px-gutter z-10 transition-all duration-300">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-md font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container w-64" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-colors btn-squeeze p-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-primary font-bold hover:text-secondary transition-colors btn-squeeze p-2">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1;">settings</span>
+</button>
+<img alt="Admin User Avatar" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="Close up portrait of an Indonesian artisan in warm lighting, soft focus background, wearing a simple textured linen shirt. The color palette emphasizes warm whites, deep browns, and natural tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfk-9V0b8k-Xh3j4ZoFBnvOpuwRKnznwyodF4M6CGYngWaNc9k6H23Ru6B5O7twQ857f_z8XRCmoXqP8z8Y8st6RKIgX72r_D2ldlQY4CdOYIexKPsl3dmvMgWbVIrxPahy6VW6lpiMqWFsmzJoA-iioWIUvI6z9q9j5VFeoVNOuSnET39q0ckmbQt-rPbDoKh62FTC1fiU67yQOVfih7yBgOwD4S0N4DHOJNqPN8EV59_SW9Y-7kLBg"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full md:ml-64 pt-20 md:pt-24 px-4 md:px-margin-desktop pb-32 max-w-[1600px] mx-auto">
+<div class="mb-12">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Pengaturan Merek</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Kelola identitas merek dan konfigurasi komunikasi pelanggan.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+<!-- Brand Profile Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-[24px] p-6 md:p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">storefront</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">badge</span>
+                    Profil Merek
+                </h2>
+<div class="flex flex-col sm:flex-row gap-8 items-start mb-8">
+<!-- Logo Preview -->
+<div class="flex-shrink-0 flex flex-col items-center gap-4">
+<div class="w-32 h-32 rounded-full border-[3px] border-dotted border-secondary flex items-center justify-center p-1 bg-surface-container-low">
+<img alt="Saputra Rajut Logo Preview" class="w-full h-full rounded-full object-cover" data-alt="A minimalist logo design for an artisanal knitting brand named 'Saputra Rajut', featuring an elegant monogram 'SR' intertwined with a subtle yarn ball motif. Rendered in deep indigo and burnt henna colors on a pristine wool white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlS0_VLsQpWm7JH9jC-M66KLVe_8wSR0jojtOM8-boqjwO8R0vpHHD-zvZGsN1u4_XlmOjuDJbmAwxGcPwvFR8y_gOWYeT7IKZ4DTUQpJG4jVFc9C4Z6Zma0SYjEno-FOb4tQyJqiEbEk2MUV2BorWzP__sCv1wSI0m01BjHlkOFm0ZmoX_wIO7RKMXb0493ZeWeLitsLTNtleSP8sbrsvU20o2QvA0psDrRDtrJApZnAuZzrbQaE07w"/>
+</div>
+<button class="font-label-sm text-label-sm text-primary border border-primary px-3 py-1 rounded-full hover:bg-surface-container-high transition-colors btn-squeeze">Ubah Logo</button>
+</div>
+<!-- Input Fields -->
+<div class="flex-1 w-full space-y-6">
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-2" for="brand-name">Nama Merek</label>
+<input class="w-full bg-transparent border-b border-outline-variant py-2 font-body-md text-body-md text-primary focus:outline-none focus:border-b-2 focus:border-primary-container transition-all" id="brand-name" type="text" value="Saputra Rajut"/>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-2" for="tagline">Slogan (Tagline)</label>
+<input class="w-full bg-transparent border-b border-outline-variant py-2 font-body-md text-body-md text-primary focus:outline-none focus:border-b-2 focus:border-primary-container transition-all" id="tagline" type="text" value="Artisanal Admin"/>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-2" for="description">Deskripsi Singkat</label>
+<textarea class="w-full bg-transparent border-b border-outline-variant py-2 font-body-md text-body-md text-primary focus:outline-none focus:border-b-2 focus:border-primary-container transition-all resize-none" id="description" rows="3">Pengrajin rajut tradisional dengan sentuhan modern.</textarea>
+</div>
+</div>
+</div>
+</section>
+<!-- WhatsApp Configuration Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-[24px] p-6 md:p-8 relative overflow-hidden">
+<div class="absolute inset-0 bg-pattern opacity-30 pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-green-700">chat</span>
+                            Koneksi WhatsApp
+                        </h2>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100/50 text-green-800 font-label-sm text-label-sm border border-green-200">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                            Terhubung &amp; Aktif
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Nomor ini akan digunakan sebagai kontak utama untuk pesanan dan pertanyaan pelanggan.</p>
+<div class="space-y-6 bg-surface-container-low p-6 rounded-xl border border-outline-variant">
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-2" for="wa-number">Nomor Utama</label>
+<div class="flex gap-2">
+<span class="inline-flex items-center px-3 border border-outline-variant rounded-lg bg-surface font-body-md text-body-md text-on-surface-variant">+62</span>
+<input class="flex-1 bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-primary focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="wa-number" type="tel" value="812-3456-7890"/>
+</div>
+</div>
+<div class="stitch-divider"></div>
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-label-bold text-label-bold text-primary">Pesan Otomatis</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Kirim salam saat pelanggan baru menghubungi.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 md:left-64 right-0 bg-surface-container-highest/90 backdrop-blur-md border-t border-outline-variant p-4 md:px-margin-desktop flex justify-end gap-4 z-30 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<button class="px-6 py-3 font-label-bold text-label-bold text-primary border-2 border-primary-container rounded-xl btn-squeeze transition-transform bg-transparent hover:bg-surface-container-low">Batal</button>
+<button class="px-8 py-3 font-label-bold text-label-bold text-on-secondary bg-secondary rounded-xl btn-squeeze transition-transform shadow-sm">Simpan Perubahan</button>
+</div>
+</body></html>

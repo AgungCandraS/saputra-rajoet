@@ -1,0 +1,127 @@
+{
+  "orders": [
+    {
+      "id": "gr-001",
+      "orderNumber": "GR-5021",
+      "resellerId": "res-001",
+      "resellerName": "Boutique Anya",
+      "resellerTier": "Premium Partner",
+      "resellerCity": "Bandung, Jawa Barat",
+      "contactPerson": "Anya Geraldine",
+      "contactWhatsapp": "+62 812-3456-7890",
+      "status": "diproduksi",
+      "items": [
+        {
+          "productId": "prod-001",
+          "title": "Cardigan Rajut Premium",
+          "image": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=200&q=80",
+          "colorName": "Maroon",
+          "colorHex": "#7B1E1E",
+          "qtyDozen": 3,
+          "pricePerDozen": 1200000,
+          "subtotal": 3600000
+        },
+        {
+          "productId": "prod-006",
+          "title": "Rompi Motif Tali",
+          "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=200&q=80",
+          "colorName": "Oat",
+          "colorHex": "#D4B896",
+          "qtyDozen": 2,
+          "pricePerDozen": 1000000,
+          "subtotal": 2000000
+        }
+      ],
+      "totalAmount": 12000000,
+      "dpAmount": 6000000,
+      "dpPaid": true,
+      "dpPaidAt": "2023-10-24T10:30:00Z",
+      "pelunasanPaid": false,
+      "productionStartDate": "2023-10-24T00:00:00Z",
+      "productionDays": 14,
+      "moqCompliant": true,
+      "createdAt": "2023-10-24T09:00:00Z"
+    },
+    {
+      "id": "gr-002",
+      "orderNumber": "GR-5022",
+      "resellerId": "res-003",
+      "resellerName": "Omah Rajut",
+      "resellerTier": "Premium Partner",
+      "resellerCity": "Surabaya, Jawa Timur",
+      "contactPerson": "Dewi Kusuma",
+      "contactWhatsapp": "+62 811-2233-4455",
+      "status": "menunggu-dp",
+      "items": [
+        {
+          "productId": "prod-005",
+          "title": "Fine Knit Turtleneck",
+          "image": "https://images.unsplash.com/photo-1580331451062-99ff652288d7?w=200&q=80",
+          "colorName": "Navy",
+          "colorHex": "#1B2A41",
+          "qtyDozen": 5,
+          "pricePerDozen": 950000,
+          "subtotal": 4750000
+        },
+        {
+          "productId": "prod-008",
+          "title": "Ribbed Essential Beanie",
+          "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=200&q=80",
+          "colorName": "Sage",
+          "colorHex": "#7D8471",
+          "qtyDozen": 5,
+          "pricePerDozen": 800000,
+          "subtotal": 4000000
+        }
+      ],
+      "totalAmount": 28500000,
+      "dpAmount": 14250000,
+      "dpPaid": false,
+      "pelunasanPaid": false,
+      "productionDays": 14,
+      "moqCompliant": true,
+      "createdAt": "2023-10-25T08:00:00Z"
+    },
+    {
+      "id": "gr-003",
+      "orderNumber": "GR-5020",
+      "resellerId": "res-002",
+      "resellerName": "Galeri Benang",
+      "resellerTier": "Sustainable Focus",
+      "resellerCity": "Yogyakarta, DIY",
+      "contactPerson": "Sari Wulandari",
+      "contactWhatsapp": "+62 815-9988-7766",
+      "status": "siap-kirim",
+      "items": [
+        {
+          "productId": "prod-002",
+          "title": "Classic Chunky Cardigan",
+          "image": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=200&q=80",
+          "colorName": "Cream",
+          "colorHex": "#F5F0E8",
+          "qtyDozen": 4,
+          "pricePerDozen": 1100000,
+          "subtotal": 4400000
+        }
+      ],
+      "totalAmount": 15400000,
+      "dpAmount": 7700000,
+      "dpPaid": true,
+      "dpPaidAt": "2023-10-10T11:00:00Z",
+      "pelunasanPaid": true,
+      "pelunasanPaidAt": "2023-10-22T09:30:00Z",
+      "productionStartDate": "2023-10-11T00:00:00Z",
+      "productionDays": 12,
+      "courier": {
+        "name": "JNE",
+        "service": "REG",
+        "trackingNumber": "JNE556677889900",
+        "shippingCost": 45000,
+        "originCity": "BDO",
+        "destinationCity": "YGY"
+      },
+      "moqCompliant": true,
+      "createdAt": "2023-10-09T10:00:00Z"
+    }
+  ]
+}

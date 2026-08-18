@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saputra Rajut - Product Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#394760",
+                        "on-tertiary-container": "#8d9480",
+                        "on-tertiary-fixed": "#171d10",
+                        "error": "#ba1a1a",
+                        "primary": "#05152b",
+                        "on-tertiary-fixed-variant": "#424939",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdad4",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#ff9381",
+                        "on-surface-variant": "#44474d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#0c1c32",
+                        "on-background": "#1b1c19",
+                        "on-primary-container": "#8291ad",
+                        "surface-variant": "#e4e2dd",
+                        "outline": "#75777e",
+                        "inverse-on-surface": "#f2f1ec",
+                        "surface-bright": "#fbf9f4",
+                        "primary-fixed": "#d5e3ff",
+                        "background": "#fbf9f4",
+                        "surface": "#fbf9f4",
+                        "surface-tint": "#505f79",
+                        "inverse-primary": "#b8c7e5",
+                        "secondary": "#9a4436",
+                        "tertiary-container": "#262c1d",
+                        "tertiary-fixed-dim": "#c2c9b4",
+                        "outline-variant": "#c5c6ce",
+                        "on-surface": "#1b1c19",
+                        "surface-container-low": "#f5f3ee",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dbdad5",
+                        "surface-container-high": "#eae8e3",
+                        "tertiary": "#11170a",
+                        "tertiary-fixed": "#dee5cf",
+                        "surface-container-highest": "#e4e2dd",
+                        "on-secondary-container": "#772a1e",
+                        "inverse-surface": "#30312e",
+                        "surface-container": "#f0eee9",
+                        "secondary-fixed-dim": "#ffb4a7",
+                        "on-secondary-fixed": "#400200",
+                        "primary-fixed-dim": "#b8c7e5",
+                        "on-secondary-fixed-variant": "#7b2d21",
+                        "primary-container": "#1b2a41",
+                        "sage-thread": "#7D8471",
+                        "burnt-henna": "#8E3B2E",
+                        "deep-indigo": "#1B2A41",
+                        "raw-flax": "#D2CFC4",
+                        "wool-white": "#F9F7F2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "xs": "4px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Bricolage Grotesque"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Bricolage Grotesque"],
+                        "headline-md": ["Bricolage Grotesque"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .stitch-divider {
+            border-bottom: 1px dotted #D2CFC4;
+        }
+        .squeeze-hover {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .squeeze-hover:hover {
+            transform: scale(0.98);
+        }
+        .squeeze-hover:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col md:flex-row antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface border-r border-outline-variant py-lg z-40">
+<div class="px-4 mb-8">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Saputra Rajut</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Artisanal Admin</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all duration-300 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-bold text-label-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-r-4 border-secondary bg-surface-container-high transition-all duration-300 ease-in-out rounded-l-lg group" href="#">
+<span class="material-symbols-outlined font-variation-settings-'FILL'-1" data-icon="inventory_2" data-weight="fill">inventory_2</span>
+<span class="font-label-bold text-label-bold">Product Catalog</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all duration-300 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_basket">shopping_basket</span>
+<span class="font-label-bold text-label-bold">Order Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all duration-300 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-bold text-label-bold">Artisan Network</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all duration-300 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-bold text-label-bold">Analytics</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-4">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-3 rounded-lg font-label-bold text-label-bold squeeze-hover">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                + New Product
+            </button>
+<div class="stitch-divider w-full"></div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all duration-300 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="settings">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all duration-300 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span class="font-label-bold text-label-bold">Support</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] h-16 bg-surface/80 backdrop-blur-md border-b border-dotted border-outline-variant flex justify-between items-center px-gutter z-30 transition-transform duration-200">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Button (Hidden on Desktop) -->
+<button class="md:hidden text-primary hover:text-secondary transition-colors p-2 -ml-2 squeeze-hover">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-raw-flax">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 p-0 w-48 md:w-64" placeholder="Search catalog..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-colors squeeze-hover">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors squeeze-hover md:hidden">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img class="w-8 h-8 rounded-full border border-raw-flax object-cover ml-2" data-alt="A close up, high resolution portrait of a professional administrative user wearing a neutral toned, finely knit sweater against a light studio background. The lighting is soft and flattering, creating a polished, modern aesthetic suitable for a high-end application avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVUTROjeXqemmKeXY-c86Q38YC3zvzZE1p1LxRw5vqvxLNt-IwrLsOWpmEhH4esNk9D8JicSjpls7XSaoGf_xzvW2q4MsmPmqukWcIu-YlMi0VllMXtQWyqLL3SUgwTTTwL5OCtn5GyFkmOBYRJ88AaaxBGkZHbQgbGl_8tUTJj0aI0Q72daWbOctIFHjcscme9PYJ-NBipgWYa99Ex4heq-Ih4TfTKxAfTMEBrgrYgAQZ9Ne3p4zHkA"/>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-margin-mobile md:px-margin-desktop pb-24 flex-1">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Product Catalog</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage inventory, pricing, and artisan assignments.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 border-2 border-deep-indigo text-deep-indigo px-6 py-3 rounded-lg font-label-bold text-label-bold squeeze-hover">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                        Filter
+                    </button>
+<div class="flex bg-surface-container-low rounded-lg p-1 border border-raw-flax">
+<button class="p-2 bg-surface text-primary rounded shadow-sm">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="view_list">view_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<article class="bg-wool-white border border-raw-flax rounded-2xl overflow-hidden group squeeze-hover flex flex-col h-full">
+<div class="relative h-64 bg-surface-container-low">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A beautifully crafted, thick classic chunky cardigan in a rich cream color, neatly folded and presented against a clean, warm white studio background. The texture of the heavy gauge knit is prominently featured, lit softly to emphasize the tactile quality and artisanal craftsmanship of the garment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuXsI4pkukjAjXZqRb2zjqM8QC1a4wfIIs6wfVSK_EGw1UDWyx9LGoFzyGK7Z7ew7XNrFFzCaITgCeXtzuPEbXMZSHeYyzEJFITQWbkwFV2HhsSWhBqW-6_IlQ-BOdo7VmI63F5wbEpSa9QsNQvx0KU7HfKNy-TmTvUeAW1Q6aAFOxGYSOWczP79EfqgR_vep_YcuVp5LiusKgtbMHhauuxj0uClU_MCQvDt7C4HftA9mwYNh1UPjeqQ"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-sage-thread/20 text-tertiary-container px-3 py-1 rounded-full font-label-sm text-label-sm backdrop-blur-sm border border-sage-thread/30">In Stock</span>
+</div>
+<div class="absolute bottom-4 right-4 bg-surface/80 backdrop-blur px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant border border-raw-flax">
+                            3gg Chunky
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors">Classic Chunky Cardigan</h3>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4 uppercase tracking-wider">SKU: CC-001-CRM</p>
+<div class="mt-auto flex items-end justify-between pt-4 stitch-divider">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Stock: 24 pcs</p>
+<p class="font-label-bold text-label-bold text-primary text-lg">Rp 850.000</p>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline flex items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-wool-white border border-raw-flax rounded-2xl overflow-hidden group squeeze-hover flex flex-col h-full">
+<div class="relative h-64 bg-surface-container-low">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A sleek, meticulously knit fine turtleneck sweater in a deep navy indigo color, elegantly draped on a minimalist wooden hanger against a soft, light beige wall. The intricate, tight gauge knitting is visible under warm, directional lighting, highlighting the premium, lightweight nature of the textile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxDMSukgmzUG05conXBLAW8X-1bKsu9hQ4ajAmRt13l2MUW98hBcIr1wpce6-9T-dbbNr3o___MWELewqzuHLFdEFoVXB_UeHyKK2cuUFygEl9brhpO6WotMv3B7P7f7VueZCJmOuwiAP_CwSdQV4SvkWEe2OZXVovWRTdNuVpY9GAvLwonSrzppTQot32nZkt1T-BeJh44kduRJ_MUBJzPXM16xqGEQTmxBhMcb7CyeM_uv1ZD3yaJQ"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-secondary-container/30 text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm backdrop-blur-sm border border-secondary-container/50">Low Stock</span>
+</div>
+<div class="absolute bottom-4 right-4 bg-surface/80 backdrop-blur px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant border border-raw-flax">
+                            12gg Fine
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors">Fine Knit Turtleneck</h3>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4 uppercase tracking-wider">SKU: FN-042-NVY</p>
+<div class="mt-auto flex items-end justify-between pt-4 stitch-divider">
+<div>
+<p class="font-label-sm text-label-sm text-error mb-1 font-medium">Stock: 3 pcs</p>
+<p class="font-label-bold text-label-bold text-primary text-lg">Rp 650.000</p>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline flex items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-wool-white border border-raw-flax rounded-2xl overflow-hidden group squeeze-hover flex flex-col h-full">
+<div class="relative h-64 bg-surface-container-low">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A stack of folded ribbed essential beanies in warm, earthy tones including burnt henna and sage green, sitting on a textured flax linen cloth. The studio lighting is bright and airy, creating a modern, clean aesthetic that showcases the distinct ribbed pattern and everyday wearability of the knit accessories." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIWRSiNC6H3fIhlLSMvy2UH8B1aaAEmdq3ng68IMqDprnScweXPYcN63olQr3-mYgT4u-v0n5HI72gVDOqz8SPdk57dDTq4P3ckgTocmzYHewVM4FKgQgFVQWEGqzrthrQg-qkgtP9dsyR-F1dYhajrtZoA-V1yEijXY5VAkJYuaeYMwYIyvE_DOJNP2PvF1fo-rYXBBI2p2z4IIOmQ2k1FfKdN-llT60xWtSqQmh-zCmO0PcmKetPBA"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-sage-thread/20 text-tertiary-container px-3 py-1 rounded-full font-label-sm text-label-sm backdrop-blur-sm border border-sage-thread/30">In Stock</span>
+</div>
+<div class="absolute bottom-4 right-4 bg-surface/80 backdrop-blur px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant border border-raw-flax">
+                            7gg Medium
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors">Ribbed Essential Beanie</h3>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4 uppercase tracking-wider">SKU: RB-101-AST</p>
+<div class="mt-auto flex items-end justify-between pt-4 stitch-divider">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Stock: 45 pcs</p>
+<p class="font-label-bold text-label-bold text-primary text-lg">Rp 150.000</p>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline flex items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+</main>
+</body></html>
