@@ -14,6 +14,7 @@ import (
 func (a *API) AdminLogin(c *fiber.Ctx) error {
 	var req struct {
 		Email      string `json:"email"`
+		Username   string `json:"username"`
 		Password   string `json:"password"`
 		RememberMe bool   `json:"rememberMe"`
 	}
@@ -21,7 +22,15 @@ func (a *API) AdminLogin(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "Format permintaan tidak valid."})
 	}
 
-	admin, err := a.Store.GetAdminByEmail(req.Email)
+	identifier := strings.TrimSpace(req.Email)
+	if identifier == "" {
+		identifier = strings.TrimSpace(req.Username)
+	}
+	if identifier == "" {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "Email atau username staf wajib diisi."})
+	}
+
+	admin, err := a.Store.GetAdminByEmail(identifier)
 	if err != nil {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 			"error": "Email atau kata sandi tidak valid.",

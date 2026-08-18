@@ -29,14 +29,18 @@ export function useAdminWholesaleOrders() {
     return runtimeConfig.public.baseUrl || 'http://localhost:8080'
   }
 
-  async function loadWholesaleOrders(filters: WholesaleOrderFilters = {}) {
+  async function loadWholesaleOrders(filters: WholesaleOrderFilters | string = {}) {
     isLoading.value = true
     try {
       const params = new URLSearchParams()
-      if (filters.status) params.append('status', filters.status)
-      if (filters.search) params.append('search', filters.search)
-      if (filters.page) params.append('page', filters.page.toString())
-      if (filters.limit) params.append('limit', filters.limit.toString())
+      if (typeof filters === 'string') {
+        if (filters) params.append('status', filters)
+      } else {
+        if (filters.status) params.append('status', filters.status)
+        if (filters.search) params.append('search', filters.search)
+        if (filters.page) params.append('page', filters.page.toString())
+        if (filters.limit) params.append('limit', filters.limit.toString())
+      }
 
       const res = await $fetch<any>(`${getBaseUrl()}/api/admin/resellers/orders?${params.toString()}`)
       orders.value = res.data || []
@@ -57,7 +61,7 @@ export function useAdminWholesaleOrders() {
     }
   }
 
-  async function updateWholesaleStatus(id: string, status: WholesaleOrderStatus) {
+  async function updateWholesaleStatus(id: string, status: WholesaleOrderStatus | string) {
     try {
       await $fetch(`${getBaseUrl()}/api/admin/resellers/orders/${id}/status`, {
         method: 'PUT',
@@ -68,5 +72,30 @@ export function useAdminWholesaleOrders() {
     }
   }
 
-  return { orders, total, isLoading, summary, loadWholesaleOrders, getWholesaleOrderById, updateWholesaleStatus }
+  async function attachResi(id: string, courierName: string, resiNumber: string) {
+    try {
+      const updated = await $fetch<WholesaleOrder>(`${getBaseUrl()}/api/admin/resellers/orders/${id}/resi`, {
+        method: 'PUT',
+        body: { courier: courierName, resiNumber },
+      })
+      return updated
+    } catch (e) {
+      console.error(`Failed to attach resi to wholesale order ${id}:`, e)
+      return undefined
+    }
+  }
+
+  return {
+    orders,
+    total,
+    isLoading,
+    summary,
+    loadWholesaleOrders,
+    loadOrders: loadWholesaleOrders,
+    getWholesaleOrderById,
+    getOrderById: getWholesaleOrderById,
+    updateWholesaleStatus,
+    updateStatus: updateWholesaleStatus,
+    attachResi,
+  }
 }

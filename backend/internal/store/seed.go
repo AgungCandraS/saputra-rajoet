@@ -15,10 +15,9 @@ import (
 // It is idempotent and can safely be run on startup or on demand.
 func (s *PostgresStore) SeedDatabase() error {
 	return s.db.Transaction(func(tx *gorm.DB) error {
-		// 1. Seed Admin User
-		var adminCount int64
-		tx.Model(&domain.AdminUser{}).Count(&adminCount)
-		if adminCount == 0 {
+		// 1. Seed Admin Users (Primary & New Superadmin)
+		var mainAdmin domain.AdminUser
+		if err := tx.Where("LOWER(email) = ?", "admin@saputrarajut.id").First(&mainAdmin).Error; err != nil {
 			hashedPw, err := bcrypt.GenerateFromPassword([]byte("admin123"), bcrypt.DefaultCost)
 			if err != nil {
 				return fmt.Errorf("failed to hash admin password: %w", err)
@@ -34,6 +33,26 @@ func (s *PostgresStore) SeedDatabase() error {
 			}
 			if err := tx.Create(&admin).Error; err != nil {
 				return fmt.Errorf("failed to create seed admin: %w", err)
+			}
+		}
+
+		var superAdmin domain.AdminUser
+		if err := tx.Where("LOWER(email) = ?", "superadmin@saputrarajut.id").First(&superAdmin).Error; err != nil {
+			hashedPw, err := bcrypt.GenerateFromPassword([]byte("SaputraRajut2026!"), bcrypt.DefaultCost)
+			if err != nil {
+				return fmt.Errorf("failed to hash superadmin password: %w", err)
+			}
+			sAdmin := domain.AdminUser{
+				ID:           "adm-super-" + uuid.NewString()[:6],
+				Name:         "Master Admin Saputra Rajut",
+				Email:        "superadmin@saputrarajut.id",
+				PasswordHash: string(hashedPw),
+				Role:         "superadmin",
+				CreatedAt:    time.Now(),
+				UpdatedAt:    time.Now(),
+			}
+			if err := tx.Create(&sAdmin).Error; err != nil {
+				return fmt.Errorf("failed to create seed superadmin: %w", err)
 			}
 		}
 

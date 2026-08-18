@@ -14,7 +14,7 @@
 
       <div class="text-xs text-on-surface-variant">
         <span>Punya akun staff? </span>
-        <NuxtLink to="/rahasia-admin/login" class="text-primary font-bold hover:underline">
+        <NuxtLink to="/admin/login" class="text-primary font-bold hover:underline">
           Masuk di sini &rarr;
         </NuxtLink>
       </div>

@@ -226,7 +226,9 @@ export interface AdminOrder extends Order {
 export interface CustomerAddress {
   id?: number
   customerId?: string
-  addressLine: string
+  addressLine?: string
+  street?: string
+  fullAddress?: string
   city: string
   province: string
   postalCode: string
@@ -246,6 +248,7 @@ export interface CustomerData {
   addresses?: CustomerAddress[]
   totalOrders?: number
   totalSpent?: number
+  totalSpend?: number
   createdAt: string
   joinedAt?: string
   avatarInitials?: string
@@ -288,16 +291,20 @@ export interface ShippingRate {
 // ─── WHOLESALE / RESELLER ORDER TYPES ────────────────────────────────────────
 
 export type WholesaleOrderStatus = 'menunggu-dp' | 'diproduksi' | 'siap-kirim' | 'selesai'
-export type ResellerTier = 'Standard' | 'Premium Partner' | 'Sustainable Focus'
+export type ResellerTier = 'Standard' | 'Premium Partner' | 'Sustainable Focus' | string
 
 export interface WholesaleOrderItem {
   productId: string
   title: string
   image?: string
-  colorName: string
-  colorHex: string
-  qtyDozen: number
+  colorName?: string
+  colorHex?: string
+  color?: string
+  qtyDozen?: number
+  quantityDozen?: number
   pricePerDozen: number
+  pricePerPcs?: number
+  price?: number
   subtotal: number
 }
 
@@ -310,18 +317,24 @@ export interface WholesaleOrder {
   resellerCity?: string
   contactPerson?: string
   contactWhatsapp?: string
+  whatsapp?: string
+  shippingAddress?: string
   status: WholesaleOrderStatus
   items: WholesaleOrderItem[]
   totalAmount: number
-  dpAmount: number
-  dpPaid: boolean
+  totalQuantityDozen?: number
+  shippingCost?: number
+  resiNumber?: string
+  dpAmount?: number
+  dpPaid?: boolean
   dpPaidAt?: string
-  pelunasanPaid: boolean
+  pelunasanPaid?: boolean
   pelunasanPaidAt?: string
+  readyAt?: string
   productionStartDate?: string
-  productionDays: number
-  courier?: CourierObject
-  moqCompliant: boolean
+  productionDays?: number
+  courier?: any
+  moqCompliant?: boolean
   createdAt: string
 }
 
@@ -329,17 +342,21 @@ export interface AdminReseller {
   id: string
   name: string
   city: string
-  province: string
-  joinedAt: string
+  province?: string
+  phone?: string
+  totalSpend?: number
+  joinedAt?: string
   tier: ResellerTier
-  totalSales: number
-  lastRestockAt: string
-  contactPerson: string
-  whatsapp: string
+  totalSales?: number
+  lastRestockAt?: string
+  contactPerson?: string
+  whatsapp?: string
   avatar?: string
   tags?: string[]
   isPending?: boolean
 }
+
+export type Reseller = AdminReseller
 
 export interface WholesaleTier {
   id: string
@@ -429,16 +446,21 @@ export interface SalesChartPoint {
 }
 
 export interface SalesTimeSeriesPoint {
-  day: string
-  value: number
-  percent: number
+  day?: string
+  value?: number
+  percent?: number
+  label?: string
+  amount?: number
 }
 
 export interface TopProductRanked {
+  id?: string
   name: string
   sold: number
   revenue: number
   image?: string
+  category?: string
+  contributionPct?: number
 }
 
 export interface AdminStatsRecentOrder {
@@ -466,11 +488,13 @@ export interface AdminStatsData {
 
 export interface AnalyticsOverview {
   totalPenjualan: number
-  growthPct: number
+  growthPct?: number
   jumlahOrderSelesai: number
-  retailOrdersCount: number
-  wholesaleOrdersCount: number
+  retailOrdersCount?: number
+  wholesaleOrdersCount?: number
   rataRataNilaiOrder: number
-  salesPoints: SalesTimeSeriesPoint[]
-  rankedProducts: TopProductRanked[]
+  salesPoints?: SalesTimeSeriesPoint[]
+  salesTimeSeries?: SalesTimeSeriesPoint[]
+  rankedProducts?: TopProductRanked[]
+  topProducts?: TopProductRanked[]
 }

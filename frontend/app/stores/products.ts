@@ -23,6 +23,18 @@ export const useProductStore = defineStore('productsStore', {
       }
     },
 
+    async fetchProductById(id: string): Promise<Product | undefined> {
+      const found = this.products.find(p => p.id === id)
+      if (found) return found
+      try {
+        const res = await fetchProducts({ limit: 100 })
+        this.products = res.data
+        return this.products.find(p => p.id === id)
+      } catch (e) {
+        return undefined
+      }
+    },
+
     async addProduct(newProductData: Partial<Product>) {
       this.isLoading = true
       try {
@@ -32,6 +44,10 @@ export const useProductStore = defineStore('productsStore', {
       } finally {
         this.isLoading = false
       }
+    },
+
+    async createProduct(newProductData: Partial<Product>) {
+      return this.addProduct(newProductData)
     },
 
     async updateProduct(id: string, updatedData: Partial<Product>) {

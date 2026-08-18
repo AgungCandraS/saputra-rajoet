@@ -21,6 +21,7 @@ import type {
   GatewayStatusResponse,
   BiteshipLiveOrderData,
   BiteshipTrackingCheckpoint,
+  AdminReseller,
 } from '~/types'
 
 export const getBaseUrl = () => {
@@ -564,4 +565,53 @@ export async function fetchGatewayStatus(): Promise<GatewayStatusResponse | null
     }
   }
 }
+
+// ─── Resellers ───────────────────────────────────────────────────────────────
+
+export async function fetchResellers(page = 1, limit = 50): Promise<{ data: AdminReseller[]; meta?: any }> {
+  try {
+    const res = await $fetch<any>(`${getBaseUrl()}/api/admin/resellers?page=${page}&limit=${limit}`, {
+      headers: getAuthHeaders(),
+    })
+    return { data: res.data || [], meta: res.meta }
+  } catch (e) {
+    return { data: [] }
+  }
+}
+
+export async function fetchPendingResellers(): Promise<AdminReseller[]> {
+  try {
+    const res = await $fetch<any>(`${getBaseUrl()}/api/admin/resellers?status=pending`, {
+      headers: getAuthHeaders(),
+    })
+    return res.data || res.pending || []
+  } catch (e) {
+    return []
+  }
+}
+
+export async function approveReseller(id: string): Promise<boolean> {
+  try {
+    await $fetch(`${getBaseUrl()}/api/admin/resellers/${id}/approve`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    })
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
+export async function rejectReseller(id: string): Promise<boolean> {
+  try {
+    await $fetch(`${getBaseUrl()}/api/admin/resellers/${id}/reject`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+    })
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
 

@@ -1173,9 +1173,10 @@ func (s *PostgresStore) UpdateStoreSettings(settings *domain.StoreSettings) erro
 
 // ─── Admin Users & Authentication ────────────────────────────────────────────
 
-func (s *PostgresStore) GetAdminByEmail(email string) (*domain.AdminUser, error) {
+func (s *PostgresStore) GetAdminByEmail(emailOrUsername string) (*domain.AdminUser, error) {
 	var admin domain.AdminUser
-	err := s.db.Where("LOWER(email) = ?", strings.ToLower(strings.TrimSpace(email))).First(&admin).Error
+	clean := strings.ToLower(strings.TrimSpace(emailOrUsername))
+	err := s.db.Where("LOWER(email) = ? OR LOWER(email) = ? OR LOWER(name) = ?", clean, clean+"@saputrarajut.id", clean).First(&admin).Error
 	return &admin, err
 }
 

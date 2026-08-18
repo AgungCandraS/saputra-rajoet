@@ -98,7 +98,7 @@
         <div class="flex gap-6">
           <NuxtLink to="/kontak" class="hover:underline">Syarat &amp; Ketentuan</NuxtLink>
           <NuxtLink to="/kontak" class="hover:underline">Kebijakan Privasi</NuxtLink>
-          <NuxtLink to="/rahasia-admin" class="hover:underline text-primary font-medium">Portal Admin</NuxtLink>
+          <NuxtLink to="/admin" class="hover:underline text-primary font-medium">Portal Admin</NuxtLink>
         </div>
       </div>
     </div>

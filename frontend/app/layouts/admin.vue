@@ -11,7 +11,7 @@
               <span v-else>SR</span>
             </div>
             <div class="min-w-0">
-              <NuxtLink to="/rahasia-admin" class="font-display font-bold text-base text-primary block leading-tight truncate">
+              <NuxtLink to="/admin" class="font-display font-bold text-base text-primary block leading-tight truncate">
                 {{ settingsStore.name || 'Saputra Rajut' }}
               </NuxtLink>
               <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded mt-0.5 inline-block">
@@ -257,27 +257,27 @@ const isMobileMenuOpen = ref(false)
 const commandPaletteRef = ref<InstanceType<typeof AdminCommandPalette> | null>(null)
 
 function isPathActive(path: string) {
-  if (path === '/rahasia-admin') {
-    return route.path === '/rahasia-admin' || route.path === '/rahasia-admin/'
+  if (path === '/admin') {
+    return route.path === '/admin' || route.path === '/admin/'
   }
   return route.path.startsWith(path)
 }
 
 const adminNavItems = [
-  { label: 'Dashboard', path: '/rahasia-admin', icon: LayoutDashboard },
-  { label: 'Pesanan', path: '/rahasia-admin/orders', icon: ShoppingBag, badge: 'Live' },
-  { label: 'Produk & Stok', path: '/rahasia-admin/products', icon: Package },
-  { label: 'Paket Grosir', path: '/rahasia-admin/grosir', icon: Boxes },
-  { label: 'Diskon & Promo', path: '/rahasia-admin/promotions', icon: TicketPercent },
-  { label: 'Pelanggan', path: '/rahasia-admin/customers', icon: Users },
-  { label: 'Laporan & Omzet', path: '/rahasia-admin/analytics', icon: BarChart3 },
-  { label: 'Reseller Hub', path: '/rahasia-admin/resellers', icon: Users2 },
-  { label: 'Pengaturan Toko', path: '/rahasia-admin/settings', icon: Settings },
+  { label: 'Dashboard', path: '/admin', icon: LayoutDashboard },
+  { label: 'Pesanan', path: '/admin/orders', icon: ShoppingBag, badge: 'Live' },
+  { label: 'Produk & Stok', path: '/admin/products', icon: Package },
+  { label: 'Paket Grosir', path: '/admin/grosir', icon: Boxes },
+  { label: 'Diskon & Promo', path: '/admin/promotions', icon: TicketPercent },
+  { label: 'Pelanggan', path: '/admin/customers', icon: Users },
+  { label: 'Laporan & Omzet', path: '/admin/analytics', icon: BarChart3 },
+  { label: 'Reseller Hub', path: '/admin/resellers', icon: Users2 },
+  { label: 'Pengaturan Toko', path: '/admin/settings', icon: Settings },
 ]
 
 function handleLogout() {
   auth.logout()
-  router.push('/rahasia-admin/login')
+  router.push('/admin/login')
 }
 </script>
 

@@ -155,20 +155,20 @@ const isOpen = computed({
 })
 
 const adminPages = [
-  { title: 'Dashboard Utama', path: '/rahasia-admin', icon: LayoutDashboard },
-  { title: 'Manajemen Pesanan', path: '/rahasia-admin/orders', icon: ShoppingBag },
-  { title: 'Katalog Produk & Stok', path: '/rahasia-admin/products', icon: Package },
-  { title: 'Paket Grosir & Tiering', path: '/rahasia-admin/grosir', icon: Boxes },
-  { title: 'Diskon & Voucher Promo', path: '/rahasia-admin/promotions', icon: TicketPercent },
-  { title: 'Data Pelanggan & Profil', path: '/rahasia-admin/customers', icon: Users },
-  { title: 'Laporan & Analitik Omzet', path: '/rahasia-admin/analytics', icon: BarChart3 },
-  { title: 'Pengaturan Toko & Ekspedisi', path: '/rahasia-admin/settings', icon: Settings },
-  { title: 'Jaringan Mitra Reseller', path: '/rahasia-admin/resellers', icon: Users2 },
+  { title: 'Dashboard Utama', path: '/admin', icon: LayoutDashboard },
+  { title: 'Manajemen Pesanan', path: '/admin/orders', icon: ShoppingBag },
+  { title: 'Katalog Produk & Stok', path: '/admin/products', icon: Package },
+  { title: 'Paket Grosir & Tiering', path: '/admin/grosir', icon: Boxes },
+  { title: 'Diskon & Voucher Promo', path: '/admin/promotions', icon: TicketPercent },
+  { title: 'Data Pelanggan & Profil', path: '/admin/customers', icon: Users },
+  { title: 'Laporan & Analitik Omzet', path: '/admin/analytics', icon: BarChart3 },
+  { title: 'Pengaturan Toko & Ekspedisi', path: '/admin/settings', icon: Settings },
+  { title: 'Jaringan Mitra Reseller', path: '/admin/resellers', icon: Users2 },
 ]
 
 const adminActions = [
-  { title: 'Tambah Produk Baru', path: '/rahasia-admin/products/new', icon: PlusCircle, shortcut: 'P' },
-  { title: 'Buat Promo / Kupon Baru', path: '/rahasia-admin/promotions', icon: Tag, shortcut: 'D' },
+  { title: 'Tambah Produk Baru', path: '/admin/products/new', icon: PlusCircle, shortcut: 'P' },
+  { title: 'Buat Promo / Kupon Baru', path: '/admin/promotions', icon: Tag, shortcut: 'D' },
   { title: 'Buka Storefront Toko', path: '/', icon: Store, shortcut: 'S' },
 ]
 
