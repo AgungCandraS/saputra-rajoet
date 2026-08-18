@@ -130,7 +130,7 @@ export async function updateAdminProduct(id: string, productData: Partial<Produc
 
 export async function deleteAdminProduct(id: string): Promise<boolean> {
   try {
-    await $fetch(`${getBaseUrl()}/api/admin/products/${id}`, {
+    await $fetch<any>(`${getBaseUrl()}/api/admin/products/${id}`, {
       method: 'DELETE',
       headers: getAuthHeaders(),
     })
@@ -143,7 +143,7 @@ export async function deleteAdminProduct(id: string): Promise<boolean> {
 
 export async function bulkUpdateProductStock(ids: string[], delta: number): Promise<boolean> {
   try {
-    await $fetch(`${getBaseUrl()}/api/admin/products/bulk-stock`, {
+    await $fetch<any>(`${getBaseUrl()}/api/admin/products/bulk-stock`, {
       method: 'POST',
       body: { ids, delta },
       headers: getAuthHeaders(),
@@ -156,7 +156,7 @@ export async function bulkUpdateProductStock(ids: string[], delta: number): Prom
 
 export async function bulkUpdateProductStatus(ids: string, status: string): Promise<boolean> {
   try {
-    await $fetch(`${getBaseUrl()}/api/admin/products/bulk-status`, {
+    await $fetch<any>(`${getBaseUrl()}/api/admin/products/bulk-status`, {
       method: 'POST',
       body: { ids, status },
       headers: getAuthHeaders(),
@@ -169,7 +169,7 @@ export async function bulkUpdateProductStatus(ids: string, status: string): Prom
 
 export async function bulkDeleteProducts(ids: string[]): Promise<boolean> {
   try {
-    await $fetch(`${getBaseUrl()}/api/admin/products/bulk-delete`, {
+    await $fetch<any>(`${getBaseUrl()}/api/admin/products/bulk-delete`, {
       method: 'POST',
       body: { ids },
       headers: getAuthHeaders(),
@@ -231,7 +231,7 @@ export async function fetchWholesaleEligibleProducts() {
 }
 
 export async function updateWholesaleEligibleProducts(tierId: string, productIds: string[]) {
-  return await $fetch(`${getBaseUrl()}/api/admin/wholesale/eligible-products`, {
+  return await $fetch<any>(`${getBaseUrl()}/api/admin/wholesale/eligible-products`, {
     method: 'PUT',
     body: { tierId, productIds },
     headers: getAuthHeaders(),
@@ -249,7 +249,14 @@ export async function validateVoucher(code: string, subtotal: number): Promise<{
   message: string
 }> {
   try {
-    return await $fetch(`${getBaseUrl()}/api/discounts/validate`, {
+    return await $fetch<{
+      valid: boolean
+      code?: string
+      discountAmount?: number
+      type?: string
+      value?: number
+      message: string
+    }>(`${getBaseUrl()}/api/discounts/validate`, {
       method: 'POST',
       body: { code, subtotal },
     })
@@ -286,7 +293,7 @@ export async function updateDiscount(id: string, discount: Partial<VoucherData>)
 
 export async function deleteDiscount(id: string): Promise<boolean> {
   try {
-    await $fetch(`${getBaseUrl()}/api/admin/discounts/${id}`, {
+    await $fetch<any>(`${getBaseUrl()}/api/admin/discounts/${id}`, {
       method: 'DELETE',
       headers: getAuthHeaders(),
     })
@@ -362,7 +369,7 @@ export async function fetchAdminOrderById(id: string): Promise<AdminOrder | null
 
 export async function updateAdminOrderStatus(id: string, status: string): Promise<boolean> {
   try {
-    await $fetch(`${getBaseUrl()}/api/admin/orders/${id}/status`, {
+    await $fetch<any>(`${getBaseUrl()}/api/admin/orders/${id}/status`, {
       method: 'PUT',
       body: { status },
       headers: getAuthHeaders(),
@@ -592,7 +599,7 @@ export async function fetchPendingResellers(): Promise<AdminReseller[]> {
 
 export async function approveReseller(id: string): Promise<boolean> {
   try {
-    await $fetch(`${getBaseUrl()}/api/admin/resellers/${id}/approve`, {
+    await $fetch<any>(`${getBaseUrl()}/api/admin/resellers/${id}/approve`, {
       method: 'POST',
       headers: getAuthHeaders(),
     })
@@ -604,7 +611,7 @@ export async function approveReseller(id: string): Promise<boolean> {
 
 export async function rejectReseller(id: string): Promise<boolean> {
   try {
-    await $fetch(`${getBaseUrl()}/api/admin/resellers/${id}/reject`, {
+    await $fetch<any>(`${getBaseUrl()}/api/admin/resellers/${id}/reject`, {
       method: 'POST',
       headers: getAuthHeaders(),
     })
