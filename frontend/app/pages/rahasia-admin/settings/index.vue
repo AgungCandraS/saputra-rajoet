@@ -4,7 +4,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline pb-4">
       <div>
         <h1 class="font-display font-bold text-2xl sm:text-3xl text-primary">Pengaturan Toko</h1>
-        <p class="text-xs sm:text-sm text-on-surface-variant mt-1">Konfigurasi branding, kontak toko, payment gateway, ekspedisi, dan staff admin.</p>
+        <p class="text-xs sm:text-sm text-on-surface-variant mt-1">Konfigurasi branding, logo, favicon, kontak toko, payment gateway, ekspedisi, dan staff admin.</p>
       </div>
 
       <AppButton variant="primary" size="md" :loading="isSaving" @click="saveSettings">
@@ -42,21 +42,55 @@
         <!-- TAB 1: BRANDING -->
         <div v-if="activeTab === 'branding'" class="space-y-6">
           <h2 class="font-display font-bold text-lg sm:text-xl text-primary border-b border-outline-variant pb-3">
-            Branding &amp; Visual Toko
+            Branding, Logo &amp; Favicon Toko
           </h2>
 
-          <div class="space-y-4">
+          <div class="space-y-6">
+            <!-- Logo Uploader -->
             <div>
-              <label class="input-label">Upload Logo Toko</label>
-              <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-lg border border-outline bg-surface-container-low flex items-center justify-center font-display font-bold text-primary text-xl">
-                  SR
+              <label class="input-label">Logo Merek &amp; Favicon Browser</label>
+              <div class="flex items-start gap-5">
+                <div class="relative flex-shrink-0">
+                  <div
+                    class="w-24 h-24 rounded-lg border-2 border-dashed border-outline hover:border-primary flex items-center justify-center bg-surface-container-low overflow-hidden cursor-pointer transition-colors"
+                    @click="triggerLogoUpload"
+                    title="Klik untuk memilih file logo baru"
+                  >
+                    <span v-if="!branding.logoUrl" class="font-display font-bold text-2xl text-on-surface-variant">SR</span>
+                    <img v-else :src="branding.logoUrl" alt="Logo preview" class="w-full h-full object-contain p-1 bg-white" />
+                  </div>
+                  <input ref="logoInputRef" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/x-icon" class="hidden" @change="handleLogoChange" />
                 </div>
-                <div>
-                  <button type="button" class="py-2 px-4 border border-outline rounded-md text-xs font-bold hover:bg-surface-container transition-colors cursor-pointer" @click="toast.info('Pilih file logo baru (PNG/SVG max 2MB).', 'Upload Logo')">
-                    Ganti Logo (PNG/SVG)
-                  </button>
-                  <p class="text-[11px] text-on-surface-variant mt-1">Rekomendasi rasio 1:1 transparan</p>
+                <div class="flex-1 space-y-2">
+                  <div class="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      @click="triggerLogoUpload"
+                      class="h-8 px-3.5 border border-outline rounded-md font-body text-xs font-semibold text-on-surface hover:bg-surface-container hover:border-primary transition-colors cursor-pointer"
+                    >
+                      Pilih File Gambar
+                    </button>
+                    <button
+                      v-if="branding.logoUrl"
+                      type="button"
+                      @click="handleRemoveLogo"
+                      class="h-8 px-3 border border-error/40 text-error rounded-md font-body text-xs font-semibold hover:bg-error-subtle transition-colors cursor-pointer"
+                    >
+                      Hapus Logo
+                    </button>
+                  </div>
+                  <div>
+                    <input
+                      v-model="branding.logoUrlInput"
+                      type="url"
+                      placeholder="Atau tempel URL gambar logo..."
+                      class="input-field text-xs bg-surface-container-low"
+                      @input="handleLogoUrlInput"
+                    />
+                  </div>
+                  <p class="font-body text-[11px] text-on-surface-variant leading-tight">
+                    Format PNG, SVG, JPG, WebP. Logo otomatis disinkronkan ke <strong>Favicon Browser Tab</strong>, <strong>Header</strong>, <strong>Footer</strong>, dan <strong>Sidebar Admin</strong> setelah disimpan.
+                  </p>
                 </div>
               </div>
             </div>
@@ -64,7 +98,7 @@
             <div>
               <label class="input-label">Warna Aksen Utama</label>
               <div class="flex items-center gap-3">
-                <input v-model="branding.accentColor" type="color" class="w-10 h-10 rounded border border-outline cursor-pointer" />
+                <input v-model="branding.accentColor" type="color" class="w-10 h-10 rounded border border-outline cursor-pointer bg-white p-0.5" />
                 <input v-model="branding.accentColor" type="text" class="input-field w-36 font-mono uppercase text-xs bg-surface-container-low" />
               </div>
             </div>
@@ -72,10 +106,10 @@
             <div>
               <label class="input-label">Gambar Banner Hero Homepage</label>
               <div class="border border-outline rounded-lg p-4 text-center bg-surface-container-low">
-                <NuxtImg src="https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=600&q=80" class="h-24 mx-auto rounded-md object-cover mb-2" />
-                <button type="button" class="text-xs text-primary font-bold hover:underline cursor-pointer" @click="toast.info('Pilih foto banner hero baru (16:9 1600x900px).', 'Banner Hero')">
-                  Ganti Gambar Banner Hero
-                </button>
+                <img :src="branding.bannerImage || 'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=600&q=80'" class="h-28 mx-auto rounded-md object-cover mb-2 border border-outline" />
+                <div class="flex items-center justify-center gap-2">
+                  <input v-model="branding.bannerImage" type="url" placeholder="URL Banner Hero..." class="input-field text-xs max-w-sm bg-surface-container-lowest" />
+                </div>
               </div>
             </div>
           </div>
@@ -94,8 +128,18 @@
             </div>
 
             <div>
-              <label class="input-label">Nomor WhatsApp Admin CS *</label>
-              <input v-model="infoToko.whatsapp" type="text" class="input-field font-mono bg-surface-container-low" />
+              <label class="input-label">Tagline Toko</label>
+              <input v-model="infoToko.tagline" type="text" class="input-field bg-surface-container-low" />
+            </div>
+
+            <div>
+              <label class="input-label">Nomor WhatsApp API (Format: 628...)</label>
+              <input v-model="infoToko.whatsappNumber" type="text" class="input-field font-mono bg-surface-container-low" />
+            </div>
+
+            <div>
+              <label class="input-label">Tampilan Nomor di Web</label>
+              <input v-model="infoToko.whatsappDisplay" type="text" class="input-field font-mono bg-surface-container-low" />
             </div>
 
             <div class="sm:col-span-2">
@@ -104,8 +148,8 @@
             </div>
 
             <div class="sm:col-span-2">
-              <label class="input-label">Jam Operasional Toko</label>
-              <input v-model="infoToko.jamOperasional" type="text" class="input-field bg-surface-container-low" />
+              <label class="input-label">Pesan Pembuka WhatsApp (Greeting)</label>
+              <textarea v-model="infoToko.whatsappGreeting" rows="2" class="input-field bg-surface-container-low h-auto py-2 text-xs" />
             </div>
           </div>
         </div>
@@ -284,6 +328,7 @@ const toast = useToast()
 const settingsStore = useSettingsStore()
 const activeTab = ref('branding')
 const isSaving = ref(false)
+const logoInputRef = ref<HTMLInputElement | null>(null)
 
 const gatewayStatus = ref<GatewayStatusResponse | null>(null)
 
@@ -298,11 +343,17 @@ const settingTabs = [
 
 const branding = ref({
   accentColor: '#163428',
+  logoUrl: '',
+  logoUrlInput: '',
+  bannerImage: '',
 })
 
 const infoToko = ref({
   namaToko: 'Saputra Rajut',
-  whatsapp: '+62 812-3456-7890',
+  tagline: 'Kriya Tekstil & Rajutan Artisanal Premium Indonesia',
+  whatsappNumber: '6281234567890',
+  whatsappDisplay: '+62 812-3456-7890',
+  whatsappGreeting: 'Halo Saputra Rajut, saya tertarik memesan produk knitwear artisanal...',
   alamatPickup: 'Jl. Terusan Pasirkoja No. 120, Kota Bandung, Jawa Barat 40241',
   jamOperasional: 'Senin – Sabtu (08.00 – 17.00 WIB)',
 })
@@ -331,14 +382,59 @@ const returnPolicy = ref('Pengembalian diterima dalam 7 hari sejak barang diteri
 
 onMounted(async () => {
   await settingsStore.loadSettings()
+  branding.value.accentColor = settingsStore.accentColor || '#163428'
+  branding.value.logoUrl = settingsStore.logoUrl || ''
+  if (settingsStore.logoUrl && settingsStore.logoUrl.startsWith('http')) {
+    branding.value.logoUrlInput = settingsStore.logoUrl
+  }
+  if (settingsStore.bannerImages && settingsStore.bannerImages.length > 0) {
+    branding.value.bannerImage = settingsStore.bannerImages[0] || ''
+  }
+
   infoToko.value.namaToko = settingsStore.name
-  infoToko.value.whatsapp = settingsStore.whatsappDisplay
+  infoToko.value.tagline = settingsStore.tagline
+  infoToko.value.whatsappNumber = settingsStore.whatsappNumber
+  infoToko.value.whatsappDisplay = settingsStore.whatsappDisplay
+  infoToko.value.whatsappGreeting = settingsStore.whatsappGreeting
   infoToko.value.alamatPickup = settingsStore.address
 
   try {
     gatewayStatus.value = await fetchGatewayStatus()
   } catch (e) {}
 })
+
+function triggerLogoUpload() {
+  logoInputRef.value?.click()
+}
+
+function handleLogoChange(e: Event) {
+  const target = e.target as HTMLInputElement
+  const file = target.files?.[0]
+  if (file) {
+    const reader = new FileReader()
+    reader.onload = (ev) => {
+      branding.value.logoUrl = ev.target?.result as string
+      branding.value.logoUrlInput = ''
+      toast.success('Logo baru dipilih. Klik "Simpan Pengaturan" untuk menerapkan ke seluruh web & favicon.', 'Upload Logo')
+    }
+    reader.readAsDataURL(file)
+  }
+}
+
+function handleLogoUrlInput() {
+  if (branding.value.logoUrlInput.trim()) {
+    branding.value.logoUrl = branding.value.logoUrlInput.trim()
+  }
+}
+
+function handleRemoveLogo() {
+  branding.value.logoUrl = ''
+  branding.value.logoUrlInput = ''
+  if (logoInputRef.value) {
+    logoInputRef.value.value = ''
+  }
+  toast.info('Logo dihapus. Klik "Simpan Pengaturan" untuk menerapkan logo standar.', 'Hapus Logo')
+}
 
 function addStaff() {
   const name = prompt('Masukkan nama staff admin baru:')
@@ -355,10 +451,15 @@ function addStaff() {
 async function saveSettings() {
   isSaving.value = true
   try {
-    settingsStore.updateProfile(infoToko.value.namaToko, settingsStore.tagline, infoToko.value.alamatPickup)
-    settingsStore.updateWhatsapp(settingsStore.whatsappNumber, infoToko.value.whatsapp)
+    settingsStore.setProfile(infoToko.value.namaToko, infoToko.value.tagline, infoToko.value.alamatPickup)
+    settingsStore.setWhatsapp(infoToko.value.whatsappNumber, infoToko.value.whatsappDisplay, infoToko.value.whatsappGreeting)
+    settingsStore.setLogo(branding.value.logoUrl)
+    settingsStore.setAccentColor(branding.value.accentColor)
+    if (branding.value.bannerImage) {
+      settingsStore.bannerImages = [branding.value.bannerImage]
+    }
     await settingsStore.saveToBackend()
-    toast.success('Pengaturan toko berhasil diperbarui di database PostgreSQL!', 'Pengaturan Disimpan')
+    toast.success('Pengaturan toko, logo, dan favicon berhasil diperbarui di database PostgreSQL!', 'Pengaturan Disimpan')
   } catch (e) {
     toast.error('Gagal menyimpan pengaturan toko.', 'Error')
   } finally {

@@ -103,7 +103,12 @@
         <div class="space-y-6">
           <!-- Drawer Header -->
           <div class="flex items-center justify-between pb-3 border-b border-outline">
-            <span class="font-display font-bold text-xl text-primary">Saputra Rajut</span>
+            <div class="flex items-center gap-2.5">
+              <div v-if="settingsStore.logoUrl" class="w-7 h-7 rounded overflow-hidden border border-outline bg-white shadow-2xs shrink-0">
+                <img :src="settingsStore.logoUrl" alt="Logo Toko" class="w-full h-full object-contain" />
+              </div>
+              <span class="font-display font-bold text-xl text-primary">{{ settingsStore.name || 'Saputra Rajut' }}</span>
+            </div>
             <button
               type="button"
               class="w-8 h-8 rounded-full bg-surface-container text-on-surface font-bold text-base flex items-center justify-center hover:bg-surface-container-high cursor-pointer"

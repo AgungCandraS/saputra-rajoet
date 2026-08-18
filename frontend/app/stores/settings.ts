@@ -28,6 +28,7 @@ export const useSettingsStore = defineStore('settings', {
       { icon: 'sicepat', name: 'SiCepat', tier: 'Halu/Reguler', checked: true },
     ] as CourierOption[],
     isLoading: false,
+    hasLoaded: false,
   }),
 
   actions: {
@@ -42,12 +43,20 @@ export const useSettingsStore = defineStore('settings', {
           this.whatsappNumber = s.whatsappNumber || this.whatsappNumber
           this.whatsappDisplay = s.whatsappDisplay || this.whatsappDisplay
           this.whatsappGreeting = s.whatsappGreeting || this.whatsappGreeting
-          this.logoUrl = s.logoUrl || this.logoUrl
+          if (s.logoUrl !== undefined && s.logoUrl !== null) {
+            this.logoUrl = s.logoUrl
+          }
           this.accentColor = s.accentColor || this.accentColor
+          if (s.bannerImages && s.bannerImages.length > 0) {
+            this.bannerImages = s.bannerImages
+          }
           if (s.couriers && s.couriers.length > 0) {
             this.couriers = s.couriers
           }
+          this.hasLoaded = true
         }
+      } catch (err) {
+        console.error('Failed to load store settings:', err)
       } finally {
         this.isLoading = false
       }
@@ -69,25 +78,41 @@ export const useSettingsStore = defineStore('settings', {
       return await saveStoreSettings(payload)
     },
 
-    updateProfile(name: string, tagline: string, address: string) {
+    setProfile(name: string, tagline: string, address: string) {
       this.name = name
       this.tagline = tagline
       this.address = address
-      this.saveToBackend()
     },
 
-    updateWhatsapp(number: string, display: string, greeting?: string) {
+    setWhatsapp(number: string, display: string, greeting?: string) {
       this.whatsappNumber = number
       this.whatsappDisplay = display
       if (greeting !== undefined) {
         this.whatsappGreeting = greeting
       }
-      this.saveToBackend()
     },
 
-    updateLogo(url: string) {
+    setLogo(url: string) {
       this.logoUrl = url
-      this.saveToBackend()
+    },
+
+    setAccentColor(color: string) {
+      this.accentColor = color
+    },
+
+    async updateProfile(name: string, tagline: string, address: string) {
+      this.setProfile(name, tagline, address)
+      return await this.saveToBackend()
+    },
+
+    async updateWhatsapp(number: string, display: string, greeting?: string) {
+      this.setWhatsapp(number, display, greeting)
+      return await this.saveToBackend()
+    },
+
+    async updateLogo(url: string) {
+      this.setLogo(url)
+      return await this.saveToBackend()
     },
 
     addCourier(name: string) {
@@ -110,6 +135,6 @@ export const useSettingsStore = defineStore('settings', {
 
   persist: {
     storage: typeof window !== 'undefined' ? localStorage : undefined,
-    pick: ['name', 'tagline', 'address', 'whatsappNumber', 'whatsappDisplay', 'whatsappGreeting', 'logoUrl', 'accentColor', 'couriers'],
+    pick: ['name', 'tagline', 'address', 'whatsappNumber', 'whatsappDisplay', 'whatsappGreeting', 'logoUrl', 'accentColor', 'couriers', 'bannerImages'],
   },
 })

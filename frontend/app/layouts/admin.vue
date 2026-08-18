@@ -7,7 +7,7 @@
         <div class="p-5 border-b border-outline-variant">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-md bg-primary text-on-primary font-display font-black text-sm flex items-center justify-center shadow-subtle flex-shrink-0 overflow-hidden border border-outline-variant/50">
-              <img v-if="settingsStore.logoUrl" :src="settingsStore.logoUrl" alt="Logo Toko" class="w-full h-full object-cover" />
+              <img v-if="settingsStore.logoUrl" :src="settingsStore.logoUrl" alt="Logo Toko" class="w-full h-full object-contain p-0.5 bg-white" />
               <span v-else>SR</span>
             </div>
             <div class="min-w-0">
@@ -165,10 +165,11 @@
           <!-- Mobile Brand Header -->
           <div class="h-14 px-5 flex items-center justify-between border-b border-outline-variant">
             <div class="flex items-center gap-2.5">
-              <div class="w-7 h-7 rounded bg-primary text-on-primary font-display font-bold text-xs flex items-center justify-center">
-                SR
+              <div class="w-7 h-7 rounded bg-primary text-on-primary font-display font-bold text-xs flex items-center justify-center overflow-hidden border border-outline-variant/50">
+                <img v-if="settingsStore.logoUrl" :src="settingsStore.logoUrl" alt="Logo Toko" class="w-full h-full object-contain p-0.5 bg-white" />
+                <span v-else>SR</span>
               </div>
-              <span class="font-display font-bold text-sm text-primary">Saputra Rajut</span>
+              <span class="font-display font-bold text-sm text-primary">{{ settingsStore.name || 'Saputra Rajut' }}</span>
             </div>
             <button
               type="button"

@@ -3,7 +3,7 @@
     <!-- Header -->
     <div>
       <h1 class="font-display font-bold text-2xl sm:text-3xl text-primary">Pengaturan Merek</h1>
-      <p class="font-body text-xs sm:text-sm text-on-surface-variant mt-1">Kelola identitas merek dan konfigurasi komunikasi pelanggan.</p>
+      <p class="font-body text-xs sm:text-sm text-on-surface-variant mt-1">Kelola identitas merek, logo toko, favicon web, dan konfigurasi komunikasi WhatsApp.</p>
     </div>
 
     <!-- Settings sub-nav -->
@@ -35,24 +35,24 @@
           <div class="flex items-center justify-between mb-6">
             <div class="flex items-center gap-2">
               <Store class="w-4 h-4 text-primary" />
-              <h2 class="font-display font-bold text-base text-primary">Profil Merek</h2>
+              <h2 class="font-display font-bold text-base text-primary">Profil Merek &amp; Logo</h2>
             </div>
           </div>
 
           <!-- Logo uploader -->
           <div class="mb-6 space-y-3">
-            <label class="block font-body text-xs font-bold text-on-surface">Logo Merek Toko</label>
+            <label class="block font-body text-xs font-bold text-on-surface">Logo Merek &amp; Favicon Toko</label>
             <div class="flex items-start gap-5">
               <div class="relative flex-shrink-0">
                 <div
                   class="w-24 h-24 rounded-lg border-2 border-dashed border-outline hover:border-primary flex items-center justify-center bg-surface-container-low overflow-hidden cursor-pointer transition-colors"
                   @click="triggerLogoUpload"
-                  title="Klik untuk memilih file logo"
+                  title="Klik untuk memilih file logo baru"
                 >
                   <span v-if="!logoPreview" class="font-display font-bold text-2xl text-on-surface-variant">SR</span>
                   <img v-else :src="logoPreview" alt="Logo preview" class="w-full h-full object-contain p-1 bg-white" />
                 </div>
-                <input ref="logoInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="hidden" @change="handleLogoChange" />
+                <input ref="logoInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/x-icon" class="hidden" @change="handleLogoChange" />
               </div>
               <div class="flex-1 space-y-2">
                 <div class="flex flex-wrap gap-2">
@@ -81,7 +81,9 @@
                     @input="handleLogoUrlInput"
                   />
                 </div>
-                <p class="font-body text-[11px] text-on-surface-variant leading-tight">Format PNG, SVG, JPG, WebP. Logo otomatis disinkronkan ke Header, Footer, dan Sidebar Admin setelah disimpan.</p>
+                <p class="font-body text-[11px] text-on-surface-variant leading-tight">
+                  Format PNG, SVG, JPG, WebP, ICO. Logo otomatis disinkronkan ke <strong>Favicon Browser Tab</strong>, <strong>Header</strong>, <strong>Footer</strong>, dan <strong>Sidebar Admin</strong> setelah disimpan.
+                </p>
               </div>
             </div>
           </div>
@@ -198,7 +200,7 @@ function handleLogoChange(e: Event) {
       logoUrlInput.value = ''
     }
     reader.readAsDataURL(file)
-    toast.success('Logo berhasil dipilih. Klik "Simpan Perubahan" untuk menerapkan ke seluruh antarmuka.', 'Upload Logo')
+    toast.success('Logo berhasil dipilih. Klik "Simpan Perubahan" untuk menerapkan ke seluruh antarmuka & Favicon.', 'Upload Logo')
   }
 }
 
@@ -220,11 +222,11 @@ function handleRemoveLogo() {
 async function handleSave() {
   isSaving.value = true
   try {
-    settingsStore.updateProfile(form.brandName, form.tagline, form.address)
-    settingsStore.updateWhatsapp(form.whatsappNumber, form.whatsappDisplay, form.whatsappGreeting)
-    settingsStore.updateLogo(logoPreview.value || '')
+    settingsStore.setProfile(form.brandName, form.tagline, form.address)
+    settingsStore.setWhatsapp(form.whatsappNumber, form.whatsappDisplay, form.whatsappGreeting)
+    settingsStore.setLogo(logoPreview.value || '')
     await settingsStore.saveToBackend()
-    toast.success('Pengaturan merek dan logo berhasil disimpan.', 'Tersimpan')
+    toast.success('Pengaturan merek, logo, dan favicon berhasil disimpan ke database!', 'Tersimpan')
   } catch (e) {
     toast.error('Gagal menyimpan pengaturan merek.', 'Error')
   } finally {
