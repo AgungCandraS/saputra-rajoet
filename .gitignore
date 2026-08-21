@@ -1,45 +1,7 @@
-# Node & Nuxt dependencies / build outputs
-node_modules/
-**/node_modules/
-.output/
-.data/
-.nuxt/
-.nitro/
-.cache/
-dist/
-logs/
-*.log
-
-# Local environment variables
-.env
-.env.*
-!.env.example
-
-# Markdown documentation (ignore non-essential markdown like temporary walkthroughs)
 *.md
 **/*.md
 !README.md
 !readme.md
-!AGENTS.md
-!CLAUDE.md
-!.agents/**
-!.claude/**
-!.design/**
-
-# OS / Editor Files
-.DS_Store
-Thumbs.db
-.fleet/
-.idea/
-.vscode/
-
-# Go build outputs and testing artifacts
-/backend/bin/
-/backend/*.exe
-/backend/*.test
-/backend/vendor/
-/backend/covreport
-/backend/tmp/
-*.exe
-tmp/
-
+.agents/
+.claude/
+.design/
