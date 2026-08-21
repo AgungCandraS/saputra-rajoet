@@ -17,8 +17,10 @@ export const useSettingsStore = defineStore('settings', {
     whatsappNumber: '6281234567890',
     whatsappDisplay: '+62 812-3456-7890',
     whatsappGreeting: 'Halo Saputra Rajut, saya tertarik memesan produk knitwear artisanal...',
-    logoUrl: '',
-    accentColor: '#1B3B2B',
+    shopeeStoreUrl: 'https://shopee.co.id/saputrarajut',
+    tiktokStoreUrl: 'https://www.tiktok.com/@saputrarajut',
+    logoUrl: '/logo.png',
+    accentColor: '#C5A059',
     bannerImages: [] as string[],
     couriers: [
       { icon: 'pos', name: 'Pos Indonesia', tier: 'Standard', checked: true },
@@ -30,6 +32,11 @@ export const useSettingsStore = defineStore('settings', {
     isLoading: false,
     hasLoaded: false,
   }),
+
+  getters: {
+    storeName: (state) => state.name,
+    brandName: (state) => state.name,
+  },
 
   actions: {
     async loadSettings() {
@@ -43,6 +50,12 @@ export const useSettingsStore = defineStore('settings', {
           this.whatsappNumber = s.whatsappNumber || this.whatsappNumber
           this.whatsappDisplay = s.whatsappDisplay || this.whatsappDisplay
           this.whatsappGreeting = s.whatsappGreeting || this.whatsappGreeting
+          if (s.shopeeStoreUrl !== undefined && s.shopeeStoreUrl !== null) {
+            this.shopeeStoreUrl = s.shopeeStoreUrl
+          }
+          if (s.tiktokStoreUrl !== undefined && s.tiktokStoreUrl !== null) {
+            this.tiktokStoreUrl = s.tiktokStoreUrl
+          }
           if (s.logoUrl !== undefined && s.logoUrl !== null) {
             this.logoUrl = s.logoUrl
           }
@@ -70,6 +83,8 @@ export const useSettingsStore = defineStore('settings', {
         whatsappNumber: this.whatsappNumber,
         whatsappDisplay: this.whatsappDisplay,
         whatsappGreeting: this.whatsappGreeting,
+        shopeeStoreUrl: this.shopeeStoreUrl,
+        tiktokStoreUrl: this.tiktokStoreUrl,
         logoUrl: this.logoUrl,
         accentColor: this.accentColor,
         bannerImages: this.bannerImages,
@@ -115,6 +130,41 @@ export const useSettingsStore = defineStore('settings', {
       return await this.saveToBackend()
     },
 
+    async saveSettings(payload: {
+      brandName?: string
+      storeName?: string
+      name?: string
+      tagline?: string
+      address?: string
+      whatsappNumber?: string
+      whatsappDisplay?: string
+      whatsappGreeting?: string
+      shopeeStoreUrl?: string
+      tiktokStoreUrl?: string
+      accentColor?: string
+      logoUrl?: string
+      bannerImages?: string[]
+      couriers?: CourierOption[]
+      paymentChannels?: any[]
+    }) {
+      if (payload.brandName || payload.storeName || payload.name) {
+        this.name = (payload.brandName || payload.storeName || payload.name)!
+      }
+      if (payload.tagline !== undefined) this.tagline = payload.tagline
+      if (payload.address !== undefined) this.address = payload.address
+      if (payload.whatsappNumber !== undefined) this.whatsappNumber = payload.whatsappNumber
+      if (payload.whatsappDisplay !== undefined) this.whatsappDisplay = payload.whatsappDisplay
+      if (payload.whatsappGreeting !== undefined) this.whatsappGreeting = payload.whatsappGreeting
+      if (payload.shopeeStoreUrl !== undefined) this.shopeeStoreUrl = payload.shopeeStoreUrl
+      if (payload.tiktokStoreUrl !== undefined) this.tiktokStoreUrl = payload.tiktokStoreUrl
+      if (payload.accentColor !== undefined) this.accentColor = payload.accentColor
+      if (payload.logoUrl !== undefined) this.logoUrl = payload.logoUrl
+      if (payload.bannerImages) this.bannerImages = payload.bannerImages
+      if (payload.couriers) this.couriers = payload.couriers
+
+      return await this.saveToBackend()
+    },
+
     addCourier(name: string) {
       this.couriers.push({
         icon: name.toLowerCase().replace(/[\s\-_]/g, ''),
@@ -135,6 +185,6 @@ export const useSettingsStore = defineStore('settings', {
 
   persist: {
     storage: typeof window !== 'undefined' ? localStorage : undefined,
-    pick: ['name', 'tagline', 'address', 'whatsappNumber', 'whatsappDisplay', 'whatsappGreeting', 'logoUrl', 'accentColor', 'couriers', 'bannerImages'],
+    pick: ['name', 'tagline', 'address', 'whatsappNumber', 'whatsappDisplay', 'whatsappGreeting', 'shopeeStoreUrl', 'tiktokStoreUrl', 'logoUrl', 'accentColor', 'couriers', 'bannerImages'],
   },
 })

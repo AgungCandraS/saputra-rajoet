@@ -1,20 +1,55 @@
 <template>
   <div
-    class="group flex flex-col bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden transition-all duration-300 card-hover-lift hover:border-outline relative"
+    class="group flex flex-col bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden transition-all duration-300 card-hover-lift hover:border-outline relative font-body"
   >
-    <!-- Image Area with Corner Badge -->
-    <NuxtLink :to="`/produk/${product.id || product.slug}`" class="relative aspect-[3/4] overflow-hidden bg-surface-container-low block">
-      <NuxtImg
-        :src="product.images[0]"
-        :alt="product.title"
-        class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-        loading="lazy"
-      />
-      <!-- Corner Badge -->
+    <!-- Image Carousel Area with Corner Badge -->
+    <div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low block">
+      <NuxtLink :to="`/produk/${product.id || product.slug}`" class="block w-full h-full">
+        <img
+          :src="currentImage"
+          :alt="product.title"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
+      </NuxtLink>
+
+      <!-- Carousel Prev/Next Overlay Controls (shown when > 1 image) -->
+      <div v-if="imagesList.length > 1" class="absolute inset-y-0 inset-x-1 flex items-center justify-between pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-20">
+        <button
+          type="button"
+          class="w-7 h-7 rounded-full bg-white/80 hover:bg-white text-primary flex items-center justify-center pointer-events-auto transition-colors shadow-subtle cursor-pointer"
+          title="Foto Sebelumnya"
+          @click.prevent="prevImage"
+        >
+          <ChevronLeft class="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          class="w-7 h-7 rounded-full bg-white/80 hover:bg-white text-primary flex items-center justify-center pointer-events-auto transition-colors shadow-subtle cursor-pointer"
+          title="Foto Berikutnya"
+          @click.prevent="nextImage"
+        >
+          <ChevronRight class="w-4 h-4" />
+        </button>
+      </div>
+
+      <!-- Carousel Pagination Dots -->
+      <div v-if="imagesList.length > 1" class="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1 z-10 pointer-events-none">
+        <span
+          v-for="(_, dIdx) in imagesList"
+          :key="dIdx"
+          :class="[
+            'w-1.5 h-1.5 rounded-full transition-all',
+            activeImgIndex === dIdx ? 'bg-primary w-3.5' : 'bg-white/60'
+          ]"
+        />
+      </div>
+
+      <!-- Corner Badges -->
       <div v-if="badgeText" class="absolute top-3 left-3 z-10">
         <span
           :class="[
-            'px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase rounded-full shadow-subtle border',
+            'px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase rounded-full shadow-subtle border font-mono',
             badgeStyle
           ]"
         >
@@ -23,21 +58,21 @@
       </div>
 
       <!-- Quick Add Overlay (Desktop) -->
-      <div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
+      <div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-20">
         <button
           type="button"
-          class="w-full py-2.5 bg-primary text-on-primary text-xs font-bold uppercase tracking-wider rounded-md shadow-ambient hover:bg-primary-container transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+          class="w-full py-2.5 bg-primary text-on-primary text-xs font-bold uppercase tracking-wider rounded-md shadow-ambient hover:bg-primary/90 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           @click.prevent="$emit('quick-add', product)"
         >
           <ShoppingBag class="w-3.5 h-3.5" />
           <span>+ Keranjang</span>
         </button>
       </div>
-    </NuxtLink>
+    </div>
 
     <!-- Details Area -->
     <div class="p-4 flex flex-col flex-1">
-      <div class="text-[11px] uppercase font-bold tracking-wider text-on-surface-variant mb-1 font-body">
+      <div class="text-[11px] uppercase font-bold tracking-wider text-secondary mb-1 font-mono">
         {{ product.categoryLabel || product.category }}
       </div>
 
@@ -75,13 +110,13 @@
         <div class="flex items-center gap-1.5 truncate">
           <span
             class="w-3 h-3 rounded-full border border-black/15 flex-shrink-0 shadow-2xs"
-            :style="{ backgroundColor: product.colorHex || '#E6DFD3' }"
+            :style="{ backgroundColor: product.colorHex || '#121316' }"
             :title="product.color"
           />
-          <span class="truncate">{{ product.color }}</span>
+          <span class="truncate">{{ product.color || 'Varian Rajut' }}</span>
         </div>
         <span v-if="product.gauge" class="font-mono text-[10px] text-on-surface-variant/80 font-medium flex-shrink-0">
-          {{ product.gauge }}G
+          {{ product.gauge }}
         </span>
       </div>
     </div>
@@ -89,16 +124,37 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import type { Product } from '~/types'
 import { formatRupiah } from '~/utils/pricing'
-import { ShoppingBag } from 'lucide-vue-next'
+import { ShoppingBag, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 
 const props = defineProps<{
   product: Product
 }>()
 
 defineEmits(['quick-add'])
+
+const activeImgIndex = ref(0)
+
+const imagesList = computed(() => {
+  if (Array.isArray(props.product.images) && props.product.images.length > 0) {
+    return props.product.images.filter(Boolean)
+  }
+  return ['/logo.png']
+})
+
+const currentImage = computed(() => {
+  return imagesList.value[activeImgIndex.value] || imagesList.value[0] || '/logo.png'
+})
+
+function nextImage() {
+  activeImgIndex.value = (activeImgIndex.value + 1) % imagesList.value.length
+}
+
+function prevImage() {
+  activeImgIndex.value = (activeImgIndex.value - 1 + imagesList.value.length) % imagesList.value.length
+}
 
 const badgeText = computed(() => {
   if (props.product.isNew) return 'BARU'

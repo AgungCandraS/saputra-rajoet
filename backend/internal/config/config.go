@@ -10,8 +10,6 @@ import (
 type Config struct {
 	Port                 string
 	JWTSecret            string
-	AdminEmail           string
-	AdminPassword        string
 	CORSOrigins          []string
 	CORSOriginsCSV       string
 	FrontendURL          string
@@ -33,16 +31,14 @@ func Load() Config {
 	return Config{
 		Port:                 getEnv("PORT", "8080"),
 		JWTSecret:            getEnv("JWT_SECRET", "saputra-rajut-dev-secret-change-me"),
-		AdminEmail:           getEnv("ADMIN_EMAIL", "admin@saputrarajut.id"),
-		AdminPassword:        getEnv("ADMIN_PASSWORD", "admin123"),
 		CORSOrigins:          splitCSV(corsCSV),
 		CORSOriginsCSV:       corsCSV,
 		FrontendURL:          getEnv("FRONTEND_URL", "http://localhost:3000"),
 		DBURL:                dsn,
 		DataDir:              getEnv("DATA_DIR", "data"),
 		Env:                  getEnv("APP_ENV", "development"),
-		TokenTTLHours:        getEnvInt("TOKEN_TTL_HOURS", 12),
-		RememberTTLDays:      getEnvInt("REMEMBER_TTL_DAYS", 30),
+		TokenTTLHours:        getEnvInt("TOKEN_TTL_HOURS", 8),
+		RememberTTLDays:      getEnvInt("REMEMBER_TTL_DAYS", 7),
 		MidtransServerKey:    getEnv("MIDTRANS_SERVER_KEY", ""),
 		MidtransClientKey:    getEnv("MIDTRANS_CLIENT_KEY", ""),
 		MidtransIsProduction: getEnvBool("MIDTRANS_IS_PRODUCTION", false),

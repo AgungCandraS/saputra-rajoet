@@ -12,26 +12,13 @@
 
     <!-- Main Layout: Sidebar Filters + Products -->
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
-      <!-- Desktop Sidebar Filter / Mobile Drawer -->
-      <aside
-        :class="[
-          'lg:col-span-1 space-y-6 bg-surface-container-lowest p-6 rounded-lg border border-outline lg:sticky lg:top-24 h-fit shadow-subtle',
-          isMobileFilterOpen ? 'fixed inset-0 z-50 overflow-y-auto bg-surface p-6 space-y-6 shadow-ambient' : 'hidden lg:block'
-        ]"
-      >
+      <!-- Desktop Sidebar Filter (Hidden on Mobile) -->
+      <aside class="hidden lg:block lg:col-span-1 space-y-6 bg-surface-container-lowest p-6 rounded-lg border border-outline lg:sticky lg:top-24 h-fit shadow-subtle">
         <div class="flex items-center justify-between border-b border-outline-variant pb-3">
           <div class="flex items-center gap-2">
             <SlidersHorizontal class="w-4 h-4 text-primary" />
             <h2 class="font-bold text-xs uppercase tracking-wider text-on-surface">Filter Produk</h2>
           </div>
-          <button
-            v-if="isMobileFilterOpen"
-            type="button"
-            class="text-xs text-secondary font-bold lg:hidden cursor-pointer"
-            @click="isMobileFilterOpen = false"
-          >
-            Tutup
-          </button>
         </div>
 
         <!-- Filter 1: Kategori -->
@@ -105,6 +92,100 @@
           Reset Filter
         </AppButton>
       </aside>
+
+      <!-- Mobile Filter Slide-Over Drawer -->
+      <Teleport to="body">
+        <div
+          v-if="isMobileFilterOpen"
+          class="lg:hidden fixed inset-0 z-[9999] bg-black/70 backdrop-blur-sm flex justify-end animate-fade-in"
+          @click.self="isMobileFilterOpen = false"
+        >
+          <div class="w-4/5 max-w-xs bg-[#FBF9F4] h-full p-6 space-y-6 overflow-y-auto shadow-2xl border-l border-outline z-[10000]">
+            <div class="flex items-center justify-between border-b border-outline pb-3">
+              <div class="flex items-center gap-2">
+                <SlidersHorizontal class="w-4 h-4 text-primary" />
+                <h2 class="font-bold text-xs uppercase tracking-wider text-on-surface">Filter Katalog</h2>
+              </div>
+              <button
+                type="button"
+                class="w-7 h-7 rounded-full bg-surface-container text-on-surface font-bold flex items-center justify-center cursor-pointer"
+                @click="isMobileFilterOpen = false"
+              >
+                &times;
+              </button>
+            </div>
+
+            <!-- Filter 1: Kategori -->
+            <div>
+              <h3 class="font-semibold text-xs uppercase tracking-wider text-on-surface mb-3">Kategori</h3>
+              <div class="space-y-2">
+                <label
+                  v-for="cat in categories"
+                  :key="cat.slug"
+                  class="flex items-center gap-2 text-xs sm:text-sm text-on-surface-variant cursor-pointer hover:text-on-surface"
+                >
+                  <input
+                    v-model="selectedCategories"
+                    type="checkbox"
+                    :value="cat.slug"
+                    class="rounded text-primary focus:ring-primary cursor-pointer"
+                  />
+                  <span>{{ cat.label }}</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Filter 2: Warna Swatches -->
+            <div>
+              <h3 class="font-semibold text-xs uppercase tracking-wider text-on-surface mb-3">Pilihan Warna</h3>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  v-for="color in colorOptions"
+                  :key="color.name"
+                  type="button"
+                  :title="color.name"
+                  :class="[
+                    'w-7 h-7 rounded-full border-2 transition-all flex items-center justify-center cursor-pointer',
+                    selectedColor === color.name ? 'border-primary scale-110 shadow-subtle ring-2 ring-primary/40' : 'border-outline hover:scale-105'
+                  ]"
+                  :style="{ backgroundColor: color.hex }"
+                  @click="selectedColor = selectedColor === color.name ? '' : color.name"
+                >
+                  <span v-if="selectedColor === color.name" class="w-2 h-2 rounded-full bg-primary" />
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter 3: Ukuran Buttons -->
+            <div>
+              <h3 class="font-semibold text-xs uppercase tracking-wider text-on-surface mb-3">Ukuran</h3>
+              <div class="grid grid-cols-4 gap-2">
+                <button
+                  v-for="size in sizeOptions"
+                  :key="size"
+                  type="button"
+                  :class="[
+                    'py-1.5 text-xs font-semibold rounded-md border transition-colors cursor-pointer',
+                    selectedSize === size ? 'bg-primary text-on-primary border-primary font-bold shadow-subtle' : 'bg-surface-container-low text-on-surface-variant border-outline hover:bg-surface-container'
+                  ]"
+                  @click="selectedSize = selectedSize === size ? '' : size"
+                >
+                  {{ size }}
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-4 space-y-2 border-t border-outline">
+              <AppButton variant="primary" size="sm" block @click="isMobileFilterOpen = false">
+                Terapkan Filter
+              </AppButton>
+              <AppButton variant="outline" size="sm" block @click="resetFilters">
+                Reset Filter
+              </AppButton>
+            </div>
+          </div>
+        </div>
+      </Teleport>
 
       <!-- Right Column: Results & Grid -->
       <main class="lg:col-span-3 space-y-6">

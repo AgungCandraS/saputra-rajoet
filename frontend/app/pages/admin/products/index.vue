@@ -19,21 +19,19 @@
     <div class="bg-surface-container-lowest border border-outline rounded-lg p-4 flex flex-wrap items-center justify-between gap-4 shadow-subtle">
       <div class="flex flex-wrap items-center gap-3 flex-1">
         <div class="relative w-64">
-          <Search class="w-4 h-4 text-on-surface-variant/70 absolute left-3 top-3" />
           <input
             v-model="searchQuery"
             type="text"
             placeholder="Cari nama produk / SKU..."
-            class="input-field text-xs pl-9 bg-surface-container-low"
+            class="input-field text-xs bg-surface-container-low"
           />
         </div>
 
-        <select v-model="categoryFilter" class="input-field text-xs w-44 bg-surface-container-low cursor-pointer">
+        <select v-model="categoryFilter" class="input-field text-xs w-48 bg-surface-container-low cursor-pointer">
           <option value="">Semua Kategori</option>
-          <option value="baju">Baju & Sweater</option>
-          <option value="celana">Celana Rajut</option>
-          <option value="rok">Rok Rajut</option>
-          <option value="aksesoris">Cardigan & Aksesoris</option>
+          <option v-for="cat in availableCategories" :key="cat.slug" :value="cat.slug">
+            {{ cat.label }}
+          </option>
         </select>
       </div>
 
@@ -104,7 +102,10 @@
               </td>
               <td class="p-3.5">
                 <div class="flex items-center gap-3">
-                  <NuxtImg :src="prod.images[0]" class="w-10 h-12 object-cover rounded bg-surface-container-low flex-shrink-0" />
+                  <NuxtImg v-if="prod.images && prod.images.length > 0" :src="prod.images[0]" class="w-10 h-12 object-cover rounded bg-surface-container-low flex-shrink-0" />
+                  <div v-else class="w-10 h-12 rounded bg-surface-container flex items-center justify-center flex-shrink-0 text-primary font-bold text-xs">
+                    SR
+                  </div>
                   <div class="min-w-0">
                     <p class="font-bold text-on-surface text-sm truncate">{{ prod.title }}</p>
                     <span class="text-[10px] text-on-surface-variant font-mono">SKU: {{ prod.sku || 'SR-KNIT-001' }}</span>
@@ -162,34 +163,53 @@
         />
       </div>
     </div>
+    <AppConfirmModal ref="confirmModalRef" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useProductStore } from '~/stores/products'
 import { useToast } from '~/composables/useToast'
 import { formatRupiah } from '~/utils/pricing'
+import { fetchCategories } from '~/services/api'
+import type { Category } from '~/types'
+import AppButton from '~/components/ui/AppButton.vue'
 import AppSkeleton from '~/components/ui/AppSkeleton.vue'
+import AppConfirmModal from '~/components/ui/AppConfirmModal.vue'
 import StatusPill from '~/components/ui/StatusPill.vue'
 import AppPagination from '~/components/ui/AppPagination.vue'
-import { Plus, Search } from 'lucide-vue-next'
+import { Plus } from 'lucide-vue-next'
 
 definePageMeta({ layout: 'admin' })
 
 const route = useRoute()
 const productStore = useProductStore()
 const toast = useToast()
+const confirmModalRef = ref<InstanceType<typeof AppConfirmModal> | null>(null)
 
 const searchQuery = ref('')
 const categoryFilter = ref('')
 const selectedIds = ref<string[]>([])
 const currentPage = ref(1)
 const itemsPerPage = 10
+const availableCategories = ref<Category[]>([
+  { id: 'cat-1', label: 'Baju & Sweater', slug: 'baju' },
+  { id: 'cat-2', label: 'Celana Rajut', slug: 'celana' },
+  { id: 'cat-3', label: 'Rok Rajut', slug: 'rok' },
+  { id: 'cat-4', label: 'Cardigan & Aksesoris', slug: 'aksesoris' },
+])
 
-onMounted(() => {
+onMounted(async () => {
   productStore.fetchProducts()
+  try {
+    const cats = await fetchCategories()
+    if (cats && cats.length > 0) {
+      availableCategories.value = cats
+    }
+  } catch (e) {}
+
   if (route.query.filter === 'low-stock') {
     searchQuery.value = ''
   }
@@ -240,14 +260,26 @@ function toggleSelectAll(e: Event) {
 }
 
 async function confirmDelete(prod: any) {
-  if (confirm(`Yakin ingin menghapus produk "${prod.title}" dari katalog gudang?`)) {
+  const ok = await confirmModalRef.value?.show({
+    title: 'Hapus Produk Katalog',
+    message: `Apakah Anda yakin ingin menghapus produk "${prod.title}" dari katalog gudang? Tindakan ini tidak dapat dibatalkan.`,
+    confirmText: 'Ya, Hapus Produk',
+    variant: 'danger',
+  })
+  if (ok) {
     await productStore.deleteProduct(prod.id)
     toast.success(`Produk "${prod.title}" berhasil dihapus.`, 'Produk Dihapus')
   }
 }
 
 async function handleBulkDelete() {
-  if (confirm(`Yakin ingin menghapus ${selectedIds.value.length} produk terpilih?`)) {
+  const ok = await confirmModalRef.value?.show({
+    title: 'Hapus Massal Produk',
+    message: `Apakah Anda yakin ingin menghapus ${selectedIds.value.length} produk terpilih secara permanen?`,
+    confirmText: `Hapus ${selectedIds.value.length} Produk`,
+    variant: 'danger',
+  })
+  if (ok) {
     await productStore.bulkDelete(selectedIds.value)
     toast.success(`${selectedIds.value.length} produk berhasil dihapus massal.`, 'Hapus Massal')
     selectedIds.value = []

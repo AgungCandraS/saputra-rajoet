@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/gofiber/fiber/v2"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/saputra-rajut/backend/internal/response"
 )
@@ -50,6 +51,49 @@ func ParseToken(secret, raw string) (*Claims, error) {
 	return claims, nil
 }
 
+// AdminAuthFiber validates JWT Bearer tokens for Go Fiber routes.
+func AdminAuthFiber(secret string) fiber.Handler {
+	if secret == "" {
+		secret = "saputra-rajut-dev-secret-change-me"
+	}
+	secretBytes := []byte(secret)
+
+	return func(c *fiber.Ctx) error {
+		authHeader := c.Get("Authorization")
+		if authHeader == "" || !strings.HasPrefix(authHeader, "Bearer ") {
+			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+				"error": "Autentikasi admin diperlukan. Silakan login terlebih dahulu.",
+				"code":  "unauthorized",
+			})
+		}
+
+		rawToken := strings.TrimSpace(strings.TrimPrefix(authHeader, "Bearer "))
+		token, err := jwt.Parse(rawToken, func(t *jwt.Token) (interface{}, error) {
+			if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, fiber.ErrUnauthorized
+			}
+			return secretBytes, nil
+		})
+
+		if err != nil || !token.Valid {
+			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+				"error": "Sesi token admin tidak valid atau telah kedaluwarsa.",
+				"code":  "token_expired_or_invalid",
+			})
+		}
+
+		if claims, ok := token.Claims.(jwt.MapClaims); ok {
+			c.Locals("adminId", claims["sub"])
+			c.Locals("adminEmail", claims["email"])
+			c.Locals("adminName", claims["name"])
+			c.Locals("adminRole", claims["role"])
+		}
+
+		return c.Next()
+	}
+}
+
+// AdminAuth is legacy net/http handler support.
 func AdminAuth(secret string) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -75,7 +119,6 @@ func RequestLogger(next http.Handler) http.Handler {
 		start := time.Now()
 		ww := &statusWriter{ResponseWriter: w, status: 200}
 		next.ServeHTTP(ww, r)
-		// Lightweight stdout log — fine for local dev
 		println(time.Now().Format(time.RFC3339), r.Method, r.URL.Path, ww.status, time.Since(start).String())
 	})
 }

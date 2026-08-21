@@ -16,23 +16,23 @@
   --color-outline-variant: #e5dfd5;
   --color-background: #fbf9f5;
 
-  /* Primary Brand Tokens (Forest Pine) */
-  --color-primary: #1b3b2b;
-  --color-primary-container: #2c5543;
-  --color-primary-subtle: #ebf2ee;
+  /* Primary Brand Tokens (Luxury Obsidian / Jet Black) */
+  --color-primary: #121316;
+  --color-primary-container: #1e2024;
+  --color-primary-subtle: #f4f1ec;
   --color-on-primary: #ffffff;
-  --color-on-primary-container: #a3c9b6;
+  --color-on-primary-container: #d4af37;
 
-  /* Secondary Brand Tokens (Warm Terracotta / Henna) */
-  --color-secondary: #a85226;
-  --color-secondary-container: #be6030;
-  --color-secondary-subtle: #fdf2eb;
+  /* Secondary Brand Tokens (Artisanal Gold / Amber Ochre) */
+  --color-secondary: #c5a059;
+  --color-secondary-container: #b8860b;
+  --color-secondary-subtle: #fbf7ee;
   --color-on-secondary: #ffffff;
 
-  /* Tertiary Brand Tokens (Indigo Slate) */
-  --color-tertiary: #2d4b5a;
-  --color-tertiary-container: #3e6477;
-  --color-tertiary-subtle: #edf5f9;
+  /* Tertiary Brand Tokens (Warm Charcoal Slate) */
+  --color-tertiary: #2c2e35;
+  --color-tertiary-container: #3d4049;
+  --color-tertiary-subtle: #f0f0f4;
   --color-on-tertiary: #ffffff;
 
   /* Semantic Status Tokens */
@@ -141,8 +141,8 @@ button {
 
 .input-field:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px rgba(27, 59, 43, 0.15);
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.2);
 }
 
 .input-field::placeholder {

@@ -50,12 +50,11 @@
     <!-- Search / Filter Bar -->
     <div class="bg-surface-container-lowest border border-outline rounded-lg p-4 flex flex-wrap items-center justify-between gap-4 shadow-subtle">
       <div class="relative flex-1 max-w-md">
-        <Search class="w-4 h-4 text-on-surface-variant/70 absolute left-3 top-3" />
         <input
           v-model="searchQuery"
           type="text"
           placeholder="Cari nomor pesanan, nama pelanggan, kota..."
-          class="input-field text-xs pl-9 bg-surface-container-low"
+          class="input-field text-xs bg-surface-container-low"
         />
       </div>
 

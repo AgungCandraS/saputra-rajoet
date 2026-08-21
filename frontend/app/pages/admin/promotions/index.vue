@@ -4,10 +4,10 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline pb-4">
       <div>
         <h1 class="font-display font-bold text-2xl sm:text-3xl text-primary">Diskon &amp; Promo Voucher</h1>
-        <p class="text-xs sm:text-sm text-on-surface-variant mt-1">Kelola kode kupon diskon eceran dan promo khusus mitra reseller.</p>
+        <p class="text-xs sm:text-sm text-on-surface-variant mt-1">Kelola kode kupon diskon eceran, minimum belanja, dan promo khusus mitra reseller.</p>
       </div>
 
-      <AppButton variant="primary" size="sm" @click="showCreateModal = true">
+      <AppButton variant="primary" size="sm" @click="openCreateModal">
         <template #icon-left>
           <Plus class="w-3.5 h-3.5 mr-1" />
         </template>
@@ -18,12 +18,11 @@
     <!-- Search / Filter Bar -->
     <div class="bg-surface-container-lowest border border-outline rounded-lg p-4 flex items-center justify-between gap-4 shadow-subtle">
       <div class="relative w-64">
-        <Search class="w-4 h-4 text-on-surface-variant/70 absolute left-3 top-3" />
         <input
           v-model="searchQuery"
           type="text"
           placeholder="Cari kode voucher..."
-          class="input-field text-xs pl-9 bg-surface-container-low font-mono uppercase"
+          class="input-field text-xs bg-surface-container-low font-mono uppercase"
         />
       </div>
       <span class="text-xs text-on-surface-variant font-mono">Total {{ filteredVouchers.length }} Voucher</span>
@@ -41,6 +40,7 @@
             <tr class="bg-surface-container-low text-on-surface-variant font-bold uppercase border-b border-outline">
               <th class="p-3.5">Kode Voucher</th>
               <th class="p-3.5">Tipe &amp; Nilai</th>
+              <th class="p-3.5">Min. Belanja</th>
               <th class="p-3.5">Masa Berlaku</th>
               <th class="p-3.5">Penggunaan</th>
               <th class="p-3.5">Target</th>
@@ -57,26 +57,34 @@
               </td>
               <td class="p-3.5">
                 <span class="font-mono-price text-sm font-bold text-on-surface">
-                  {{ vch.type === 'persen' ? `${vch.value}%` : formatRupiah(vch.value) }}
+                  {{ vch.type === 'persen' || vch.type === 'percentage' || vch.type === 'percent' ? `${vch.value}%` : formatRupiah(vch.value) }}
                 </span>
                 <span class="text-[10px] text-on-surface-variant font-mono block capitalize">Tipe: {{ vch.type }}</span>
               </td>
-              <td class="p-3.5 font-mono text-on-surface-variant">{{ vch.validUntil }}</td>
+              <td class="p-3.5 font-mono text-on-surface">
+                {{ vch.minSpend && vch.minSpend > 0 ? formatRupiah(vch.minSpend) : 'Tanpa Min.' }}
+              </td>
+              <td class="p-3.5 font-mono text-on-surface-variant">
+                {{ formatVoucherDate(vch.validUntil) }}
+              </td>
               <td class="p-3.5 font-mono">
-                <span class="font-bold text-on-surface">{{ vch.usedCount }}</span> / {{ vch.usageLimit }} terpakai
+                <span class="font-bold text-on-surface">{{ vch.usedCount || 0 }}</span> / {{ vch.usageLimit || 0 }} terpakai
               </td>
               <td class="p-3.5">
                 <span class="px-2.5 py-0.5 bg-surface-container text-on-surface text-[10px] font-semibold rounded border border-outline-variant">
-                  {{ vch.target }}
+                  {{ vch.target || vch.targetScope || 'Semua' }}
                 </span>
               </td>
               <td class="p-3.5 text-center">
                 <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" v-model="vch.isActive" @change="toggleVoucherActive(vch)" class="sr-only peer" />
+                  <input type="checkbox" :checked="vch.isActive !== false" @change="toggleVoucherActive(vch)" class="sr-only peer" />
                   <div class="w-8 h-4 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-primary"></div>
                 </label>
               </td>
-              <td class="p-3.5 text-right">
+              <td class="p-3.5 text-right space-x-2">
+                <button type="button" class="text-xs text-primary font-bold hover:underline cursor-pointer" @click="openEditModal(vch)">
+                  Edit
+                </button>
                 <button type="button" class="text-xs text-error font-bold hover:underline cursor-pointer" @click="deleteVoucher(vch)">
                   Hapus
                 </button>
@@ -103,25 +111,27 @@
       </div>
     </div>
 
-    <!-- Modal: Buat Diskon Baru -->
+    <!-- Modal: Buat / Edit Diskon -->
     <div
-      v-if="showCreateModal"
+      v-if="showModal"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-      @click.self="showCreateModal = false"
+      @click.self="showModal = false"
     >
       <div class="bg-surface-container-lowest border border-outline rounded-lg max-w-md w-full p-6 space-y-5 shadow-ambient animate-fade-in">
         <div class="flex items-center justify-between border-b border-outline pb-3">
-          <h2 class="font-display font-bold text-lg text-primary">Buat Kode Voucher Baru</h2>
-          <button type="button" class="text-on-surface-variant hover:text-on-surface p-1 cursor-pointer" @click="showCreateModal = false">
+          <h2 class="font-display font-bold text-lg text-primary">
+            {{ isEditing ? 'Edit Voucher Diskon' : 'Buat Kode Voucher Baru' }}
+          </h2>
+          <button type="button" class="text-on-surface-variant hover:text-on-surface p-1 cursor-pointer" @click="showModal = false">
             <X class="w-4 h-4" />
           </button>
         </div>
 
-        <form @submit.prevent="handleCreateVoucher" class="space-y-4 text-xs font-body">
+        <form @submit.prevent="handleSaveVoucher" class="space-y-4 text-xs font-body">
           <div>
             <label class="input-label">Kode Voucher (Kapital) *</label>
             <input
-              v-model="newVoucher.code"
+              v-model="voucherForm.code"
               type="text"
               required
               placeholder="RAJUTMERDEKA20"
@@ -132,7 +142,7 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="input-label">Tipe Diskon *</label>
-              <select v-model="newVoucher.type" class="input-field bg-surface-container-low">
+              <select v-model="voucherForm.type" class="input-field bg-surface-container-low">
                 <option value="persen">Persentase (%)</option>
                 <option value="nominal">Nominal Tunai (Rp)</option>
               </select>
@@ -141,7 +151,7 @@
             <div>
               <label class="input-label">Nilai Diskon *</label>
               <input
-                v-model.number="newVoucher.value"
+                v-model.number="voucherForm.value"
                 type="number"
                 required
                 min="1"
@@ -155,7 +165,7 @@
             <div>
               <label class="input-label">Batas Kuota Pemakaian *</label>
               <input
-                v-model.number="newVoucher.usageLimit"
+                v-model.number="voucherForm.usageLimit"
                 type="number"
                 required
                 min="1"
@@ -165,35 +175,57 @@
             </div>
 
             <div>
+              <label class="input-label">Minimum Belanja (Rp)</label>
+              <input
+                v-model.number="voucherForm.minSpend"
+                type="number"
+                min="0"
+                step="5000"
+                placeholder="Contoh: 150000"
+                class="input-field font-mono bg-surface-container-low"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
               <label class="input-label">Target Pengguna</label>
-              <select v-model="newVoucher.target" class="input-field bg-surface-container-low">
+              <select v-model="voucherForm.target" class="input-field bg-surface-container-low">
                 <option value="Semua">Semua Pengguna</option>
                 <option value="Retail">Khusus Retail</option>
                 <option value="Reseller">Khusus Reseller</option>
               </select>
             </div>
+
+            <div>
+              <label class="input-label">Masa Berlaku Hingga</label>
+              <input
+                v-model="voucherForm.validUntil"
+                type="date"
+                class="input-field bg-surface-container-low"
+              />
+            </div>
           </div>
 
           <div>
-            <label class="input-label">Masa Berlaku Hingga</label>
-            <input
-              v-model="newVoucher.validUntil"
-              type="date"
-              class="input-field bg-surface-container-low"
-            />
+            <label class="flex items-center gap-2 cursor-pointer p-2.5 rounded bg-surface-container-low border border-outline">
+              <input v-model="voucherForm.isActive" type="checkbox" class="w-4 h-4 rounded text-primary" />
+              <span class="font-bold text-on-surface">Voucher Aktif &amp; Dapat Digunakan</span>
+            </label>
           </div>
 
           <div class="flex items-center justify-end gap-3 pt-3 border-t border-outline">
-            <AppButton type="button" variant="outline" size="sm" @click="showCreateModal = false">
+            <AppButton type="button" variant="outline" size="sm" @click="showModal = false">
               Batal
             </AppButton>
             <AppButton type="submit" variant="primary" size="sm" :loading="isSubmitting">
-              Terbitkan Voucher
+              {{ isEditing ? 'Simpan Perubahan' : 'Terbitkan Voucher' }}
             </AppButton>
           </div>
         </form>
       </div>
     </div>
+    <AppConfirmModal ref="confirmModalRef" />
   </div>
 </template>
 
@@ -204,6 +236,8 @@ import { useToast } from '~/composables/useToast'
 import { formatRupiah } from '~/utils/pricing'
 import AppSkeleton from '~/components/ui/AppSkeleton.vue'
 import AppPagination from '~/components/ui/AppPagination.vue'
+import AppConfirmModal from '~/components/ui/AppConfirmModal.vue'
+import AppButton from '~/components/ui/AppButton.vue'
 import type { VoucherData } from '~/types'
 import { Plus, Search, X } from 'lucide-vue-next'
 
@@ -213,20 +247,35 @@ const toast = useToast()
 const vouchers = ref<VoucherData[]>([])
 const isLoading = ref(true)
 const isSubmitting = ref(false)
-const showCreateModal = ref(false)
+const showModal = ref(false)
+const isEditing = ref(false)
+const editingVoucherId = ref('')
 const searchQuery = ref('')
 const currentPage = ref(1)
 const itemsPerPage = 10
+const confirmModalRef = ref<InstanceType<typeof AppConfirmModal> | null>(null)
 
-const newVoucher = ref({
+const voucherForm = ref({
   code: '',
   type: 'persen' as 'persen' | 'nominal',
   value: 15,
+  minSpend: 100000,
   validUntil: '2026-12-31',
   usageLimit: 100,
   target: 'Semua',
   isActive: true,
 })
+
+function formatVoucherDate(dateStr: any) {
+  if (!dateStr) return '-'
+  try {
+    const d = new Date(dateStr)
+    if (isNaN(d.getTime())) return String(dateStr).slice(0, 10)
+    return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+  } catch {
+    return String(dateStr).slice(0, 10)
+  }
+}
 
 async function loadVouchers() {
   isLoading.value = true
@@ -255,18 +304,68 @@ const paginatedVouchers = computed(() => {
   return filteredVouchers.value.slice(start, start + itemsPerPage)
 })
 
+function openCreateModal() {
+  isEditing.value = false
+  editingVoucherId.value = ''
+  voucherForm.value = {
+    code: '',
+    type: 'persen',
+    value: 15,
+    minSpend: 100000,
+    validUntil: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
+    usageLimit: 100,
+    target: 'Semua',
+    isActive: true,
+  }
+  showModal.value = true
+}
+
+function openEditModal(vch: VoucherData) {
+  isEditing.value = true
+  editingVoucherId.value = vch.id
+  let formattedDate = '2026-12-31'
+  if (vch.validUntil) {
+    try {
+      const d = new Date(vch.validUntil)
+      if (!isNaN(d.getTime())) {
+        formattedDate = d.toISOString().slice(0, 10)
+      }
+    } catch {}
+  }
+
+  voucherForm.value = {
+    code: vch.code,
+    type: (vch.type === 'nominal' || vch.type === 'fixed') ? 'nominal' : 'persen',
+    value: vch.value || 0,
+    minSpend: vch.minSpend || 0,
+    validUntil: formattedDate,
+    usageLimit: vch.usageLimit || 100,
+    target: vch.target || vch.targetScope || 'Semua',
+    isActive: vch.isActive !== false,
+  }
+  showModal.value = true
+}
+
 async function toggleVoucherActive(vch: VoucherData) {
+  const nextStatus = vch.isActive === false ? true : false
   try {
-    await updateDiscount(vch.id, { isActive: vch.isActive })
-    toast.success(`Status voucher ${vch.code} berhasil diperbarui.`, 'Status Voucher')
+    vch.isActive = nextStatus
+    await updateDiscount(vch.id, { isActive: nextStatus })
+    toast.success(`Voucher ${vch.code} sekarang ${nextStatus ? 'AKTIF' : 'NONAKTIF'}.`, 'Status Voucher')
   } catch (e) {
-    vch.isActive = !vch.isActive
+    vch.isActive = !nextStatus
     toast.error('Gagal memperbarui status voucher.', 'Error')
   }
 }
 
 async function deleteVoucher(vch: VoucherData) {
-  if (confirm(`Yakin ingin menghapus voucher "${vch.code}"?`)) {
+  const ok = await confirmModalRef.value?.show({
+    title: 'Hapus Voucher Diskon',
+    message: `Apakah Anda yakin ingin menghapus voucher "${vch.code}"? Pelanggan tidak akan bisa menggunakan kode ini lagi.`,
+    confirmText: 'Ya, Hapus Voucher',
+    variant: 'danger',
+  })
+  if (ok) {
     const success = await apiDeleteDiscount(vch.id)
     if (success) {
       vouchers.value = vouchers.value.filter(item => item.id !== vch.id)
@@ -277,27 +376,42 @@ async function deleteVoucher(vch: VoucherData) {
   }
 }
 
-async function handleCreateVoucher() {
+async function handleSaveVoucher() {
   isSubmitting.value = true
   try {
-    const created = await saveDiscount({
-      code: newVoucher.value.code.toUpperCase().trim(),
-      type: newVoucher.value.type,
-      value: newVoucher.value.value,
-      validUntil: newVoucher.value.validUntil,
-      usageLimit: newVoucher.value.usageLimit,
-      target: newVoucher.value.target,
-      isActive: true,
-      usedCount: 0,
-    })
-    if (created) {
-      vouchers.value.unshift(created)
-      toast.success(`Voucher ${created.code} berhasil diterbitkan ke database!`, 'Voucher Dibuat')
-      showCreateModal.value = false
-      newVoucher.value.code = ''
+    const payload = {
+      code: voucherForm.value.code.toUpperCase().trim(),
+      type: voucherForm.value.type,
+      value: voucherForm.value.value,
+      minSpend: voucherForm.value.minSpend,
+      validUntil: voucherForm.value.validUntil,
+      usageLimit: voucherForm.value.usageLimit,
+      target: voucherForm.value.target,
+      isActive: voucherForm.value.isActive,
+    }
+
+    if (isEditing.value && editingVoucherId.value) {
+      const updated = await updateDiscount(editingVoucherId.value, payload)
+      if (updated) {
+        const idx = vouchers.value.findIndex(v => v.id === editingVoucherId.value)
+        if (idx !== -1) {
+          vouchers.value[idx] = { ...vouchers.value[idx], ...updated }
+        }
+        toast.success(`Voucher ${payload.code} berhasil diperbarui!`, 'Voucher Disimpan')
+        showModal.value = false
+        await loadVouchers()
+      }
+    } else {
+      const created = await saveDiscount(payload)
+      if (created) {
+        vouchers.value.unshift(created)
+        toast.success(`Voucher ${created.code} berhasil diterbitkan ke database!`, 'Voucher Dibuat')
+        showModal.value = false
+        await loadVouchers()
+      }
     }
   } catch (e) {
-    toast.error('Gagal menerbitkan voucher baru.', 'Error')
+    toast.error('Gagal menyimpan voucher diskon.', 'Error')
   } finally {
     isSubmitting.value = false
   }

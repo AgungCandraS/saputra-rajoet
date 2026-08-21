@@ -7,10 +7,10 @@ export function useCart() {
 
   const selectedSize = ref<string>('')
 
-  function addToCart(product: Product, size?: string) {
+  function addToCart(product: Product, size?: string, qty = 1, color?: string) {
     const sizeToAdd = size ?? selectedSize.value
     if (!sizeToAdd) return false
-    store.addItem(product, sizeToAdd)
+    store.addItem(product, sizeToAdd, qty, color)
     return true
   }
 

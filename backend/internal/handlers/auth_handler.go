@@ -50,17 +50,26 @@ func (a *API) AdminLogin(c *fiber.Ctx) error {
 		secret = []byte("saputra-rajut-dev-secret-change-me")
 	}
 
-	ttl := 24 * time.Hour
-	if req.RememberMe {
-		ttl = 30 * 24 * time.Hour
+	ttl := time.Duration(cfg.TokenTTLHours) * time.Hour
+	if ttl <= 0 {
+		ttl = 8 * time.Hour
 	}
+	if req.RememberMe {
+		rememberTTL := time.Duration(cfg.RememberTTLDays) * 24 * time.Hour
+		if rememberTTL <= 0 {
+			rememberTTL = 7 * 24 * time.Hour
+		}
+		ttl = rememberTTL
+	}
+
+	expUnix := time.Now().Add(ttl).Unix()
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"sub":   admin.ID,
 		"email": admin.Email,
 		"name":  admin.Name,
 		"role":  admin.Role,
-		"exp":   time.Now().Add(ttl).Unix(),
+		"exp":   expUnix,
 	})
 
 	tokenString, err := token.SignedString(secret)
@@ -69,10 +78,11 @@ func (a *API) AdminLogin(c *fiber.Ctx) error {
 	}
 
 	return c.JSON(fiber.Map{
-		"token": tokenString,
-		"email": admin.Email,
-		"name":  admin.Name,
-		"role":  admin.Role,
+		"token":     tokenString,
+		"email":     admin.Email,
+		"name":      admin.Name,
+		"role":      admin.Role,
+		"expiresAt": expUnix * 1000,
 	})
 }
 

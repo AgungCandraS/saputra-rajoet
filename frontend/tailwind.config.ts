@@ -47,37 +47,37 @@ export default {
         'outline-variant': '#e5dfd5',
         background: '#fbf9f5',
 
-        // Primary Brand: Deep Forest Pine
+        // Primary Brand: Deep Luxury Obsidian / Jet Black
         primary: {
-          DEFAULT: '#1b3b2b',
-          container: '#2c5543',
-          subtle: '#ebf2ee',
+          DEFAULT: '#121316',
+          container: '#1e2024',
+          subtle: '#f4f1ec',
         },
         'on-primary': '#ffffff',
-        'primary-container': '#2c5543',
-        'on-primary-container': '#a3c9b6',
-        'primary-subtle': '#ebf2ee',
+        'primary-container': '#1e2024',
+        'on-primary-container': '#d4af37',
+        'primary-subtle': '#f4f1ec',
 
-        // Secondary Brand: Warm Terracotta / Burnt Henna
+        // Secondary Brand: Artisanal Gold / Amber Ochre (Logo Brush Accent)
         secondary: {
-          DEFAULT: '#a85226',
-          container: '#be6030',
-          subtle: '#fdf2eb',
+          DEFAULT: '#c5a059',
+          container: '#b8860b',
+          subtle: '#fbf7ee',
         },
         'on-secondary': '#ffffff',
-        'secondary-container': '#be6030',
-        'secondary-subtle': '#fdf2eb',
-        'on-secondary-container': '#723314',
+        'secondary-container': '#b8860b',
+        'secondary-subtle': '#fbf7ee',
+        'on-secondary-container': '#6e4e08',
 
-        // Tertiary: Deep Indigo Slate
+        // Tertiary: Warm Charcoal Slate
         tertiary: {
-          DEFAULT: '#2d4b5a',
-          container: '#3e6477',
-          subtle: '#edf5f9',
+          DEFAULT: '#2c2e35',
+          container: '#3d4049',
+          subtle: '#f0f0f4',
         },
         'on-tertiary': '#ffffff',
-        'tertiary-container': '#3e6477',
-        'tertiary-subtle': '#edf5f9',
+        'tertiary-container': '#3d4049',
+        'tertiary-subtle': '#f0f0f4',
 
         // Semantic Colors
         success: {
@@ -109,9 +109,9 @@ export default {
         'info-subtle': '#edf5f9',
 
         // Brand Heritage Aliases
-        'burnt-henna': '#a85226',
-        'deep-indigo': '#1b3b2b',
-        'sage-thread': '#2d6a4f',
+        'burnt-henna': '#c5a059',
+        'deep-indigo': '#121316',
+        'sage-thread': '#c5a059',
       },
 
       spacing: {

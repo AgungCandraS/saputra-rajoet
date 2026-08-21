@@ -12,12 +12,11 @@
     <div class="bg-surface-container-lowest border border-outline rounded-lg p-4 flex flex-wrap items-center justify-between gap-4 shadow-subtle">
       <div class="flex items-center gap-3 flex-1">
         <div class="relative flex-1 max-w-sm">
-          <Search class="w-4 h-4 text-on-surface-variant/70 absolute left-3 top-3" />
           <input
             v-model="searchQuery"
             type="text"
             placeholder="Cari nama, HP, email, kota..."
-            class="input-field text-xs pl-9 bg-surface-container-low"
+            class="input-field text-xs bg-surface-container-low"
           />
         </div>
 

@@ -1,9 +1,9 @@
 <template>
-  <div class="space-y-8">
+  <div class="space-y-8 font-body">
     <!-- Greeting Top Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h1 class="font-display font-bold text-2xl sm:text-3xl text-primary">Selamat Datang, Admin.</h1>
+        <h1 class="font-display font-bold text-2xl sm:text-3xl text-primary">Selamat Datang di Panel Utama</h1>
         <p class="text-xs sm:text-sm text-on-surface-variant mt-1">
           Ikhtisar performa penjualan, status pesanan, dan inventori stok gudang Saputra Rajut.
         </p>
@@ -88,7 +88,7 @@
 
       <!-- Card 4: Stok Menipis -->
       <NuxtLink
-        to="/admin/products?filter=low-stock"
+        to="/admin/products"
         class="bg-error-subtle/30 border border-error/30 rounded-lg p-5 shadow-subtle hover:shadow-ambient hover:border-error transition-all group card-hover-lift"
       >
         <div class="flex items-center justify-between">
@@ -101,6 +101,28 @@
         </div>
         <p class="text-[11px] text-error/80 mt-1">&le; 5 pcs tersisa di gudang</p>
       </NuxtLink>
+    </div>
+
+    <!-- Revenue Trend Chart -->
+    <div class="bg-surface-container-lowest border border-outline rounded-lg p-6 shadow-subtle space-y-4">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <div>
+          <h2 class="font-display font-bold text-lg sm:text-xl text-primary">Grafik Tren Omzet Toko</h2>
+          <p class="text-xs text-on-surface-variant">Visualisasi penjualan harian dari transaksi riil</p>
+        </div>
+        <NuxtLink to="/admin/analytics" class="text-xs font-bold text-secondary hover:underline">
+          Laporan Lengkap &rarr;
+        </NuxtLink>
+      </div>
+
+      <ApexRevenueChart
+        type="area"
+        :height="260"
+        :categories="chartCategories"
+        :series-data="chartValues"
+        series-name="Omzet"
+        :currency="true"
+      />
     </div>
 
     <!-- Main Content Split (Left: Pesanan Terbaru Table, Right: Produk Terlaris Side List) -->
@@ -170,7 +192,7 @@
           <h2 class="font-display font-bold text-lg sm:text-xl text-primary">
             Peringkat Produk Terlaris
           </h2>
-          <NuxtLink to="/admin/analytics" class="text-xs font-bold text-primary hover:underline">
+          <NuxtLink to="/admin/analytics" class="text-xs font-bold text-secondary hover:underline">
             Analisis &rarr;
           </NuxtLink>
         </div>
@@ -186,7 +208,7 @@
             class="flex items-center gap-3 p-2.5 hover:bg-surface-container-low rounded-md transition-colors cursor-pointer border border-transparent hover:border-outline-variant"
             @click="navigateTo('/admin/products')"
           >
-            <span class="font-mono text-xs font-bold w-5 text-center text-on-surface-variant">#{{ idx + 1 }}</span>
+            <span class="font-mono text-xs font-bold w-5 text-center text-secondary">#{{ idx + 1 }}</span>
             <NuxtImg
               v-if="topProd.image"
               :src="topProd.image"
@@ -212,11 +234,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAdminStats } from '~/composables/useAdminStats'
 import { formatRupiah } from '~/utils/pricing'
 import AppSkeleton from '~/components/ui/AppSkeleton.vue'
+import ApexRevenueChart from '~/components/ui/ApexRevenueChart.vue'
 import StatusPill from '~/components/ui/StatusPill.vue'
 import { TrendingUp, ShoppingBag, Truck, AlertTriangle, ArrowRight, RefreshCw } from 'lucide-vue-next'
 
@@ -229,6 +252,20 @@ const { rawStats, recentOrders, topProducts, isLoading, loadStats } = useAdminSt
 const hasLoadedOnce = ref(false)
 let refreshTimer: ReturnType<typeof setInterval> | null = null
 
+const chartCategories = computed(() => {
+  if (rawStats.value.chartData && rawStats.value.chartData.length > 0) {
+    return rawStats.value.chartData.map((p: { label: string; sales: number }) => p.label || '')
+  }
+  return ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
+})
+
+const chartValues = computed(() => {
+  if (rawStats.value.chartData && rawStats.value.chartData.length > 0) {
+    return rawStats.value.chartData.map((p: { label: string; sales: number }) => p.sales || 0)
+  }
+  return [0, 0, 0, 0, 0, 0, 0]
+})
+
 async function refreshData() {
   await loadStats()
   hasLoadedOnce.value = true
@@ -237,10 +274,10 @@ async function refreshData() {
 onMounted(async () => {
   await refreshData()
 
-  // Auto-sync dashboard every 10 seconds
+  // Auto-sync dashboard every 15 seconds
   refreshTimer = setInterval(() => {
     refreshData()
-  }, 10000)
+  }, 15000)
 })
 
 onUnmounted(() => {

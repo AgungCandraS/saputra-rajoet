@@ -16,10 +16,25 @@ type ProductVariant struct {
 	ProductID     string         `json:"productId" gorm:"index;type:varchar(50);not null"`
 	Warna         string         `json:"warna" gorm:"column:warna;type:varchar(50);not null"`
 	ColorHex      string         `json:"colorHex" gorm:"column:color_hex;type:varchar(20)"`
+	Image         string         `json:"image,omitempty" gorm:"column:image;type:text"`
 	Ukuran        string         `json:"ukuran" gorm:"column:ukuran;type:varchar(20);not null"`
 	Stock         int            `json:"stock" gorm:"not null;default:0"`
 	SKU           string         `json:"sku" gorm:"type:varchar(100)"`
 	PriceOverride *int           `json:"priceOverride,omitempty" gorm:"column:price_override"`
+}
+
+type SizeChartRow struct {
+	Size           string `json:"size"`
+	PanjangBaju    string `json:"panjangBaju"`
+	LebarDada      string `json:"lebarDada"`
+	PanjangLengan  string `json:"panjangLengan"`
+	LingkarPinggul string `json:"lingkarPinggul,omitempty"`
+}
+
+type ColorVariantItem struct {
+	Name     string `json:"name"`
+	Hex      string `json:"hex,omitempty"`
+	ImageURL string `json:"imageUrl,omitempty"`
 }
 
 type ProductImage struct {
@@ -33,34 +48,38 @@ type ProductImage struct {
 }
 
 type Product struct {
-	ID              string           `json:"id" gorm:"primaryKey;type:varchar(50)"`
-	CreatedAt       time.Time        `json:"createdAt"`
-	UpdatedAt       time.Time        `json:"updatedAt"`
-	DeletedAt       gorm.DeletedAt   `json:"-" gorm:"index"`
-	SKU             string           `json:"sku" gorm:"type:varchar(100)"`
-	Title           string           `json:"title" gorm:"index;not null"`
-	Slug            string           `json:"slug" gorm:"uniqueIndex;not null"`
-	BasePrice       int              `json:"basePrice" gorm:"column:base_price;not null"`
-	DiscountPrice   *int             `json:"discountPrice" gorm:"column:discount_price"`
-	Price           int              `json:"price" gorm:"-"`                   // Calculated dynamic effective price
-	OriginalPrice   *int             `json:"originalPrice,omitempty" gorm:"-"` // Calculated original price if discounted
-	Images          []string         `json:"images" gorm:"type:jsonb;serializer:json"`
-	Category        string           `json:"category" gorm:"index;type:varchar(50);not null"`
-	CategoryLabel   string           `json:"categoryLabel" gorm:"column:category_label"`
-	Color           string           `json:"color" gorm:"type:varchar(50)"`
-	ColorHex        string           `json:"colorHex" gorm:"column:color_hex;type:varchar(20)"`
-	Sizes           []string         `json:"sizes" gorm:"type:jsonb;serializer:json"`
-	Gauge           string           `json:"gauge" gorm:"type:varchar(50)"`
-	MaterialTags    []string         `json:"materialTags" gorm:"type:jsonb;serializer:json"`
-	Description     string           `json:"description" gorm:"type:text"`
-	CareDetails     string           `json:"careDetails" gorm:"column:care_details;type:text"`
-	ShippingReturns string           `json:"shippingReturns" gorm:"column:shipping_returns;type:text"`
-	IsNew           bool             `json:"isNew" gorm:"column:is_new;default:false"`
-	IsBestSeller    bool             `json:"isBestSeller" gorm:"column:is_bestseller;default:false"`
-	Stock           int              `json:"stock" gorm:"not null;default:0"`
-	Status          string           `json:"status" gorm:"type:varchar(20);default:'aktif'"` // 'aktif' or 'draf'
-	Variants        []ProductVariant `json:"variants,omitempty" gorm:"foreignKey:ProductID"`
-	ProductImages   []ProductImage   `json:"productImages,omitempty" gorm:"foreignKey:ProductID"`
+	ID              string             `json:"id" gorm:"primaryKey;type:varchar(50)"`
+	CreatedAt       time.Time          `json:"createdAt"`
+	UpdatedAt       time.Time          `json:"updatedAt"`
+	DeletedAt       gorm.DeletedAt     `json:"-" gorm:"index"`
+	SKU             string             `json:"sku" gorm:"type:varchar(100)"`
+	Title           string             `json:"title" gorm:"index;not null"`
+	Slug            string             `json:"slug" gorm:"uniqueIndex;not null"`
+	BasePrice       int                `json:"basePrice" gorm:"column:base_price;not null"`
+	DiscountPrice   *int               `json:"discountPrice" gorm:"column:discount_price"`
+	Price           int                `json:"price" gorm:"-"`                   // Calculated dynamic effective price
+	OriginalPrice   *int               `json:"originalPrice,omitempty" gorm:"-"` // Calculated original price if discounted
+	Images          []string           `json:"images" gorm:"type:jsonb;serializer:json"`
+	Category        string             `json:"category" gorm:"index;type:varchar(50);not null"`
+	CategoryLabel   string             `json:"categoryLabel" gorm:"column:category_label"`
+	Color           string             `json:"color" gorm:"type:varchar(50)"`
+	ColorHex        string             `json:"colorHex" gorm:"column:color_hex;type:varchar(20)"`
+	ColorVariants   []ColorVariantItem `json:"colorVariants,omitempty" gorm:"type:jsonb;serializer:json"`
+	Sizes           []string           `json:"sizes" gorm:"type:jsonb;serializer:json"`
+	SizeChart       []SizeChartRow     `json:"sizeChart,omitempty" gorm:"type:jsonb;serializer:json"`
+	Gauge           string             `json:"gauge" gorm:"type:varchar(50)"`
+	MaterialTags    []string           `json:"materialTags" gorm:"type:jsonb;serializer:json"`
+	Description     string             `json:"description" gorm:"type:text"`
+	CareDetails     string             `json:"careDetails" gorm:"column:care_details;type:text"`
+	ShippingReturns string             `json:"shippingReturns" gorm:"column:shipping_returns;type:text"`
+	ShopeeURL       string             `json:"shopeeUrl,omitempty" gorm:"column:shopee_url;type:varchar(255)"`
+	TiktokURL       string             `json:"tiktokUrl,omitempty" gorm:"column:tiktok_url;type:varchar(255)"`
+	IsNew           bool               `json:"isNew" gorm:"column:is_new;default:false"`
+	IsBestSeller    bool               `json:"isBestSeller" gorm:"column:is_bestseller;default:false"`
+	Stock           int                `json:"stock" gorm:"not null;default:0"`
+	Status          string             `json:"status" gorm:"type:varchar(20);default:'aktif'"` // 'aktif' or 'draf'
+	Variants        []ProductVariant   `json:"variants,omitempty" gorm:"foreignKey:ProductID"`
+	ProductImages   []ProductImage     `json:"productImages,omitempty" gorm:"foreignKey:ProductID"`
 }
 
 type Category struct {
@@ -275,6 +294,7 @@ type Discount struct {
 	ValidUntil  time.Time      `json:"validUntil" gorm:"column:valid_until;not null"`
 	UsageLimit  int            `json:"usageLimit" gorm:"column:usage_limit;default:0"`
 	UsedCount   int            `json:"usedCount" gorm:"column:used_count;default:0"`
+	MinSpend    int            `json:"minSpend" gorm:"column:min_spend;default:0"`
 	TargetScope string         `json:"targetScope" gorm:"column:target_scope;type:varchar(50);default:'all'"` // all / category / reseller
 	Active      bool           `json:"active" gorm:"default:true"`
 }
@@ -308,16 +328,19 @@ type PaymentChannelSetting struct {
 }
 
 type StoreSettings struct {
-	StoreName       string                  `json:"storeName"`
-	Tagline         string                  `json:"tagline"`
-	Address         string                  `json:"address"`
-	WhatsappNumber  string                  `json:"whatsappNumber"`
-	WhatsappDisplay string                  `json:"whatsappDisplay"`
-	LogoURL         string                  `json:"logoUrl"`
-	AccentColor     string                  `json:"accentColor"`
-	BannerImages    []string                `json:"bannerImages"`
-	Couriers        []CourierOption         `json:"couriers"`
-	PaymentChannels []PaymentChannelSetting `json:"paymentChannels,omitempty"`
+	StoreName        string                  `json:"storeName"`
+	Tagline          string                  `json:"tagline"`
+	Address          string                  `json:"address"`
+	WhatsappNumber   string                  `json:"whatsappNumber"`
+	WhatsappDisplay  string                  `json:"whatsappDisplay"`
+	WhatsappGreeting string                  `json:"whatsappGreeting,omitempty"`
+	LogoURL          string                  `json:"logoUrl"`
+	AccentColor      string                  `json:"accentColor"`
+	ShopeeStoreURL   string                  `json:"shopeeStoreUrl,omitempty"`
+	TiktokStoreURL   string                  `json:"tiktokStoreUrl,omitempty"`
+	BannerImages     []string                `json:"bannerImages"`
+	Couriers         []CourierOption         `json:"couriers"`
+	PaymentChannels  []PaymentChannelSetting `json:"paymentChannels,omitempty"`
 }
 
 type CourierOption struct {

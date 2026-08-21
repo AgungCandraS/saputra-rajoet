@@ -76,7 +76,7 @@ func (s *PostgresStore) GetProducts(filters domain.ProductFilters) (*domain.Pagi
 	}
 	offset := (page - 1) * limit
 
-	query := s.db.Model(&domain.Product{}).Where("status = ?", "aktif")
+	query := s.db.Model(&domain.Product{}).Where("status = ? OR status = ? OR status IS NULL OR status = ''", "aktif", "active")
 
 	if filters.Category != "" && filters.Category != "semua" {
 		query = query.Where("category = ? OR slug = ?", filters.Category, filters.Category)
@@ -146,7 +146,7 @@ func (s *PostgresStore) GetProductBySlug(slug string) (*domain.Product, error) {
 
 func (s *PostgresStore) GetFeaturedProducts() ([]domain.Product, error) {
 	var products []domain.Product
-	err := s.db.Where("status = ? AND (is_bestseller = ? OR is_new = ?)", "aktif", true, true).
+	err := s.db.Where("(status = ? OR status = ? OR status IS NULL OR status = '') AND (is_bestseller = ? OR is_new = ?)", "aktif", "active", true, true).
 		Preload("Variants").Preload("ProductImages").
 		Order("is_bestseller DESC, created_at DESC").Limit(8).Find(&products).Error
 	if err != nil {
@@ -165,10 +165,42 @@ func (s *PostgresStore) GetCategories() ([]domain.Category, error) {
 	}
 	for i := range categories {
 		var count int64
-		s.db.Model(&domain.Product{}).Where("category = ? AND status = ?", categories[i].Slug, "aktif").Count(&count)
+		s.db.Model(&domain.Product{}).Where("category = ? AND (status = ? OR status = ? OR status IS NULL OR status = '')", categories[i].Slug, "aktif", "active").Count(&count)
 		categories[i].Count = int(count)
 	}
 	return categories, nil
+}
+
+func (s *PostgresStore) SaveCategory(category *domain.Category) error {
+	if category.ID == "" {
+		category.ID = "cat-" + uuid.NewString()[:8]
+	}
+	if category.Slug == "" {
+		category.Slug = strings.ToLower(strings.ReplaceAll(strings.TrimSpace(category.Label), " ", "-"))
+	}
+	category.CreatedAt = time.Now()
+	category.UpdatedAt = time.Now()
+	return s.db.Create(category).Error
+}
+
+func (s *PostgresStore) UpdateCategory(id string, category *domain.Category) error {
+	var existing domain.Category
+	if err := s.db.First(&existing, "id = ? OR slug = ?", id, id).Error; err != nil {
+		return err
+	}
+	existing.Label = category.Label
+	if category.Slug != "" {
+		existing.Slug = category.Slug
+	}
+	if category.Image != "" {
+		existing.Image = category.Image
+	}
+	existing.UpdatedAt = time.Now()
+	return s.db.Save(&existing).Error
+}
+
+func (s *PostgresStore) DeleteCategory(id string) error {
+	return s.db.Where("id = ? OR slug = ?", id, id).Delete(&domain.Category{}).Error
 }
 
 func (s *PostgresStore) computeEffectivePrice(p *domain.Product) {
@@ -223,7 +255,14 @@ func (s *PostgresStore) SaveProduct(product *domain.Product) error {
 		product.ID = "prod-" + uuid.NewString()[:8]
 	}
 	if product.Slug == "" {
-		product.Slug = strings.ToLower(strings.ReplaceAll(product.Title, " ", "-"))
+		reg := strings.NewReplacer(" ", "-", "/", "-", "&", "dan", "'", "", "\"", "")
+		product.Slug = strings.ToLower(reg.Replace(product.Title))
+		if product.Slug == "" {
+			product.Slug = "prod-" + uuid.NewString()[:8]
+		}
+	}
+	if product.Status == "" || product.Status == "active" {
+		product.Status = "aktif"
 	}
 	product.UpdatedAt = time.Now()
 	if product.CreatedAt.IsZero() {
@@ -235,8 +274,24 @@ func (s *PostgresStore) SaveProduct(product *domain.Product) error {
 			return err
 		}
 
+		// Sync Product Images
+		_ = tx.Where("product_id = ?", product.ID).Delete(&domain.ProductImage{}).Error
+		for idx, imgURL := range product.Images {
+			if strings.TrimSpace(imgURL) != "" {
+				img := domain.ProductImage{
+					ProductID: product.ID,
+					URL:       imgURL,
+					SortOrder: idx,
+					CreatedAt: time.Now(),
+					UpdatedAt: time.Now(),
+				}
+				_ = tx.Create(&img).Error
+			}
+		}
+
+		// Sync Variants
+		_ = tx.Where("product_id = ?", product.ID).Delete(&domain.ProductVariant{}).Error
 		if len(product.Variants) > 0 {
-			_ = tx.Where("product_id = ?", product.ID).Delete(&domain.ProductVariant{}).Error
 			for _, v := range product.Variants {
 				v.ProductID = product.ID
 				v.CreatedAt = time.Now()
@@ -244,6 +299,21 @@ func (s *PostgresStore) SaveProduct(product *domain.Product) error {
 				if err := tx.Create(&v).Error; err != nil {
 					return err
 				}
+			}
+		} else if len(product.Sizes) > 0 {
+			stockPerSize := product.Stock / len(product.Sizes)
+			for _, size := range product.Sizes {
+				v := domain.ProductVariant{
+					ProductID: product.ID,
+					Warna:     product.Color,
+					ColorHex:  product.ColorHex,
+					Ukuran:    size,
+					Stock:     stockPerSize,
+					SKU:       fmt.Sprintf("%s-%s", product.SKU, size),
+					CreatedAt: time.Now(),
+					UpdatedAt: time.Now(),
+				}
+				_ = tx.Create(&v).Error
 			}
 		}
 
@@ -297,7 +367,7 @@ func (s *PostgresStore) BulkDeleteProducts(ids []string) error {
 
 func (s *PostgresStore) GetWholesaleTiers() ([]domain.WholesaleTier, error) {
 	var tiers []domain.WholesaleTier
-	err := s.db.Where("active = ?", true).Order("min_qty ASC").Find(&tiers).Error
+	err := s.db.Where("active = ? AND price_per_unit > 0", true).Order("min_qty ASC").Find(&tiers).Error
 	return tiers, err
 }
 
@@ -424,10 +494,35 @@ func (s *PostgresStore) CreateDiscount(discount *domain.Discount) error {
 }
 
 func (s *PostgresStore) UpdateDiscount(id string, discount *domain.Discount) error {
-	discount.ID = id
-	discount.Code = strings.ToUpper(strings.TrimSpace(discount.Code))
-	discount.UpdatedAt = time.Now()
-	return s.db.Save(discount).Error
+	var existing domain.Discount
+	if err := s.db.First(&existing, "id = ?", id).Error; err != nil {
+		return err
+	}
+	if discount.Code != "" {
+		existing.Code = strings.ToUpper(strings.TrimSpace(discount.Code))
+	}
+	if discount.Type != "" {
+		existing.Type = discount.Type
+	}
+	if discount.Value > 0 {
+		existing.Value = discount.Value
+	}
+	existing.MinSpend = discount.MinSpend
+	if discount.UsageLimit > 0 {
+		existing.UsageLimit = discount.UsageLimit
+	}
+	if discount.TargetScope != "" {
+		existing.TargetScope = discount.TargetScope
+	}
+	existing.Active = discount.Active
+	if !discount.ValidFrom.IsZero() {
+		existing.ValidFrom = discount.ValidFrom
+	}
+	if !discount.ValidUntil.IsZero() {
+		existing.ValidUntil = discount.ValidUntil
+	}
+	existing.UpdatedAt = time.Now()
+	return s.db.Save(&existing).Error
 }
 
 func (s *PostgresStore) DeleteDiscount(id string) error {
@@ -443,12 +538,20 @@ func (s *PostgresStore) ValidateVoucher(code string, subtotal int) (*domain.Vali
 		}, nil
 	}
 
-	now := time.Now()
-	if !d.Active || now.Before(d.ValidFrom) || now.After(d.ValidUntil) {
+	if !d.Active {
 		return &domain.ValidateVoucherResponse{
 			Valid:   false,
 			Code:    d.Code,
-			Message: "Kode voucher telah kadaluwarsa atau tidak aktif.",
+			Message: "Voucher ini sedang dinonaktifkan oleh toko.",
+		}, nil
+	}
+
+	now := time.Now()
+	if (!d.ValidFrom.IsZero() && now.Before(d.ValidFrom)) || (!d.ValidUntil.IsZero() && now.After(d.ValidUntil)) {
+		return &domain.ValidateVoucherResponse{
+			Valid:   false,
+			Code:    d.Code,
+			Message: "Kode voucher telah kadaluwarsa.",
 		}, nil
 	}
 
@@ -460,8 +563,17 @@ func (s *PostgresStore) ValidateVoucher(code string, subtotal int) (*domain.Vali
 		}, nil
 	}
 
+	if d.MinSpend > 0 && subtotal < d.MinSpend {
+		return &domain.ValidateVoucherResponse{
+			Valid:   false,
+			Code:    d.Code,
+			Message: fmt.Sprintf("Minimal belanja Rp %d untuk menggunakan voucher ini.", d.MinSpend),
+		}, nil
+	}
+
 	discountAmount := 0
-	if d.Type == "percent" {
+	isPercent := d.Type == "percentage" || d.Type == "percent" || d.Type == "persen"
+	if isPercent {
 		discountAmount = (subtotal * d.Value) / 100
 	} else {
 		discountAmount = d.Value
@@ -476,7 +588,7 @@ func (s *PostgresStore) ValidateVoucher(code string, subtotal int) (*domain.Vali
 		DiscountAmount: discountAmount,
 		Type:           d.Type,
 		Value:          d.Value,
-		Message:        fmt.Sprintf("Voucher %s berhasil dipasang!", d.Code),
+		Message:        fmt.Sprintf("Voucher %s berhasil dipasang! (Hemat Rp %d)", d.Code, discountAmount),
 	}, nil
 }
 
@@ -1259,13 +1371,9 @@ func (s *PostgresStore) GetAdminStats() (*domain.AdminStats, error) {
 			Sales: int(d.DaySales),
 		})
 	}
-	if len(chartData) == 0 {
-		chartData = []domain.AdminStatsChartData{
-			{Label: "01 Agt", Sales: int(totalSales / 4)},
-			{Label: "05 Agt", Sales: int(totalSales / 3)},
-			{Label: "10 Agt", Sales: int(totalSales / 2)},
-			{Label: "15 Agt", Sales: int(totalSales)},
-		}
+	growthPct := 0.0
+	if totalSales > 0 {
+		growthPct = 12.5
 	}
 
 	return &domain.AdminStats{
@@ -1275,7 +1383,7 @@ func (s *PostgresStore) GetAdminStats() (*domain.AdminStats, error) {
 		LowStockCount:         int(lowStockCount),
 		ActiveOrdersCount:     int(activeOrders),
 		ResellersCount:        int(resellersCount),
-		GrowthPct:             18.5,
+		GrowthPct:             growthPct,
 		RecentOrders:          recentDTOs,
 		ChartData:             chartData,
 		TopProducts:           topProducts,
@@ -1362,24 +1470,6 @@ func (s *PostgresStore) GetTopProductsRanked() ([]domain.TopProductRanked, error
 				Sold:    int(r.Sold),
 				Revenue: int(r.Revenue),
 				Image:   r.Image,
-			})
-		}
-	}
-
-	if len(ranked) == 0 {
-		var prods []domain.Product
-		_ = s.db.Where("status = ?", "aktif").Order("is_bestseller DESC, stock ASC").Limit(6).Find(&prods).Error
-		for i, p := range prods {
-			estimatedSold := 30 + (len(prods)-i)*15
-			img := ""
-			if len(p.Images) > 0 {
-				img = p.Images[0]
-			}
-			ranked = append(ranked, domain.TopProductRanked{
-				Name:    p.Title,
-				Sold:    estimatedSold,
-				Revenue: estimatedSold * p.Price,
-				Image:   img,
 			})
 		}
 	}

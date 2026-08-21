@@ -295,8 +295,11 @@ onMounted(async () => {
     fetchProducts({ limit: 50 }),
   ])
   if (tierRes && tierRes.length > 0) {
-    wholesaleTiers.value = tierRes
-    selectedTier.value = tierRes[1] || tierRes[0]!
+    const validTiers = tierRes.filter(t => (t.pricePerPcs || t.pricePerUnit || 0) > 0)
+    if (validTiers.length > 0) {
+      wholesaleTiers.value = validTiers
+      selectedTier.value = validTiers[1] || validTiers[0]!
+    }
   }
   if (prodRes && prodRes.data.length > 0) {
     availableProducts.value = prodRes.data

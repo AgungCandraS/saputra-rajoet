@@ -81,12 +81,11 @@
 
         <div class="flex items-center gap-3">
           <div class="relative w-64">
-            <Search class="w-4 h-4 text-on-surface-variant/70 absolute left-3 top-3" />
             <input
               v-model="searchQuery"
               type="text"
               placeholder="Cari nama produk..."
-              class="input-field text-xs pl-9 bg-surface-container-low"
+              class="input-field text-xs bg-surface-container-low"
             />
           </div>
           <button type="button" class="text-xs text-primary font-bold hover:underline cursor-pointer" @click="selectAll">

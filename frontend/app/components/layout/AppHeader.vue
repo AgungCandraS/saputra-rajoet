@@ -48,10 +48,11 @@
         <button
           type="button"
           class="p-2 text-on-surface hover:text-primary hover:bg-surface-container rounded-md transition-colors focus:outline-none cursor-pointer"
-          title="Cari Produk"
+          :title="isSearchOpen ? 'Tutup Pencarian' : 'Cari Produk'"
           @click="isSearchOpen = !isSearchOpen"
         >
-          <Search class="w-5 h-5" />
+          <X v-if="isSearchOpen" class="w-5 h-5 text-secondary" />
+          <Search v-else class="w-5 h-5" />
         </button>
 
         <!-- Cart Trigger Button -->
@@ -75,98 +76,99 @@
     <div v-if="isSearchOpen" class="bg-surface-container-low border-b border-outline p-4 animate-fade-in">
       <div class="max-w-[1280px] mx-auto flex items-center gap-3">
         <div class="relative flex-1">
-          <Search class="w-4 h-4 text-on-surface-variant/70 absolute left-3.5 top-3" />
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Cari baju, celana, rok, atau cardigan rajut..."
-            class="input-field pl-10 bg-surface-container-lowest"
+            placeholder="Ketik nama baju, celana, rok, atau artikel rajut..."
+            class="input-field bg-surface-container-lowest"
             @keyup.enter="handleSearch"
           />
         </div>
         <AppButton variant="primary" size="sm" @click="handleSearch">
-          Cari
+          Cari Produk
         </AppButton>
         <button type="button" class="text-xs text-on-surface-variant hover:text-on-surface cursor-pointer p-2" @click="isSearchOpen = false">
-          Tutup
+          Batal
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer Navigation -->
-    <div
-      v-if="isMobileMenuOpen"
-      class="md:hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex"
-      @click.self="isMobileMenuOpen = false"
-    >
-      <div class="w-4/5 max-w-xs bg-surface-container-lowest h-full p-6 flex flex-col justify-between shadow-ambient border-r border-outline animate-fade-in">
-        <div class="space-y-6">
-          <!-- Drawer Header -->
-          <div class="flex items-center justify-between pb-3 border-b border-outline">
-            <div class="flex items-center gap-2.5">
-              <div v-if="settingsStore.logoUrl" class="w-7 h-7 rounded overflow-hidden border border-outline bg-white shadow-2xs shrink-0">
-                <img :src="settingsStore.logoUrl" alt="Logo Toko" class="w-full h-full object-contain" />
+    <Teleport to="body">
+      <div
+        v-if="isMobileMenuOpen"
+        class="md:hidden fixed inset-0 z-[9999] bg-black/70 backdrop-blur-sm flex animate-fade-in"
+        @click.self="isMobileMenuOpen = false"
+      >
+        <div class="w-4/5 max-w-xs bg-[#FBF9F4] h-full p-6 flex flex-col justify-between shadow-2xl border-r border-outline z-[10000]">
+          <div class="space-y-6">
+            <!-- Drawer Header -->
+            <div class="flex items-center justify-between pb-3 border-b border-outline">
+              <div class="flex items-center gap-2.5">
+                <div v-if="settingsStore.logoUrl" class="w-7 h-7 rounded overflow-hidden border border-outline bg-white shadow-2xs shrink-0">
+                  <img :src="settingsStore.logoUrl" alt="Logo Toko" class="w-full h-full object-contain" />
+                </div>
+                <span class="font-display font-bold text-xl text-primary">{{ settingsStore.name || 'Saputra Rajut' }}</span>
               </div>
-              <span class="font-display font-bold text-xl text-primary">{{ settingsStore.name || 'Saputra Rajut' }}</span>
+              <button
+                type="button"
+                class="w-8 h-8 rounded-full bg-surface-container text-on-surface font-bold text-base flex items-center justify-center hover:bg-surface-container-high cursor-pointer"
+                aria-label="Tutup menu"
+                @click="isMobileMenuOpen = false"
+              >
+                <X class="w-4 h-4" />
+              </button>
             </div>
-            <button
-              type="button"
-              class="w-8 h-8 rounded-full bg-surface-container text-on-surface font-bold text-base flex items-center justify-center hover:bg-surface-container-high cursor-pointer"
-              aria-label="Tutup menu"
-              @click="isMobileMenuOpen = false"
+
+            <!-- Links List -->
+            <div class="space-y-1">
+              <NuxtLink
+                v-for="link in navLinks"
+                :key="link.path"
+                :to="link.path"
+                :class="[
+                  'flex items-center justify-between py-3 px-4 rounded-md text-sm font-semibold transition-all cursor-pointer',
+                  route.path === link.path ? 'bg-primary text-on-primary font-bold shadow-subtle' : 'text-on-surface hover:bg-surface-container-low'
+                ]"
+                @click="isMobileMenuOpen = false"
+              >
+                <span>{{ link.label }}</span>
+                <ArrowRight v-if="route.path === link.path" class="w-4 h-4" />
+              </NuxtLink>
+            </div>
+
+            <!-- Quick Action Buttons inside Drawer -->
+            <div class="pt-2 space-y-2">
+              <AppButton to="/lacak-pesanan" variant="outline" size="sm" block @click="isMobileMenuOpen = false">
+                <template #icon-left>
+                  <Truck class="w-3.5 h-3.5 mr-1" />
+                </template>
+                Lacak Pesanan Saya
+              </AppButton>
+              <AppButton to="/cart" variant="primary" size="sm" block @click="isMobileMenuOpen = false">
+                <template #icon-left>
+                  <ShoppingBag class="w-3.5 h-3.5 mr-1" />
+                </template>
+                Keranjang ({{ cartStore.itemCount }} item)
+              </AppButton>
+            </div>
+          </div>
+
+          <!-- Drawer Footer -->
+          <div class="pt-4 border-t border-outline space-y-2 text-xs">
+            <p class="font-bold text-primary">Bantuan CS WhatsApp:</p>
+            <a
+              href="https://wa.me/6281234567890?text=Halo%20Admin%20Saputra%20Rajut,%20saya%20butuh%20bantuan."
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1.5 font-mono text-success font-bold hover:underline"
             >
-              <X class="w-4 h-4" />
-            </button>
+              <span>+62 812-3456-7890 &rarr;</span>
+            </a>
           </div>
-
-          <!-- Links List -->
-          <div class="space-y-1">
-            <NuxtLink
-              v-for="link in navLinks"
-              :key="link.path"
-              :to="link.path"
-              :class="[
-                'flex items-center justify-between py-3 px-4 rounded-md text-sm font-semibold transition-all cursor-pointer',
-                route.path === link.path ? 'bg-primary text-on-primary font-bold shadow-subtle' : 'text-on-surface hover:bg-surface-container-low'
-              ]"
-              @click="isMobileMenuOpen = false"
-            >
-              <span>{{ link.label }}</span>
-              <ArrowRight v-if="route.path === link.path" class="w-4 h-4" />
-            </NuxtLink>
-          </div>
-
-          <!-- Quick Action Buttons inside Drawer -->
-          <div class="pt-2 space-y-2">
-            <AppButton to="/lacak-pesanan" variant="outline" size="sm" block @click="isMobileMenuOpen = false">
-              <template #icon-left>
-                <Truck class="w-3.5 h-3.5 mr-1" />
-              </template>
-              Lacak Pesanan Saya
-            </AppButton>
-            <AppButton to="/cart" variant="primary" size="sm" block @click="isMobileMenuOpen = false">
-              <template #icon-left>
-                <ShoppingBag class="w-3.5 h-3.5 mr-1" />
-              </template>
-              Keranjang ({{ cartStore.itemCount }} item)
-            </AppButton>
-          </div>
-        </div>
-
-        <!-- Drawer Footer -->
-        <div class="pt-4 border-t border-outline space-y-2 text-xs">
-          <p class="font-bold text-primary">Bantuan CS Admin WhatsApp:</p>
-          <a
-            href="https://wa.me/6281234567890?text=Halo%20Admin%20Saputra%20Rajut,%20saya%20butuh%20bantuan."
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-1.5 font-mono text-success font-bold hover:underline"
-          >
-            <span>+62 812-3456-7890 &rarr;</span>
-          </a>
         </div>
       </div>
-    </div>
+    </Teleport>
   </header>
 </template>
 

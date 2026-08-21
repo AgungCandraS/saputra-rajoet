@@ -110,15 +110,30 @@ func main() {
 	app := fiber.New(fiber.Config{
 		AppName:      "Saputra Rajut API",
 		ErrorHandler: fiberErrorHandler,
+		BodyLimit:    15 * 1024 * 1024, // 15MB limit for image uploads
 	})
 	app.Use(recover.New())
 	app.Use(logger.New())
+
+	// Security Headers Middleware
+	app.Use(func(c *fiber.Ctx) error {
+		c.Set("X-Content-Type-Options", "nosniff")
+		c.Set("X-Frame-Options", "SAMEORIGIN")
+		c.Set("X-XSS-Protection", "1; mode=block")
+		c.Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		return c.Next()
+	})
+
 	app.Use(cors.New(cors.Config{
 		AllowOrigins:     cfg.CORSOriginsCSV,
 		AllowMethods:     "GET,POST,PUT,PATCH,DELETE,OPTIONS",
 		AllowHeaders:     "Origin, Content-Type, Accept, Authorization, X-Requested-With",
 		AllowCredentials: true,
 	}))
+
+	// Ensure uploads directory exists and serve statically
+	_ = os.MkdirAll("./uploads", 0755)
+	app.Static("/uploads", "./uploads")
 
 	app.Get("/", func(c *fiber.Ctx) error {
 		return c.JSON(fiber.Map{

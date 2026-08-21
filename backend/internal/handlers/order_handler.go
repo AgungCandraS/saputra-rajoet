@@ -37,21 +37,39 @@ func (a *API) CreateOrder(c *fiber.Ctx) error {
 	}
 
 	// Trigger Midtrans Core API charge if online payment
+	bankUpper := strings.ToUpper(strings.TrimSpace(created.PaymentDetails.Bank))
+	paymentType := strings.ToLower(strings.TrimSpace(created.PaymentDetails.PaymentType))
 	methodLower := strings.ToLower(created.PaymentMethod)
-	paymentType := created.PaymentDetails.PaymentType
-	if paymentType == "" {
-		if strings.Contains(methodLower, "mandiri") {
-			paymentType = "echannel"
-		} else if strings.Contains(methodLower, "gopay") {
-			paymentType = "gopay"
-		} else if strings.Contains(methodLower, "shopeepay") {
-			paymentType = "shopeepay"
-		} else if strings.Contains(methodLower, "qris") {
-			paymentType = "qris"
-		} else if strings.Contains(methodLower, "card") || strings.Contains(methodLower, "kredit") || strings.Contains(methodLower, "credit") {
-			paymentType = "credit_card"
-		} else if strings.Contains(methodLower, "va") || strings.Contains(methodLower, "virtual") || strings.Contains(methodLower, "transfer") || strings.Contains(methodLower, "bank") || strings.Contains(methodLower, "midtrans") {
-			paymentType = "bank_transfer"
+
+	if bankUpper == "MANDIRI" || strings.Contains(methodLower, "mandiri") || paymentType == "echannel" {
+		paymentType = "echannel"
+		created.PaymentDetails.PaymentType = "echannel"
+		created.PaymentDetails.Bank = "MANDIRI"
+	} else if bankUpper == "GOPAY" || strings.Contains(methodLower, "gopay") || paymentType == "gopay" {
+		paymentType = "gopay"
+		created.PaymentDetails.PaymentType = "gopay"
+		created.PaymentDetails.Bank = "GOPAY"
+	} else if bankUpper == "SHOPEEPAY" || strings.Contains(methodLower, "shopeepay") || paymentType == "shopeepay" {
+		paymentType = "shopeepay"
+		created.PaymentDetails.PaymentType = "shopeepay"
+		created.PaymentDetails.Bank = "SHOPEEPAY"
+	} else if bankUpper == "QRIS" || strings.Contains(methodLower, "qris") || paymentType == "qris" {
+		paymentType = "qris"
+		created.PaymentDetails.PaymentType = "qris"
+		created.PaymentDetails.Bank = "QRIS"
+	} else if paymentType == "cstore" || strings.Contains(methodLower, "indomaret") || strings.Contains(methodLower, "alfamart") {
+		paymentType = "cstore"
+		created.PaymentDetails.PaymentType = "cstore"
+	} else if paymentType == "credit_card" || paymentType == "card" || strings.Contains(methodLower, "card") {
+		paymentType = "credit_card"
+		created.PaymentDetails.PaymentType = "credit_card"
+	} else if !strings.Contains(methodLower, "cod") && !strings.Contains(methodLower, "manual") {
+		paymentType = "bank_transfer"
+		created.PaymentDetails.PaymentType = "bank_transfer"
+		if bankUpper != "" {
+			created.PaymentDetails.Bank = bankUpper
+		} else {
+			created.PaymentDetails.Bank = "BCA"
 		}
 	}
 

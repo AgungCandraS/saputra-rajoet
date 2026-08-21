@@ -480,29 +480,6 @@ export async function fetchCustomerById(id: string): Promise<CustomerData | null
   }
 }
 
-// ─── Settings ────────────────────────────────────────────────────────────────
-
-export async function fetchStoreSettings(): Promise<StoreSettings | null> {
-  try {
-    return await $fetch<StoreSettings>(`${getBaseUrl()}/api/settings`)
-  } catch (e) {
-    return null
-  }
-}
-
-export async function saveStoreSettings(settings: StoreSettings): Promise<boolean> {
-  try {
-    await $fetch(`${getBaseUrl()}/api/admin/settings`, {
-      method: 'PUT',
-      body: settings,
-      headers: getAuthHeaders(),
-    })
-    return true
-  } catch (e) {
-    return false
-  }
-}
-
 // ─── Authentication ──────────────────────────────────────────────────────────
 
 export async function loginAdmin(email: string, password: string, rememberMe = false): Promise<LoginResponse | null> {
@@ -620,5 +597,78 @@ export async function rejectReseller(id: string): Promise<boolean> {
     return false
   }
 }
+
+export async function createAdminCategory(category: Partial<Category>): Promise<Category> {
+  return await $fetch<Category>(`${getBaseUrl()}/api/admin/categories`, {
+    method: 'POST',
+    body: category,
+    headers: getAuthHeaders(),
+  })
+}
+
+export async function updateAdminCategory(id: string, category: Partial<Category>): Promise<any> {
+  return await $fetch<any>(`${getBaseUrl()}/api/admin/categories/${id}`, {
+    method: 'PUT',
+    body: category,
+    headers: getAuthHeaders(),
+  })
+}
+
+export async function deleteAdminCategory(id: string): Promise<boolean> {
+  try {
+    await $fetch<any>(`${getBaseUrl()}/api/admin/categories/${id}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    })
+    return true
+  } catch (e) {
+    console.error('API Error (deleteAdminCategory):', e)
+    return false
+  }
+}
+
+// ─── Store Settings API ───────────────────────────────────────────────────────
+
+export async function fetchStoreSettings(): Promise<StoreSettings> {
+  try {
+    return await $fetch<StoreSettings>(`${getBaseUrl()}/api/settings`)
+  } catch (e) {
+    console.error('API Error (fetchStoreSettings):', e)
+    return {} as StoreSettings
+  }
+}
+
+export async function saveStoreSettings(settings: Partial<StoreSettings>): Promise<StoreSettings> {
+  return await $fetch<StoreSettings>(`${getBaseUrl()}/api/admin/settings`, {
+    method: 'PUT',
+    body: settings,
+    headers: getAuthHeaders(),
+  })
+}
+
+// ─── File Upload (Products, Logos, Banners) ───────────────────────────────────
+
+export interface UploadResponse {
+  success: boolean
+  url: string
+  path: string
+  filename: string
+  size: number
+  mime?: string
+  error?: string
+}
+
+export async function uploadAdminFile(file: File): Promise<UploadResponse> {
+  const formData = new FormData()
+  formData.append('file', file)
+
+  const headers = getAuthHeaders()
+  return await $fetch<UploadResponse>(`${getBaseUrl()}/api/admin/upload`, {
+    method: 'POST',
+    body: formData,
+    headers,
+  })
+}
+
 
 

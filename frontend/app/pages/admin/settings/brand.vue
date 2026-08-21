@@ -1,28 +1,36 @@
 <template>
-  <div class="space-y-6">
+  <div class="space-y-6 font-body">
     <!-- Header -->
     <div>
-      <h1 class="font-display font-bold text-2xl sm:text-3xl text-primary">Pengaturan Merek</h1>
-      <p class="font-body text-xs sm:text-sm text-on-surface-variant mt-1">Kelola identitas merek, logo toko, favicon web, dan konfigurasi komunikasi WhatsApp.</p>
+      <h1 class="font-display font-bold text-2xl sm:text-3xl text-primary">Pengaturan Merek &amp; Tampilan</h1>
+      <p class="text-xs sm:text-sm text-on-surface-variant mt-1">
+        Kelola identitas merek, unggah logo toko langsung dari perangkat, favicon web, warna aksen, dan konfigurasi WhatsApp CS.
+      </p>
     </div>
 
     <!-- Settings sub-nav -->
     <div class="flex gap-4 border-b border-outline pb-px">
       <NuxtLink
         to="/admin/settings/brand"
-        class="pb-3 px-1 font-body text-xs sm:text-sm font-bold text-primary border-b-2 border-primary -mb-px"
+        class="pb-3 px-1 text-xs sm:text-sm font-bold text-primary border-b-2 border-primary -mb-px"
       >
-        Merek &amp; WhatsApp
+        Merek &amp; Tampilan
       </NuxtLink>
       <NuxtLink
         to="/admin/settings/integrations"
-        class="pb-3 px-1 font-body text-xs sm:text-sm text-on-surface-variant hover:text-primary transition-colors border-b-2 border-transparent -mb-px"
+        class="pb-3 px-1 text-xs sm:text-sm text-on-surface-variant hover:text-primary transition-colors border-b-2 border-transparent -mb-px"
       >
-        Integrasi
+        Integrasi Payment &amp; Ekspedisi
+      </NuxtLink>
+      <NuxtLink
+        to="/admin/settings/users"
+        class="pb-3 px-1 text-xs sm:text-sm text-on-surface-variant hover:text-primary transition-colors border-b-2 border-transparent -mb-px"
+      >
+        Pengguna &amp; Peran Admin
       </NuxtLink>
       <NuxtLink
         to="/admin/settings"
-        class="pb-3 px-1 font-body text-xs sm:text-sm text-on-surface-variant hover:text-primary transition-colors border-b-2 border-transparent -mb-px"
+        class="pb-3 px-1 text-xs sm:text-sm text-on-surface-variant hover:text-primary transition-colors border-b-2 border-transparent -mb-px"
       >
         Semua Pengaturan &rarr;
       </NuxtLink>
@@ -30,59 +38,57 @@
 
     <form @submit.prevent="handleSave" class="space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Profil Merek -->
-        <div class="bg-surface-container-lowest border border-outline rounded-lg p-6 shadow-subtle">
-          <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-2">
-              <Store class="w-4 h-4 text-primary" />
-              <h2 class="font-display font-bold text-base text-primary">Profil Merek &amp; Logo</h2>
-            </div>
+        <!-- Profil Merek & Logo -->
+        <div class="bg-surface-container-lowest border border-outline rounded-lg p-6 shadow-subtle space-y-6">
+          <div class="flex items-center gap-2 border-b border-outline pb-3">
+            <Store class="w-4 h-4 text-primary" />
+            <h2 class="font-display font-bold text-base text-primary">Profil Merek &amp; Logo Toko</h2>
           </div>
 
-          <!-- Logo uploader -->
-          <div class="mb-6 space-y-3">
-            <label class="block font-body text-xs font-bold text-on-surface">Logo Merek &amp; Favicon Toko</label>
-            <div class="flex items-start gap-5">
-              <div class="relative flex-shrink-0">
-                <div
-                  class="w-24 h-24 rounded-lg border-2 border-dashed border-outline hover:border-primary flex items-center justify-center bg-surface-container-low overflow-hidden cursor-pointer transition-colors"
-                  @click="triggerLogoUpload"
-                  title="Klik untuk memilih file logo baru"
-                >
-                  <span v-if="!logoPreview" class="font-display font-bold text-2xl text-on-surface-variant">SR</span>
-                  <img v-else :src="logoPreview" alt="Logo preview" class="w-full h-full object-contain p-1 bg-white" />
+          <!-- Direct Click Logo Uploader -->
+          <div class="space-y-3">
+            <label class="block text-xs font-bold text-on-surface">
+              Logo Toko &amp; Favicon Browser (Klik Foto untuk Ganti)
+            </label>
+            <div class="flex items-start gap-4 p-4 rounded-xl border border-outline bg-surface-container-low">
+              <div
+                class="w-24 h-24 rounded-lg border-2 border-dashed border-primary/50 hover:border-secondary flex items-center justify-center bg-white overflow-hidden cursor-pointer transition-all shadow-subtle relative group shrink-0"
+                @click="triggerLogoUpload"
+                title="Klik untuk memilih file logo baru"
+              >
+                <img v-if="logoPreview" :src="logoPreview" alt="Logo preview" class="w-full h-full object-contain p-1" />
+                <span v-else class="font-display font-bold text-2xl text-primary">SR</span>
+                
+                <div class="absolute inset-0 bg-black/50 text-white flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px] font-bold">
+                  <UploadCloud class="w-5 h-5 mb-1 text-secondary" />
+                  <span>Ganti Logo</span>
                 </div>
-                <input ref="logoInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/x-icon" class="hidden" @change="handleLogoChange" />
               </div>
-              <div class="flex-1 space-y-2">
-                <div class="flex flex-wrap gap-2">
+              <input ref="logoInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/x-icon" class="hidden" @change="handleLogoChange" />
+
+              <div class="flex-1 space-y-2 text-xs">
+                <div class="flex items-center gap-2">
                   <button
                     type="button"
+                    :disabled="isUploadingLogo"
+                    class="h-8 px-3.5 bg-primary text-on-primary rounded-md font-semibold hover:bg-primary/90 transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-subtle"
                     @click="triggerLogoUpload"
-                    class="h-8 px-3.5 border border-outline rounded-md font-body text-xs font-semibold text-on-surface hover:bg-surface-container hover:border-primary transition-colors cursor-pointer"
                   >
-                    Pilih File Gambar
+                    <RefreshCw v-if="isUploadingLogo" class="w-3.5 h-3.5 animate-spin" />
+                    <UploadCloud v-else class="w-3.5 h-3.5" />
+                    <span>{{ isUploadingLogo ? 'Mengunggah...' : 'Pilih Foto Logo' }}</span>
                   </button>
                   <button
                     v-if="logoPreview"
                     type="button"
+                    class="h-8 px-3 border border-error/40 text-error rounded-md font-semibold hover:bg-error-subtle transition-colors cursor-pointer"
                     @click="handleRemoveLogo"
-                    class="h-8 px-3 border border-error/40 text-error rounded-md font-body text-xs font-semibold hover:bg-error-subtle transition-colors cursor-pointer"
                   >
-                    Hapus Logo
+                    Hapus
                   </button>
                 </div>
-                <div>
-                  <input
-                    v-model="logoUrlInput"
-                    type="url"
-                    placeholder="Atau tempel URL gambar logo..."
-                    class="input-field text-xs bg-surface-container-low"
-                    @input="handleLogoUrlInput"
-                  />
-                </div>
-                <p class="font-body text-[11px] text-on-surface-variant leading-tight">
-                  Format PNG, SVG, JPG, WebP, ICO. Logo otomatis disinkronkan ke <strong>Favicon Browser Tab</strong>, <strong>Header</strong>, <strong>Footer</strong>, dan <strong>Sidebar Admin</strong> setelah disimpan.
+                <p class="text-[11px] text-on-surface-variant leading-relaxed">
+                  Cukup klik foto logo di samping untuk memilih file dari galeri/komputer. Logo otomatis terpasang pada <strong>Favicon Tab Browser</strong>, <strong>Header Utama</strong>, dan <strong>Faktur Pesanan</strong>.
                 </p>
               </div>
             </div>
@@ -91,43 +97,111 @@
           <!-- Fields -->
           <div class="space-y-4">
             <div>
-              <label for="settings-brand-name" class="block font-body text-xs font-bold text-on-surface mb-1.5">Nama Merek</label>
+              <label for="settings-brand-name" class="block text-xs font-bold text-on-surface mb-1.5">Nama Merek</label>
               <input id="settings-brand-name" v-model="form.brandName" type="text" class="input-field bg-surface-container-low" />
             </div>
 
             <div>
-              <label for="settings-tagline" class="block font-body text-xs font-bold text-on-surface mb-1.5">Tagline / Slogan</label>
+              <label for="settings-tagline" class="block text-xs font-bold text-on-surface mb-1.5">Tagline / Slogan</label>
               <input id="settings-tagline" v-model="form.tagline" type="text" class="input-field bg-surface-container-low" />
             </div>
 
             <div>
-              <label for="settings-address" class="block font-body text-xs font-bold text-on-surface mb-1.5">Alamat Workshop / Gudang</label>
+              <label for="settings-address" class="block text-xs font-bold text-on-surface mb-1.5">Alamat Workshop / Gudang</label>
               <textarea id="settings-address" v-model="form.address" rows="3" class="input-field bg-surface-container-low h-auto py-2" />
             </div>
           </div>
         </div>
 
-        <!-- WhatsApp & Komunikasi -->
-        <div class="bg-surface-container-lowest border border-outline rounded-lg p-6 shadow-subtle space-y-4">
-          <div class="flex items-center gap-2 mb-2">
-            <Phone class="w-4 h-4 text-primary" />
-            <h2 class="font-display font-bold text-base text-primary">WhatsApp &amp; Komunikasi CS</h2>
+        <!-- Warna Aksen & WhatsApp -->
+        <div class="space-y-6">
+          <!-- Warna Aksen Toko -->
+          <div class="bg-surface-container-lowest border border-outline rounded-lg p-6 shadow-subtle space-y-4">
+            <div class="flex items-center gap-2 border-b border-outline pb-3">
+              <Sparkles class="w-4 h-4 text-secondary" />
+              <h2 class="font-display font-bold text-base text-primary">Warna Aksen Utama Toko</h2>
+            </div>
+
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              <strong>Fungsi Warna Aksen:</strong> Warna aksen digunakan di seluruh website untuk menonjolkan tombol checkout, badge diskon promo, badge "Paling Laris", bintang ulasan, serta elemen visual penting agar toko terlihat mewah dan konsisten.
+            </p>
+
+            <div class="p-4 bg-surface-container-low rounded-lg border border-outline space-y-3">
+              <div class="flex items-center gap-3">
+                <input
+                  v-model="form.accentColor"
+                  type="color"
+                  class="w-10 h-10 rounded border border-outline cursor-pointer bg-white p-0.5 shrink-0"
+                />
+                <input
+                  v-model="form.accentColor"
+                  type="text"
+                  class="input-field font-mono text-xs max-w-[140px] bg-surface-container-lowest"
+                />
+                <span class="text-xs font-semibold text-secondary">Artisanal Gold (Rekomendasi Merek)</span>
+              </div>
+
+              <!-- Mini preview of accent in UI -->
+              <div class="pt-3 border-t border-outline-variant flex items-center gap-3 text-xs">
+                <span class="text-[11px] font-bold text-on-surface-variant">Pratinjau:</span>
+                <span
+                  class="px-3 py-1 rounded text-xs font-bold text-white shadow-subtle"
+                  :style="{ backgroundColor: form.accentColor || '#C5A059' }"
+                >
+                  Tombol Beli Sekarang
+                </span>
+                <span
+                  class="px-2 py-0.5 rounded text-[10px] font-mono font-bold"
+                  :style="{ color: form.accentColor || '#C5A059', backgroundColor: (form.accentColor || '#C5A059') + '20' }"
+                >
+                  Diskon 25%
+                </span>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <label for="settings-wa-number" class="block font-body text-xs font-bold text-on-surface mb-1.5">Nomor WhatsApp API (Format: 628...)</label>
-            <input id="settings-wa-number" v-model="form.whatsappNumber" type="text" class="input-field font-mono bg-surface-container-low" placeholder="6281234567890" />
-            <p class="font-body text-[11px] text-on-surface-variant mt-1">Digunakan untuk direct URL WhatsApp checkout &amp; integrasi pesan.</p>
+          <!-- WhatsApp & Komunikasi -->
+          <div class="bg-surface-container-lowest border border-outline rounded-lg p-6 shadow-subtle space-y-4">
+            <div class="flex items-center gap-2 border-b border-outline pb-3">
+              <Phone class="w-4 h-4 text-primary" />
+              <h2 class="font-display font-bold text-base text-primary">WhatsApp &amp; Komunikasi CS</h2>
+            </div>
+
+            <div>
+              <label for="settings-wa-number" class="block text-xs font-bold text-on-surface mb-1.5">Nomor WhatsApp CS (Format: 628...)</label>
+              <input id="settings-wa-number" v-model="form.whatsappNumber" type="text" class="input-field font-mono bg-surface-container-low" placeholder="6281234567890" />
+            </div>
+
+            <div>
+              <label for="settings-wa-display" class="block text-xs font-bold text-on-surface mb-1.5">Tampilan Nomor di Web</label>
+              <input id="settings-wa-display" v-model="form.whatsappDisplay" type="text" class="input-field font-mono bg-surface-container-low" placeholder="+62 812-3456-7890" />
+            </div>
+
+            <div>
+              <label for="settings-wa-greeting" class="block text-xs font-bold text-on-surface mb-1.5">Pesan Pembuka Default (Greeting)</label>
+              <textarea id="settings-wa-greeting" v-model="form.whatsappGreeting" rows="2" class="input-field bg-surface-container-low h-auto py-2" placeholder="Halo Saputra Rajut, saya ingin bertanya tentang produk..." />
+            </div>
           </div>
 
-          <div>
-            <label for="settings-wa-display" class="block font-body text-xs font-bold text-on-surface mb-1.5">Tampilan Nomor di Web</label>
-            <input id="settings-wa-display" v-model="form.whatsappDisplay" type="text" class="input-field font-mono bg-surface-container-low" placeholder="+62 812-3456-7890" />
-          </div>
+          <!-- Marketplace Store Links -->
+          <div class="bg-surface-container-lowest border border-outline rounded-lg p-6 shadow-subtle space-y-4">
+            <div class="flex items-center gap-2 border-b border-outline pb-3">
+              <ShoppingBag class="w-4 h-4 text-primary" />
+              <h2 class="font-display font-bold text-base text-primary">Tautan Toko Marketplace Resmi</h2>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              Tautan toko ini digunakan sebagai tujuan redirect tombol "Beli di Shopee" dan "Beli di TikTok Shop" pada halaman detail produk jika produk bersangkutan tidak memiliki tautan produk spesifik.
+            </p>
 
-          <div>
-            <label for="settings-wa-greeting" class="block font-body text-xs font-bold text-on-surface mb-1.5">Pesan Pembuka Default (Greeting)</label>
-            <textarea id="settings-wa-greeting" v-model="form.whatsappGreeting" rows="3" class="input-field bg-surface-container-low h-auto py-2" placeholder="Halo Saputra Rajut, saya ingin bertanya tentang produk..." />
+            <div>
+              <label for="settings-shopee-url" class="block text-xs font-bold text-on-surface mb-1.5">URL Toko Shopee</label>
+              <input id="settings-shopee-url" v-model="form.shopeeStoreUrl" type="url" class="input-field font-mono bg-surface-container-low text-xs" placeholder="https://shopee.co.id/saputrarajut" />
+            </div>
+
+            <div>
+              <label for="settings-tiktok-url" class="block text-xs font-bold text-on-surface mb-1.5">URL Akun / Toko TikTok Shop</label>
+              <input id="settings-tiktok-url" v-model="form.tiktokStoreUrl" type="url" class="input-field font-mono bg-surface-container-low text-xs" placeholder="https://www.tiktok.com/@saputrarajut" />
+            </div>
           </div>
         </div>
       </div>
@@ -138,7 +212,7 @@
           <template #icon-left>
             <Save class="w-4 h-4 mr-1.5" />
           </template>
-          Simpan Perubahan
+          Simpan Profil Merek
         </AppButton>
       </div>
     </form>
@@ -149,17 +223,19 @@
 import { ref, reactive, onMounted } from 'vue'
 import { useSettingsStore } from '~/stores/settings'
 import { useToast } from '~/composables/useToast'
-import { Store, Phone, Save } from 'lucide-vue-next'
+import { uploadAdminFile } from '~/services/api'
+import AppButton from '~/components/ui/AppButton.vue'
+import { Store, Phone, Save, UploadCloud, RefreshCw, Sparkles, ShoppingBag } from 'lucide-vue-next'
 
 definePageMeta({ layout: 'admin' })
 
 const settingsStore = useSettingsStore()
 const toast = useToast()
 
-const logoInput = ref<HTMLInputElement | null>(null)
-const logoPreview = ref<string | null>(null)
-const logoUrlInput = ref('')
 const isSaving = ref(false)
+const isUploadingLogo = ref(false)
+const logoInput = ref<HTMLInputElement | null>(null)
+const logoPreview = ref('')
 
 const form = reactive({
   brandName: '',
@@ -168,67 +244,78 @@ const form = reactive({
   whatsappNumber: '',
   whatsappDisplay: '',
   whatsappGreeting: '',
+  shopeeStoreUrl: '',
+  tiktokStoreUrl: '',
+  accentColor: '#C5A059',
+  logoUrl: '',
 })
 
 onMounted(async () => {
   await settingsStore.loadSettings()
-  form.brandName = settingsStore.name
-  form.tagline = settingsStore.tagline
-  form.address = settingsStore.address
-  form.whatsappNumber = settingsStore.whatsappNumber
-  form.whatsappDisplay = settingsStore.whatsappDisplay
-  form.whatsappGreeting = settingsStore.whatsappGreeting
-  if (settingsStore.logoUrl) {
-    logoPreview.value = settingsStore.logoUrl
-    if (settingsStore.logoUrl.startsWith('http')) {
-      logoUrlInput.value = settingsStore.logoUrl
-    }
-  }
+  form.brandName = settingsStore.name || 'Saputra Rajut'
+  form.tagline = settingsStore.tagline || 'Knitwear Artisanal Berkualitas Tinggi Sejak 2020'
+  form.address = settingsStore.address || 'Komp. Industri Rajut Pasirkoja, Bandung, Jawa Barat'
+  form.whatsappNumber = settingsStore.whatsappNumber || '6281234567890'
+  form.whatsappDisplay = settingsStore.whatsappDisplay || '+62 812-3456-7890'
+  form.whatsappGreeting = settingsStore.whatsappGreeting || 'Halo Saputra Rajut, saya ingin memesan pakaian rajut.'
+  form.shopeeStoreUrl = settingsStore.shopeeStoreUrl || 'https://shopee.co.id/saputrarajut'
+  form.tiktokStoreUrl = settingsStore.tiktokStoreUrl || 'https://www.tiktok.com/@saputrarajut'
+  form.accentColor = settingsStore.accentColor || '#C5A059'
+  form.logoUrl = settingsStore.logoUrl || '/logo.png'
+  logoPreview.value = form.logoUrl
 })
 
 function triggerLogoUpload() {
   logoInput.value?.click()
 }
 
-function handleLogoChange(e: Event) {
+async function handleLogoChange(e: Event) {
   const target = e.target as HTMLInputElement
   const file = target.files?.[0]
-  if (file) {
-    const reader = new FileReader()
-    reader.onload = (ev) => {
-      logoPreview.value = ev.target?.result as string
-      logoUrlInput.value = ''
-    }
-    reader.readAsDataURL(file)
-    toast.success('Logo berhasil dipilih. Klik "Simpan Perubahan" untuk menerapkan ke seluruh antarmuka & Favicon.', 'Upload Logo')
-  }
-}
+  if (!file) return
 
-function handleLogoUrlInput() {
-  if (logoUrlInput.value.trim()) {
-    logoPreview.value = logoUrlInput.value.trim()
+  isUploadingLogo.value = true
+  try {
+    const res = await uploadAdminFile(file)
+    if (res && res.url) {
+      form.logoUrl = res.url
+      logoPreview.value = res.url
+      toast.success('Logo berhasil diunggah ke server! Klik "Simpan Profil Merek" untuk menerapkan.', 'Upload Selesai')
+    } else {
+      toast.error(res.error || 'Gagal mengunggah file logo.', 'Upload Gagal')
+    }
+  } catch (err: any) {
+    toast.error('Terjadi kesalahan saat mengunggah: ' + (err.message || 'Error server'), 'Upload Gagal')
+  } finally {
+    isUploadingLogo.value = false
+    if (target) target.value = ''
   }
 }
 
 function handleRemoveLogo() {
-  logoPreview.value = null
-  logoUrlInput.value = ''
-  if (logoInput.value) {
-    logoInput.value.value = ''
-  }
-  toast.info('Logo dihapus. Klik "Simpan Perubahan" untuk menerapkan logo teks standar.', 'Hapus Logo')
+  form.logoUrl = ''
+  logoPreview.value = ''
+  toast.info('Logo dihapus. Klik Simpan untuk menyimpan perubahan.', 'Logo')
 }
 
 async function handleSave() {
   isSaving.value = true
   try {
-    settingsStore.setProfile(form.brandName, form.tagline, form.address)
-    settingsStore.setWhatsapp(form.whatsappNumber, form.whatsappDisplay, form.whatsappGreeting)
-    settingsStore.setLogo(logoPreview.value || '')
-    await settingsStore.saveToBackend()
-    toast.success('Pengaturan merek, logo, dan favicon berhasil disimpan ke database!', 'Tersimpan')
+    await settingsStore.saveSettings({
+      brandName: form.brandName,
+      tagline: form.tagline,
+      address: form.address,
+      whatsappNumber: form.whatsappNumber,
+      whatsappDisplay: form.whatsappDisplay,
+      whatsappGreeting: form.whatsappGreeting,
+      shopeeStoreUrl: form.shopeeStoreUrl,
+      tiktokStoreUrl: form.tiktokStoreUrl,
+      accentColor: form.accentColor,
+      logoUrl: form.logoUrl,
+    })
+    toast.success('Profil merek, kontak, dan tautan toko berhasil disimpan ke database!', 'Pengaturan Disimpan')
   } catch (e) {
-    toast.error('Gagal menyimpan pengaturan merek.', 'Error')
+    toast.error('Gagal menyimpan profil merek.', 'Error')
   } finally {
     isSaving.value = false
   }

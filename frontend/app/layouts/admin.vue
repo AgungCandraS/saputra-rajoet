@@ -106,7 +106,7 @@
           <button
             type="button"
             class="flex items-center gap-2.5 h-8 px-3 rounded-md bg-surface-container-low border border-outline hover:border-primary/40 text-on-surface-variant hover:text-on-surface text-xs transition-all w-60 sm:w-80 cursor-pointer text-left"
-            @click="commandPaletteRef?.open()"
+            @click="isCommandPaletteOpen = true"
           >
             <Search class="w-3.5 h-3.5 flex-shrink-0 text-on-surface-variant" />
             <span class="truncate">Cari atau aksi cepat...</span>
@@ -216,22 +216,24 @@
     </Transition>
 
     <!-- Global Command Palette Modal -->
-    <AdminCommandPalette ref="commandPaletteRef" />
+    <AdminCommandPalette v-model="isCommandPaletteOpen" />
     <AppToast />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useToast } from '~/composables/useToast'
 import { useAdminAuthStore } from '~/stores/adminAuth'
+import { useSettingsStore } from '~/stores/settings'
 import AdminCommandPalette from '~/components/ui/AdminCommandPalette.vue'
 import AppToast from '~/components/ui/AppToast.vue'
 import {
   LayoutDashboard,
   ShoppingBag,
   Package,
+  FolderTree,
   Boxes,
   TicketPercent,
   Users,
@@ -254,7 +256,23 @@ const auth = useAdminAuthStore()
 const settingsStore = useSettingsStore()
 
 const isMobileMenuOpen = ref(false)
-const commandPaletteRef = ref<InstanceType<typeof AdminCommandPalette> | null>(null)
+const isCommandPaletteOpen = ref(false)
+
+function onGlobalKeydown(e: KeyboardEvent) {
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K' || e.code === 'KeyK')) {
+    e.preventDefault()
+    e.stopPropagation()
+    isCommandPaletteOpen.value = !isCommandPaletteOpen.value
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onGlobalKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onGlobalKeydown)
+})
 
 function isPathActive(path: string) {
   if (path === '/admin') {
@@ -267,11 +285,12 @@ const adminNavItems = [
   { label: 'Dashboard', path: '/admin', icon: LayoutDashboard },
   { label: 'Pesanan', path: '/admin/orders', icon: ShoppingBag, badge: 'Live' },
   { label: 'Produk & Stok', path: '/admin/products', icon: Package },
+  { label: 'Kategori Produk', path: '/admin/categories', icon: FolderTree },
   { label: 'Paket Grosir', path: '/admin/grosir', icon: Boxes },
   { label: 'Diskon & Promo', path: '/admin/promotions', icon: TicketPercent },
   { label: 'Pelanggan', path: '/admin/customers', icon: Users },
   { label: 'Laporan & Omzet', path: '/admin/analytics', icon: BarChart3 },
-  { label: 'Reseller Hub', path: '/admin/resellers', icon: Users2 },
+  { label: 'Pelanggan Grosir & VIP', path: '/admin/resellers', icon: Users2 },
   { label: 'Pengaturan Toko', path: '/admin/settings', icon: Settings },
 ]
 

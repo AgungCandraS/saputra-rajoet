@@ -1,13 +1,40 @@
 package handlers
 
 import (
+	"time"
+
 	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/limiter"
+	"github.com/saputra-rajut/backend/internal/config"
+	"github.com/saputra-rajut/backend/internal/middleware"
 	"github.com/saputra-rajut/backend/internal/store"
 )
 
 // SetupRoutes registers all public storefront, admin management, and webhook endpoints.
 func SetupRoutes(router fiber.Router, s store.Store) {
 	api := NewAPI(s)
+	cfg := config.Load()
+
+	// Rate limiter for authentication and spam-prone endpoints
+	authLimiter := limiter.New(limiter.Config{
+		Max:        15,
+		Expiration: 1 * time.Minute,
+		LimitReached: func(c *fiber.Ctx) error {
+			return c.Status(fiber.StatusTooManyRequests).JSON(fiber.Map{
+				"error": "Terlalu banyak percobaan masuk. Silakan tunggu 1 menit lagi.",
+			})
+		},
+	})
+
+	orderLimiter := limiter.New(limiter.Config{
+		Max:        30,
+		Expiration: 1 * time.Minute,
+		LimitReached: func(c *fiber.Ctx) error {
+			return c.Status(fiber.StatusTooManyRequests).JSON(fiber.Map{
+				"error": "Terlalu banyak permintaan pembuatan pesanan. Silakan tunggu sejenak.",
+			})
+		},
+	})
 
 	// Health Check
 	router.Get("/health", api.Health)
@@ -25,71 +52,85 @@ func SetupRoutes(router fiber.Router, s store.Store) {
 	router.Get("/shipping/track/:waybill", api.PublicTrackShipment)
 	router.Get("/orders/track", api.TrackOrder)
 	router.Post("/orders/track", api.TrackOrder)
-	router.Post("/orders", api.CreateOrder)
-	router.Post("/contact", api.SubmitContact)
+	router.Post("/orders", orderLimiter, api.CreateOrder)
+	router.Post("/contact", orderLimiter, api.SubmitContact)
 	router.Get("/settings", api.GetSettings)
 
-	// ─── 2. Admin Authentication Routes ─────────────────────────────────────────
-	router.Post("/admin/auth/login", api.AdminLogin)
-	router.Get("/admin/auth/me", api.AdminMe)
+	// ─── 2. Public Admin Authentication (Login Only) ───────────────────────────
+	router.Post("/admin/auth/login", authLimiter, api.AdminLogin)
 
-	// ─── 3. Admin Analytics & Reporting ────────────────────────────────────────
-	router.Get("/admin/stats", api.GetAdminStats)
-	router.Get("/admin/analytics/overview", api.GetAdminAnalyticsOverview)
-	router.Get("/admin/analytics/sales-timeseries", api.GetAdminAnalyticsSalesTimeSeries)
-	router.Get("/admin/analytics/top-products", api.GetAdminAnalyticsTopProducts)
-	router.Get("/admin/reports/export-csv", api.ExportOrdersCSV)
-	router.Get("/admin/orders/export-csv", api.ExportOrdersCSV)
+	// ─── 3. Protected Admin Routes (Requires Valid JWT Bearer Token) ───────────
+	admin := router.Group("/admin", middleware.AdminAuthFiber(cfg.JWTSecret))
 
-	// ─── 4. Admin Orders Management ───────────────────────────────────────────
-	router.Get("/admin/orders", api.ListAdminOrders)
-	router.Get("/admin/orders/:id", api.GetAdminOrder)
-	router.Get("/admin/orders/:id/biteship", api.GetBiteshipOrderLive)
-	router.Post("/admin/orders/:id/biteship/cancel", api.CancelBiteshipShipment)
-	router.Put("/admin/orders/:id/status", api.UpdateOrderStatus)
-	router.Post("/admin/orders/:id/mark-paid", api.MarkOrderPaid)
-	router.Post("/admin/orders/:id/retry-shipment", api.RetryOrderShipment)
-	router.Post("/admin/orders/:id/attach-resi", api.AttachOrderResi)
+	// Auth Identity Verification
+	admin.Get("/auth/me", api.AdminMe)
 
-	// ─── 5. Admin Products Management ─────────────────────────────────────────
-	router.Get("/admin/products", api.ListAdminProducts)
-	router.Post("/admin/products", api.SaveProduct)
-	router.Put("/admin/products/:id", api.UpdateProduct)
-	router.Delete("/admin/products/:id", api.DeleteProduct)
-	router.Post("/admin/products/bulk-stock", api.BulkStockProduct)
-	router.Post("/admin/products/bulk-status", api.BulkStatusProduct)
-	router.Post("/admin/products/bulk-delete", api.BulkDeleteProduct)
+	// File Upload (Products, Logos, Banners)
+	admin.Post("/upload", api.UploadFile)
 
-	// ─── 6. Admin Customers & Resellers ───────────────────────────────────────
-	router.Get("/admin/customers", api.ListCustomers)
-	router.Get("/admin/customers/:id", api.GetCustomer)
-	router.Post("/admin/customers", api.SaveCustomer)
-	router.Put("/admin/customers/:id", api.UpdateCustomer)
-	router.Get("/admin/resellers", api.ListResellers)
-	router.Put("/admin/resellers/:id/status", api.UpdateResellerStatus)
+	// Analytics & Reporting
+	admin.Get("/stats", api.GetAdminStats)
+	admin.Get("/analytics/overview", api.GetAdminAnalyticsOverview)
+	admin.Get("/analytics/sales-timeseries", api.GetAdminAnalyticsSalesTimeSeries)
+	admin.Get("/analytics/top-products", api.GetAdminAnalyticsTopProducts)
+	admin.Get("/reports/export-csv", api.ExportOrdersCSV)
+	admin.Get("/orders/export-csv", api.ExportOrdersCSV)
 
-	// ─── 7. Admin Discounts & Promotions ──────────────────────────────────────
-	router.Get("/admin/discounts", api.ListDiscounts)
-	router.Post("/admin/discounts", api.SaveDiscount)
-	router.Put("/admin/discounts/:id", api.UpdateDiscount)
-	router.Delete("/admin/discounts/:id", api.DeleteDiscount)
+	// Orders Management
+	admin.Get("/orders", api.ListAdminOrders)
+	admin.Get("/orders/:id", api.GetAdminOrder)
+	admin.Get("/orders/:id/biteship", api.GetBiteshipOrderLive)
+	admin.Post("/orders/:id/biteship/cancel", api.CancelBiteshipShipment)
+	admin.Put("/orders/:id/status", api.UpdateOrderStatus)
+	admin.Post("/orders/:id/mark-paid", api.MarkOrderPaid)
+	admin.Post("/orders/:id/retry-shipment", api.RetryOrderShipment)
+	admin.Post("/orders/:id/attach-resi", api.AttachOrderResi)
 
-	// ─── 8. Admin Wholesale Packages & Wholesale Orders ────────────────────────
-	router.Put("/admin/wholesale/tiers/:id", api.UpdateWholesaleTier)
-	router.Get("/admin/wholesale/eligible-products", api.GetWholesaleEligibleProducts)
-	router.Put("/admin/wholesale/eligible-products", api.UpdateWholesaleEligibleProducts)
-	router.Get("/admin/wholesale/orders", api.ListAdminWholesaleOrders)
-	router.Get("/admin/wholesale/orders/:id", api.GetAdminWholesaleOrder)
-	router.Put("/admin/wholesale/orders/:id/status", api.UpdateWholesaleOrderStatus)
-	router.Get("/admin/resellers/orders", api.ListAdminWholesaleOrders)
-	router.Get("/admin/resellers/orders/:id", api.GetAdminWholesaleOrder)
-	router.Put("/admin/resellers/orders/:id/status", api.UpdateWholesaleOrderStatus)
+	// Products Management
+	admin.Get("/products", api.ListAdminProducts)
+	admin.Post("/products", api.SaveProduct)
+	admin.Put("/products/:id", api.UpdateProduct)
+	admin.Delete("/products/:id", api.DeleteProduct)
+	admin.Post("/products/bulk-stock", api.BulkStockProduct)
+	admin.Post("/products/bulk-status", api.BulkStatusProduct)
+	admin.Post("/products/bulk-delete", api.BulkDeleteProduct)
 
-	// ─── 9. Admin Settings & Integrations Gateway Status ───────────────────────
-	router.Get("/admin/gateway-status", api.GetGatewayStatus)
-	router.Put("/admin/settings", api.UpdateSettings)
+	// Categories Management
+	admin.Get("/categories", api.ListCategories)
+	admin.Post("/categories", api.CreateCategory)
+	admin.Put("/categories/:id", api.UpdateCategory)
+	admin.Delete("/categories/:id", api.DeleteCategory)
 
-	// ─── 10. External Webhooks ────────────────────────────────────────────────
+	// Customers & Resellers
+	admin.Get("/customers", api.ListCustomers)
+	admin.Get("/customers/:id", api.GetCustomer)
+	admin.Post("/customers", api.SaveCustomer)
+	admin.Put("/customers/:id", api.UpdateCustomer)
+	admin.Get("/resellers", api.ListResellers)
+	admin.Put("/resellers/:id/status", api.UpdateResellerStatus)
+
+	// Discounts & Promotions
+	admin.Get("/discounts", api.ListDiscounts)
+	admin.Post("/discounts", api.SaveDiscount)
+	admin.Put("/discounts/:id", api.UpdateDiscount)
+	admin.Delete("/discounts/:id", api.DeleteDiscount)
+
+	// Wholesale Packages & Wholesale Orders
+	admin.Put("/wholesale/tiers/:id", api.UpdateWholesaleTier)
+	admin.Get("/wholesale/eligible-products", api.GetWholesaleEligibleProducts)
+	admin.Put("/wholesale/eligible-products", api.UpdateWholesaleEligibleProducts)
+	admin.Get("/wholesale/orders", api.ListAdminWholesaleOrders)
+	admin.Get("/wholesale/orders/:id", api.GetAdminWholesaleOrder)
+	admin.Put("/wholesale/orders/:id/status", api.UpdateWholesaleOrderStatus)
+	admin.Get("/resellers/orders", api.ListAdminWholesaleOrders)
+	admin.Get("/resellers/orders/:id", api.GetAdminWholesaleOrder)
+	admin.Put("/resellers/orders/:id/status", api.UpdateWholesaleOrderStatus)
+
+	// Settings & Gateway Status
+	admin.Get("/gateway-status", api.GetGatewayStatus)
+	admin.Put("/settings", api.UpdateSettings)
+
+	// ─── 4. External Webhooks ──────────────────────────────────────────────────
 	router.Get("/webhooks/midtrans", api.MidtransWebhookHealth)
 	router.Post("/webhooks/midtrans", api.MidtransWebhook)
 	router.Get("/webhooks/biteship", api.BiteshipWebhookHealth)

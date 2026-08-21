@@ -10,6 +10,9 @@ type Store interface {
 	GetProductBySlug(slug string) (*domain.Product, error)
 	GetFeaturedProducts() ([]domain.Product, error)
 	GetCategories() ([]domain.Category, error)
+	SaveCategory(category *domain.Category) error
+	UpdateCategory(id string, category *domain.Category) error
+	DeleteCategory(id string) error
 	GetAdminProducts(search string, category string, page, limit int) ([]domain.Product, int, error)
 	SaveProduct(product *domain.Product) error
 	UpdateProduct(id string, product *domain.Product) error

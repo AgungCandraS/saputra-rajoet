@@ -180,19 +180,21 @@
                 <Truck class="w-4 h-4 text-primary" />
                 <label class="text-xs font-bold uppercase tracking-wider text-on-surface">Estimasi Ongkir</label>
               </div>
-              <span v-if="isEstimating" class="text-[10px] font-mono text-primary animate-pulse font-bold">Menghitung...</span>
-              <span v-else-if="selectedCity" class="text-[10px] font-mono text-success bg-success-subtle px-2 py-0.5 rounded border border-success/30 font-bold">Otomatis</span>
+              <span v-if="isEstimating" class="text-[10px] font-mono text-secondary animate-pulse font-bold">Menghitung...</span>
+              <span v-else-if="selectedCity" class="text-[10px] font-mono text-success bg-success-subtle px-2 py-0.5 rounded border border-success/30 font-bold">Tarif Terhitung</span>
             </div>
             <select v-model="selectedCity" class="input-field text-xs bg-surface-container-lowest w-full min-h-[40px] cursor-pointer">
-              <option value="">Pilih Kota Tujuan...</option>
-              <option value="Bandung">Bandung (Rp 10.000)</option>
-              <option value="Jakarta">Jakarta (Rp 15.000)</option>
-              <option value="Surabaya">Surabaya (Rp 22.000)</option>
-              <option value="Medan">Medan (Rp 35.000)</option>
-              <option value="Semarang">Semarang (Rp 18.000)</option>
-              <option value="Yogyakarta">Yogyakarta (Rp 18.000)</option>
-              <option value="Makassar">Makassar (Rp 25.000)</option>
-              <option value="Denpasar">Denpasar (Rp 25.000)</option>
+              <option value="">Pilih Kota Tujuan Pengiriman...</option>
+              <option value="Bandung">Bandung (Jawa Barat)</option>
+              <option value="Jakarta">DKI Jakarta</option>
+              <option value="Surabaya">Surabaya (Jawa Timur)</option>
+              <option value="Semarang">Semarang (Jawa Tengah)</option>
+              <option value="Yogyakarta">DI Yogyakarta</option>
+              <option value="Medan">Medan (Sumatera Utara)</option>
+              <option value="Makassar">Makassar (Sulawesi Selatan)</option>
+              <option value="Denpasar">Denpasar (Bali)</option>
+              <option value="Palembang">Palembang (Sumatera Selatan)</option>
+              <option value="Balikpapan">Balikpapan (Kalimantan Timur)</option>
             </select>
           </div>
         </div>

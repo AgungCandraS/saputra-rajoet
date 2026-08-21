@@ -1,10 +1,23 @@
-// ─── STOREFRONT & CATALOG TYPES ──────────────────────────────────────────────
+export interface ColorVariantItem {
+  name: string
+  hex?: string
+  imageUrl?: string
+}
+
+export interface SizeChartRow {
+  size: string
+  panjangBaju: string
+  lebarDada: string
+  panjangLengan: string
+  lingkarPinggul?: string
+}
 
 export interface ProductVariant {
   id?: number
   productId?: string
   warna: string
   colorHex?: string
+  image?: string
   ukuran: string
   stock: number
   sku?: string
@@ -31,13 +44,17 @@ export interface Product {
   categoryLabel: string
   color: string
   colorHex: string
+  colorVariants?: ColorVariantItem[]
   sizes: string[]
+  sizeChart?: SizeChartRow[]
   gauge: string
   material?: string
   materialTags: string[]
   description: string
   careDetails: string
   shippingReturns: string
+  shopeeUrl?: string
+  tiktokUrl?: string
   isNew?: boolean
   isBestSeller?: boolean
   isActive?: boolean
@@ -47,11 +64,28 @@ export interface Product {
   productImages?: ProductImage[]
 }
 
+export interface VoucherData {
+  id: string
+  code: string
+  type: 'persen' | 'nominal' | 'percentage' | 'percent' | 'fixed' | string
+  value: number
+  minSpend?: number
+  maxDiscount?: number
+  validUntil?: string
+  validFrom?: string
+  usageLimit?: number
+  usedCount?: number
+  targetScope?: string
+  target?: string
+  isActive?: boolean
+  active?: boolean
+}
+
 export interface Category {
   id: string
   label: string
   slug: string
-  count: number
+  count?: number
   image?: string
 }
 
@@ -262,21 +296,6 @@ export interface CustomerData {
   }[]
 }
 
-export interface VoucherData {
-  id: string
-  code: string
-  type: 'percent' | 'fixed' | 'persen' | 'nominal' | string
-  value: number
-  validFrom?: string
-  validUntil: string
-  usageLimit: number
-  usedCount: number
-  targetScope?: string
-  target?: string
-  active?: boolean
-  isActive?: boolean
-}
-
 export interface ShippingRate {
   id?: number
   origin: string
@@ -383,6 +402,8 @@ export interface StoreSettings {
   whatsappNumber: string
   whatsappDisplay: string
   whatsappGreeting?: string
+  shopeeStoreUrl?: string
+  tiktokStoreUrl?: string
   logoUrl?: string
   accentColor?: string
   bannerImages?: string[]
@@ -420,6 +441,8 @@ export interface ProductFilters {
   page?: number
   limit?: number
   query?: string
+  q?: string
+  search?: string
 }
 
 export interface LoginResponse {

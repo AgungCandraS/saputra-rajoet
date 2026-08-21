@@ -51,37 +51,37 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="input-label">Nama Depan *</label>
-              <input v-model="form.firstName" type="text" required placeholder="Siti" class="input-field bg-surface-container-low min-h-[42px]" />
+              <input v-model="form.firstName" type="text" required placeholder="Nama depan penerima" class="input-field bg-surface-container-low min-h-[42px]" />
             </div>
 
             <div>
               <label class="input-label">Nama Belakang *</label>
-              <input v-model="form.lastName" type="text" required placeholder="Rahmawati" class="input-field bg-surface-container-low min-h-[42px]" />
+              <input v-model="form.lastName" type="text" required placeholder="Nama belakang" class="input-field bg-surface-container-low min-h-[42px]" />
             </div>
 
             <div>
               <label class="input-label">Email (Untuk Invoice &amp; Resi) *</label>
-              <input v-model="form.email" type="email" required placeholder="siti@example.com" class="input-field bg-surface-container-low min-h-[42px]" />
+              <input v-model="form.email" type="email" required placeholder="nama@email.com" class="input-field bg-surface-container-low min-h-[42px]" />
             </div>
 
             <div>
               <label class="input-label">Nomor WhatsApp *</label>
-              <input v-model="form.phone" type="tel" required placeholder="081234567890" class="input-field bg-surface-container-low font-mono min-h-[42px]" />
+              <input v-model="form.phone" type="tel" required placeholder="081234567890 (Aktif WhatsApp)" class="input-field bg-surface-container-low font-mono min-h-[42px]" />
             </div>
 
             <div class="sm:col-span-2">
               <label class="input-label">Alamat Lengkap *</label>
-              <textarea v-model="form.address" rows="3" required placeholder="Jl. Dago No. 12, RT 02/RW 05, Kecamatan Coblong..." class="input-field bg-surface-container-low h-auto py-2.5 min-h-[42px]" />
+              <textarea v-model="form.address" rows="3" required placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, dan kecamatan..." class="input-field bg-surface-container-low h-auto py-2.5 min-h-[42px]" />
             </div>
 
             <div>
               <label class="input-label">Kota / Kabupaten *</label>
-              <input v-model="form.city" type="text" required placeholder="Kota Bandung" class="input-field bg-surface-container-low min-h-[42px]" />
+              <input v-model="form.city" type="text" required placeholder="Contoh: Bandung, Surabaya, Jakarta Selatan" class="input-field bg-surface-container-low min-h-[42px]" @blur="fetchLiveBiteshipRates" />
             </div>
 
             <div>
               <label class="input-label">Kode Pos *</label>
-              <input v-model="form.postalCode" type="text" required placeholder="40135" class="input-field bg-surface-container-low font-mono min-h-[42px]" />
+              <input v-model="form.postalCode" type="text" required placeholder="Contoh: 40135" class="input-field bg-surface-container-low font-mono min-h-[42px]" />
             </div>
           </div>
         </div>
@@ -97,22 +97,22 @@
             </div>
             <div class="text-xs font-mono flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-primary border border-outline font-bold">
               <Truck class="w-3.5 h-3.5" :class="{ 'animate-spin': isLoadingRates }" />
-              <span>{{ isLoadingRates ? 'Menghitung...' : 'Tarif Otomatis' }}</span>
+              <span>{{ isLoadingRates ? 'Menghitung...' : (availableCouriers.length > 0 ? 'Tarif Otomatis' : 'Menunggu Kota') }}</span>
             </div>
           </div>
 
           <div v-if="isLoadingRates" class="p-6 text-center text-xs text-on-surface-variant font-mono animate-pulse">
-            Mengambil tarif pengiriman resmi...
+            Mengambil tarif pengiriman resmi dari ekspedisi...
           </div>
 
-          <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div v-else-if="availableCouriers.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label
               v-for="c in availableCouriers"
               :key="`${c.courier}-${c.service}`"
               :class="[
                 'p-4 rounded-lg border cursor-pointer flex items-center justify-between transition-all min-h-[48px]',
                 (selectedCourierOption.courier === c.courier && selectedCourierOption.service === c.service)
-                  ? 'border-primary bg-primary-subtle ring-1 ring-primary'
+                  ? 'border-secondary bg-secondary-subtle ring-1 ring-secondary'
                   : 'border-outline bg-surface-container-low hover:bg-surface-container'
               ]"
             >
@@ -121,7 +121,7 @@
                   type="radio"
                   name="courierChoice"
                   :checked="selectedCourierOption.courier === c.courier && selectedCourierOption.service === c.service"
-                  class="text-primary cursor-pointer"
+                  class="text-secondary cursor-pointer"
                   @change="selectedCourierOption = c"
                 />
                 <div class="flex items-center gap-2.5">
@@ -134,6 +134,11 @@
               </div>
               <span class="font-mono-price text-xs sm:text-sm font-bold text-primary">{{ formatRupiah(c.cost) }}</span>
             </label>
+          </div>
+
+          <div v-else class="p-6 text-center text-xs text-on-surface-variant bg-surface-container-low rounded-lg border border-dashed border-outline">
+            <Truck class="w-6 h-6 mx-auto mb-2 text-on-surface-variant/60" />
+            <p>Masukkan kota / kabupaten pengiriman di atas untuk menghitung pilihan ekspedisi otomatis.</p>
           </div>
 
           <p v-if="rateFetchError" class="text-[11px] text-warning font-mono flex items-center gap-1.5">
@@ -499,13 +504,13 @@ const toast = useToast()
 const checkoutError = ref('')
 
 const form = ref({
-  firstName: 'Siti',
-  lastName: 'Rahmawati',
-  email: 'siti@example.com',
-  phone: '081298765432',
-  city: cartStore.destinationCity || 'Bandung',
-  address: 'Jl. Dago Asri No. 45, Coblong',
-  postalCode: '40135',
+  firstName: '',
+  lastName: '',
+  email: '',
+  phone: '',
+  city: cartStore.destinationCity || '',
+  address: '',
+  postalCode: '',
 })
 
 const paymentParent = ref<'va' | 'qris' | 'card' | 'cstore'>('va')
@@ -523,7 +528,7 @@ const vaBanks = [
 ]
 
 const ewallets = [
-  { id: 'qris', name: 'QRIS Standard', desc: 'Scan via BCA, GoPay, OVO, dll' },
+  { id: 'qris', name: 'QRIS Standard', desc: 'Scan via BCA, GoPay, OVO, ShopeePay, dll' },
   { id: 'gopay', name: 'GoPay Instant', desc: 'Aplikasi Gojek / GoPay' },
   { id: 'shopeepay', name: 'ShopeePay', desc: 'Aplikasi Shopee' },
 ]
@@ -564,25 +569,26 @@ function formatCardExpiry(e: Event) {
   cardForm.value.cardExpiry = v
 }
 
-const availableCouriers = ref<Array<{ courier: string; service: string; cost: number; eta: string }>>([
-  { courier: 'J&T Express', service: 'Reguler', cost: 15000, eta: '1–3 hari kerja' },
-  { courier: 'SiCepat', service: 'Halu (Ekonomi)', cost: 13000, eta: '2–5 hari kerja' },
-  { courier: 'JNE Express', service: 'Reguler', cost: 17000, eta: '1–3 hari kerja' },
-  { courier: 'JNE Express', service: 'YES (Yakin Esok Sampai)', cost: 29000, eta: '1 hari kerja' },
-])
+const availableCouriers = ref<Array<{ courier: string; service: string; cost: number; eta: string }>>([])
 
 const selectedCourierOption = ref<{ courier: string; service: string; cost: number; eta: string }>({
-  courier: 'J&T Express',
-  service: 'Reguler',
-  cost: 15000,
-  eta: '1–3 hari kerja',
+  courier: '',
+  service: '',
+  cost: 0,
+  eta: '',
 })
 
 const isLoadingRates = ref(false)
 const rateFetchError = ref('')
 
 async function fetchLiveBiteshipRates() {
-  const city = form.value.city.trim() || 'Bandung'
+  const city = form.value.city.trim()
+  if (!city) {
+    availableCouriers.value = []
+    selectedCourierOption.value = { courier: '', service: '', cost: 0, eta: '' }
+    return
+  }
+
   isLoadingRates.value = true
   rateFetchError.value = ''
   try {
@@ -601,16 +607,30 @@ async function fetchLiveBiteshipRates() {
       if (first) {
         selectedCourierOption.value = first
       }
+    } else {
+      rateFetchError.value = 'Belum ada tarif ekspedisi tersedia untuk area ini.'
     }
   } catch (e) {
-    rateFetchError.value = 'Menggunakan estimasi tarif standar ekspedisi ke kota Anda.'
+    rateFetchError.value = 'Gagal memuat tarif live ekspedisi. Silakan cek kembali nama kota Anda.'
   } finally {
     isLoadingRates.value = false
   }
 }
 
-watch(() => form.value.city, () => {
-  fetchLiveBiteshipRates()
+onMounted(() => {
+  if (form.value.city) {
+    fetchLiveBiteshipRates()
+  }
+})
+
+let debounceTimer: ReturnType<typeof setTimeout> | null = null
+watch(() => form.value.city, (newCity) => {
+  if (debounceTimer) clearTimeout(debounceTimer)
+  if (newCity && newCity.trim().length >= 3) {
+    debounceTimer = setTimeout(() => {
+      fetchLiveBiteshipRates()
+    }, 600)
+  }
 })
 
 const shippingCostAmount = computed(() => selectedCourierOption.value.cost || 0)
@@ -655,9 +675,29 @@ async function handlePlaceOrder() {
       subtotal: it.product.price * it.qty,
     }))
 
+    let finalPaymentType: string = paymentParent.value
+    let finalBank = ''
+    if (paymentParent.value === 'va') {
+      finalBank = selectedVaBank.value.toUpperCase()
+      if (selectedVaBank.value === 'mandiri') {
+        finalPaymentType = 'echannel'
+      } else {
+        finalPaymentType = 'bank_transfer'
+      }
+    } else if (paymentParent.value === 'qris') {
+      finalPaymentType = selectedEwallet.value
+      finalBank = selectedEwallet.value.toUpperCase()
+    } else if (paymentParent.value === 'cstore') {
+      finalPaymentType = 'cstore'
+      finalBank = selectedCstore.value.toUpperCase()
+    } else if (paymentParent.value === 'card') {
+      finalPaymentType = 'credit_card'
+      finalBank = detectedCardBrand.value.toUpperCase()
+    }
+
     const paymentDetails: PaymentDetailsObject = {
-      paymentType: paymentParent.value,
-      bank: paymentParent.value === 'va' ? selectedVaBank.value : undefined,
+      paymentType: finalPaymentType,
+      bank: finalBank,
       cstore: paymentParent.value === 'cstore' ? selectedCstore.value : undefined,
     }
 
@@ -672,7 +712,7 @@ async function handlePlaceOrder() {
       shippingCost: shippingCostAmount.value,
       subtotal: cartStore.subtotal,
       totalAmount: grandTotal.value,
-      paymentMethod: paymentParent.value,
+      paymentMethod: finalBank ? `Midtrans (${finalBank})` : `Midtrans (${finalPaymentType.toUpperCase()})`,
       paymentDetails,
       items: orderItems,
       status: 'pending',

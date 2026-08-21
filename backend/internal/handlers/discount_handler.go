@@ -1,6 +1,9 @@
 package handlers
 
 import (
+	"strings"
+	"time"
+
 	"github.com/gofiber/fiber/v2"
 	"github.com/saputra-rajut/backend/internal/domain"
 )
@@ -22,6 +25,40 @@ func (a *API) ValidateDiscount(c *fiber.Ctx) error {
 }
 
 // ─── Admin Discount Management Handlers ───────────────────────────────────────
+
+type DiscountPayload struct {
+	ID          string    `json:"id"`
+	Code        string    `json:"code"`
+	Type        string    `json:"type"`
+	Value       int       `json:"value"`
+	ValidFrom   time.Time `json:"validFrom"`
+	ValidUntil  any       `json:"validUntil"`
+	UsageLimit  int       `json:"usageLimit"`
+	UsedCount   int       `json:"usedCount"`
+	MinSpend    int       `json:"minSpend"`
+	TargetScope string    `json:"targetScope"`
+	Target      string    `json:"target"`
+	IsActive    *bool     `json:"isActive"`
+	Active      *bool     `json:"active"`
+}
+
+func parseDiscountTime(v any) time.Time {
+	if v == nil {
+		return time.Time{}
+	}
+	if t, ok := v.(time.Time); ok {
+		return t
+	}
+	if s, ok := v.(string); ok && s != "" {
+		if t, err := time.Parse("2006-01-02", s); err == nil {
+			return t.Add(23*time.Hour + 59*time.Minute + 59*time.Second)
+		}
+		if t, err := time.Parse(time.RFC3339, s); err == nil {
+			return t
+		}
+	}
+	return time.Time{}
+}
 
 // ListDiscounts returns paginated discount coupons and vouchers.
 func (a *API) ListDiscounts(c *fiber.Ctx) error {
@@ -45,10 +82,45 @@ func (a *API) ListDiscounts(c *fiber.Ctx) error {
 
 // SaveDiscount creates a new promotional discount voucher.
 func (a *API) SaveDiscount(c *fiber.Ctx) error {
-	var d domain.Discount
-	if err := c.BodyParser(&d); err != nil {
+	var payload DiscountPayload
+	if err := c.BodyParser(&payload); err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "Format data diskon tidak valid."})
 	}
+
+	isActive := true
+	if payload.IsActive != nil {
+		isActive = *payload.IsActive
+	} else if payload.Active != nil {
+		isActive = *payload.Active
+	}
+
+	target := payload.TargetScope
+	if target == "" {
+		target = payload.Target
+	}
+	if target == "" {
+		target = "Semua"
+	}
+
+	validUntil := parseDiscountTime(payload.ValidUntil)
+	if validUntil.IsZero() {
+		validUntil = time.Now().AddDate(1, 0, 0)
+	}
+
+	d := domain.Discount{
+		ID:          payload.ID,
+		Code:        strings.ToUpper(strings.TrimSpace(payload.Code)),
+		Type:        payload.Type,
+		Value:       payload.Value,
+		ValidFrom:   payload.ValidFrom,
+		ValidUntil:  validUntil,
+		UsageLimit:  payload.UsageLimit,
+		UsedCount:   payload.UsedCount,
+		MinSpend:    payload.MinSpend,
+		TargetScope: target,
+		Active:      isActive,
+	}
+
 	if err := a.Store.CreateDiscount(&d); err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
 	}
@@ -57,11 +129,34 @@ func (a *API) SaveDiscount(c *fiber.Ctx) error {
 
 // UpdateDiscount updates an existing discount voucher by ID.
 func (a *API) UpdateDiscount(c *fiber.Ctx) error {
-	var d domain.Discount
-	if err := c.BodyParser(&d); err != nil {
+	var payload DiscountPayload
+	if err := c.BodyParser(&payload); err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "Format data diskon tidak valid."})
 	}
 	id := c.Params("id")
+
+	var d domain.Discount
+	d.Code = payload.Code
+	d.Type = payload.Type
+	d.Value = payload.Value
+	d.MinSpend = payload.MinSpend
+	d.UsageLimit = payload.UsageLimit
+	d.TargetScope = payload.TargetScope
+	if d.TargetScope == "" {
+		d.TargetScope = payload.Target
+	}
+	if payload.ValidUntil != nil {
+		d.ValidUntil = parseDiscountTime(payload.ValidUntil)
+	}
+
+	if payload.IsActive != nil {
+		d.Active = *payload.IsActive
+	} else if payload.Active != nil {
+		d.Active = *payload.Active
+	} else {
+		d.Active = true
+	}
+
 	if err := a.Store.UpdateDiscount(id, &d); err != nil {
 		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": err.Error()})
 	}
